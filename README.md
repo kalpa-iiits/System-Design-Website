@@ -26,6 +26,10 @@ Open [http://localhost:8000](http://localhost:8000). The source PDF, diagram ima
 
 Progress is saved in your browser’s local storage. Each site address has its own progress, so the local and hosted versions maintain separate histories.
 
+## Deployments
+
+Vercel deploys the live site automatically when changes are pushed to `main`.
+
 ## Repository layout
 
 | Path | Contents |
