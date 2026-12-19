@@ -538,11 +538,16 @@ main[data-view="overview"] .metrics { grid-template-columns:repeat(auto-fit,minm
 .overview-progress > summary { font-weight:var(--weight-label); cursor:pointer; }
 @media(max-width:740px) { .pick-grid { grid-template-columns:1fr; } }
 
-main .section-with-reset { position:relative; padding-inline-end:2.5rem; }
+main .section-with-reset {
+  display:grid; grid-template-columns:minmax(0,1fr) min(45%,330px) 32px;
+  align-items:center; column-gap:8px; row-gap:4px;
+}
+.section-with-reset > :first-child { min-width:0; overflow-wrap:anywhere; }
+main .section-with-reset > .field { width:100%; }
 .reset-section {
-  position:absolute; inset-block-start:0; inset-inline-end:0; display:grid; place-items:center;
+  display:grid; place-items:center;
   width:32px; height:32px; padding:0; border:0; border-radius:7px; background:transparent;
   color:var(--subtle); font:18px/1 var(--sans);
 }
 .reset-section:is(:hover,:focus-visible) { background:var(--surface-hover); color:var(--text); }
-.reset-feedback { font-size:var(--type-caption); color:var(--mint); }
+.reset-feedback { grid-column:1 / -1; justify-self:end; font-size:var(--type-caption); color:var(--mint); }
