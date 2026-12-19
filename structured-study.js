@@ -41,13 +41,14 @@ function structuredStudyCollection(topic, source, home = false) {
   if (topic === hldStudyTopic) subtitle = source.count + ' lessons';
   else if (!interview && source.groups) subtitle = source.groups.length + ' study topics';
   const back = tabs || home ? '' : `<a class="back" href="#${topic.id}">← ${plainText(topic.nav)}</a>`;
-  return `${heading(tabs ? topic.title : title, subtitle, back)}
-    ${tabs}
-    ${progressMeter(sourceProgress(topic, source), title + ' progress')}
+  return `<header class="topic-list-heading">
+    ${heading(tabs ? topic.title : title, subtitle, back)}
     <label class="field backend-search">
       <span aria-hidden="true">⌕</span>
       <input type="search" data-structured-study-search="${source.mode}" data-study-topic="${topic.id}" aria-label="Search ${title}" placeholder="Search ${interview ? 'interview questions' : 'study topics'}…" aria-controls="structured-study-results">
-    </label>
+    </label></header>
+    ${tabs}
+    ${progressMeter(sourceProgress(topic, source), title + ' progress')}
     <div id="structured-study-results">${structuredStudyEntries(topic, source)}</div>`;
 }
 

@@ -88,14 +88,17 @@ function dsaCatalog(topicId = '') {
   const solved = problems.filter(problem => dsaProgress.get(problem.id)?.solved === true).length;
   return `<section class="dsa-catalog" aria-labelledby="dsa-heading">
     <header class="dsa-catalog-header">
+      <div class="topic-list-heading">
       <div><h1 id="dsa-heading">DSA practice</h1><p>${problems.length} problems across ${dsaTopics.length} topics</p></div>
+      <label class="field"><span aria-hidden="true">⌕</span><input id="dsa-search" type="search" placeholder="Search problems…" aria-label="Search DSA problems"></label>
+      </div>
       <div class="dsa-progress">
         <div><span>Practice progress</span><strong>${solved} of ${problems.length} solved</strong></div>
         <progress max="${problems.length}" value="${solved}" aria-label="DSA problems solved"></progress>
       </div>
     </header>
     <div class="dsa-filters">
-      <label class="field"><span aria-hidden="true">⌕</span><input id="dsa-search" type="search" placeholder="Search problems…" aria-label="Search DSA problems"></label>
+
       <label><span>Topic</span><select id="dsa-topic">
         <option value="">All topics</option>
         ${dsaTopics.map(topic => `<option value="${topic.id}"${topic.id === topicId ? ' selected' : ''}>${plainText(topic.title)}</option>`).join('')}

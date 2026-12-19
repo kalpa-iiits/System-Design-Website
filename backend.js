@@ -6,14 +6,13 @@ function backendLink(chapter, questionIndex = 0) {
 
 function backendLibrary() {
   const total = backendChapters.reduce((count, chapter) => count + chapter.questions.length, 0);
-  return `<header class="backend-page-heading">
+  return `<header class="topic-list-heading">
     ${heading('Backend interview prep', `${total} questions with answers.`)}
-  </header>
-  ${progressMeter(sectionProgress('backend'), 'Backend progress')}
   <label class="field backend-search">
     <span aria-hidden="true">⌕</span>
     <input id="backend-search" type="search" placeholder="Search questions, answers, or code…" aria-label="Search backend questions, answers, or code" aria-controls="backend-results">
-  </label>
+  </label></header>
+  ${progressMeter(sectionProgress('backend'), 'Backend progress')}
   <div id="backend-results">${backendChapterGrid()}</div>`;
 }
 

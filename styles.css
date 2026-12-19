@@ -305,6 +305,8 @@ main[data-view="topic"]{
   min-height:365px;
 }
 .topic-list-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.topic-list-heading > .page-heading{margin:0;min-width:0}
+.topic-list-heading > .field{flex-shrink:0;min-width:0}
 .topic-list-heading h1{margin:0}
 .topic-list-heading .field{margin:0;width:min(45%,330px)}
 .revision-grid .topic-card{min-height:133px;padding:10px 12px}

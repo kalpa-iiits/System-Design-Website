@@ -10,9 +10,9 @@ function aiSourceListTitle(title) {
 }
 
 function aiStudyCollection(topic) {
-  return `${heading(plainText(topic.title), plainText(topic.summary))}
+  return `<header class="topic-list-heading">${heading(plainText(topic.title), plainText(topic.summary))}
     <label class="field backend-search"><span aria-hidden="true">⌕</span>
-      <input type="search" data-source-list-search="${topic.id}" aria-label="Search study notes" placeholder="Search study notes…"></label>
+      <input type="search" data-source-list-search="${topic.id}" aria-label="Search study notes" placeholder="Search study notes…"></label></header>
     <div id="ai-source-list">${aiSourceGroups(topic)}</div>`;
 }
 
