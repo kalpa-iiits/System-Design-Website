@@ -47,7 +47,6 @@ try {
 
 let currentPage;
 let currentTopic;
-let activeGroup = 'all';
 let listQuery = '';
 let savedOffset = 0;
 let pageSize = topicPageSize();
@@ -184,17 +183,13 @@ const action = (label, href, primary = false) => `<a class="btn ${primary ? 'pri
 const button = (label, name, value = '', style = '') => `<button type="button" class="btn ${style}" data-action="${name}" data-value="${value}">${label}</button>`;
 const progressBar = (value, max) => `<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${value}" aria-label="Quiz progress"><span style="width:${value / max * 100}%"></span></div>`;
 
-function filters(selected) {
-  return `<div class="filters" aria-label="Filter by category">${[['all','All topics'], ...Object.entries(groups).map(([id, group]) => [id, group.short])].map(([id, title]) => `<button type="button" class="filter" data-action="group" data-value="${id}" aria-pressed="${selected === id}">${title}</button>`).join('')}</div>`;
-}
-
 function bookmark(t) {
   const enabled = progress.saved.includes(t.id);
   return `<button type="button" class="bookmark" data-action="bookmark" data-value="${t.id}" aria-pressed="${enabled}" aria-label="Save ${t.title}" title="${enabled ? 'Remove from saved topics' : 'Save topic'}">${enabled ? '★' : '☆'}</button>`;
 }
 
 function topicGrid(items, revision = false) {
-  if (!items.length) return `<div class="empty"><p>No topics match your search.</p>${button('Clear filters','clear-library')}</div>`;
+  if (!items.length) return `<div class="empty"><p>No topics match your search.</p>${button('Clear search','clear-library')}</div>`;
   return `<div class="topic-grid${revision ? ' revision-grid' : ''}">${items.map(t => `<article class="topic-card tone-${groups[t.group].tone}">
     <div class="card-top"><span class="icon-tile" aria-hidden="true">${t.icon}</span>${bookmark(t)}</div>
     <h3><a class="card-link" href="#topic/${t.id}">${t.title}</a></h3><p class="card-meta">${t.pattern}</p>
@@ -203,12 +198,11 @@ function topicGrid(items, revision = false) {
   </article>`).join('')}</div>`;
 }
 
-function topicMatches(query, group = 'all') {
+function topicMatches(query) {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const primary = [];
   const fromSource = [];
   for (const t of topics) {
-    if (group !== 'all' && t.group !== group) continue;
     const searchable = [t.title, t.pattern, t.summary, t.failure, ...t.flow, groups[t.group].name].join(' ').toLowerCase();
     if (terms.every(term => searchable.includes(term))) primary.push({topic:t});
     else {
@@ -240,13 +234,13 @@ function pagedTopics(items, offset) {
 }
 
 function filteredLibrary() {
-  const matches = topicMatches(listQuery, activeGroup).map(result => result.topic);
+  const matches = topicMatches(listQuery).map(result => result.topic);
   if (!matches.length) return topicGrid([], true);
   return Object.entries(groups).map(([key, group], index) => {
     const items = matches.filter(topic => topic.group === key);
     const content = `<ul class="ai-study-index panel system-topic-links">${items.map(topic =>
       `<li><a href="#topic/${topic.id}"><span>${plainText(topic.title)}</span><small>${progress.reviewed.includes(topic.id) ? '✓ Reviewed · ' : ''}${plainText(topic.pattern)}</small>${progressMeter(sdTopicProgress(topic), topic.title + ' progress')}</a>${bookmark(topic)}</li>`).join('')}</ul>`;
-    return studyGroup(index, group.name, items.length, 'topic', content, listQuery.trim() || activeGroup !== 'all',
+    return studyGroup(index, group.name, items.length, 'topic', content, listQuery.trim(),
       combinedProgress(topics.filter(topic => topic.group === key).map(sdTopicProgress)));
   }).join('');
 }
@@ -256,7 +250,7 @@ function library() {
       <h1>HLD</h1>
       <label class="field"><span aria-hidden="true">⌕</span><input id="library-search" type="search" placeholder="Search topics or chapter text…" aria-label="Search topics or chapter text"></label>
     </div>
-    ${hldStudyTabs(false)}${progressMeter(combinedProgress(topics.map(sdTopicProgress)), 'HLD design questions progress')}${filters(activeGroup)}<div id="library-results">${filteredLibrary()}</div>`;
+    ${hldStudyTabs(false)}${progressMeter(combinedProgress(topics.map(sdTopicProgress)), 'HLD design questions progress')}<div id="library-results">${filteredLibrary()}</div>`;
 }
 
 function savedTopics() {
@@ -488,12 +482,8 @@ main.addEventListener('click', event => {
   const {action: name, value} = control.dataset;
   const id = Number(value);
   switch (name) {
-    case 'group':
-      activeGroup = value;
-      break;
     case 'clear-library':
       listQuery = '';
-      activeGroup = 'all';
       break;
     case 'chapter-step':
       readChapterStep(id,`[data-action="chapter-step"][data-value="${id}"]`);
