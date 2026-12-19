@@ -1,5 +1,6 @@
 """Read the RAG and MCP sources as structured study cards."""
 
+import ast
 import ctypes
 import json
 import re
@@ -433,6 +434,42 @@ def interview_cards(lines, redact):
     return cards, groups
 
 
+def literal_list_output(source):
+    """Resolve a standalone list of strings printed by a simple loop."""
+    try:
+        statements = ast.parse(source).body
+    except SyntaxError:
+        return None
+    if len(statements) != 2:
+        return None
+    assignment, loop = statements
+    if not (isinstance(assignment, ast.Assign) and len(assignment.targets) == 1
+            and isinstance(assignment.targets[0], ast.Name)
+            and isinstance(assignment.value, (ast.List, ast.Tuple))
+            and isinstance(loop, ast.For) and isinstance(loop.target, ast.Name)
+            and isinstance(loop.iter, ast.Name) and loop.iter.id == assignment.targets[0].id
+            and not loop.orelse and len(loop.body) == 1 and isinstance(loop.body[0], ast.Expr)):
+        return None
+    call = loop.body[0].value
+    if not (isinstance(call, ast.Call) and isinstance(call.func, ast.Name)
+            and call.func.id == "print" and not call.keywords):
+        return None
+    lines = []
+    for item in assignment.value.elts:
+        if not isinstance(item, ast.Constant) or not isinstance(item.value, str):
+            return None
+        words = []
+        for arg in call.args:
+            if isinstance(arg, ast.Name) and arg.id == loop.target.id:
+                words.append(item.value)
+            elif isinstance(arg, ast.Constant) and isinstance(arg.value, str):
+                words.append(arg.value)
+            else:
+                return None
+        lines.append(" ".join(words))
+    return "\n".join(lines)
+
+
 def attach_rag_outputs(cards, path, redact):
     # Match saved notebook cells to the same examples in the cumulative PDF.
     # PDF line wrapping can split a word or clip the end of a long input line.
@@ -440,8 +477,14 @@ def attach_rag_outputs(cards, path, redact):
     for notebook in sorted((path.parent / "Updated").glob("*.ipynb")):
         for cell in json.loads(notebook.read_text())["cells"]:
             outputs = cell.get("outputs", [])
+            if cell["cell_type"] != "code":
+                continue
+            source = "".join(cell["source"]).strip()
+            if not outputs and "print(" in source and "for " in source:
+                printed = literal_list_output(source)
+                if printed:
+                    outputs = [{"text": printed}]
             if outputs:
-                source = "".join(cell["source"]).strip()
                 key = "".join(source.split())[:70]
                 saved[key].append((source, outputs))
 
