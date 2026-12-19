@@ -32,14 +32,15 @@ function structuredStudyEntries(topic, source, query = '') {
     </ul>`;
     const cards = source.cards.map((card, index) => ({...card, index}));
     if (source.groups) {
-      const sections = source.groups.map(group => {
+      const sections = source.groups.map((group, index) => {
         const visible = cards.slice(group.start, group.start + group.count).filter(card => matches(group.title + ' ' + card.title));
         if (!visible.length) return '';
-        if (topic.id === 'ml') {
-          const [number, title] = group.title.split(/\. (.*)/);
+        if (topic.id === 'ml' || topic.id === 'agentic-ai') {
+          const number = String(index + 1).padStart(2, '0');
+          const title = group.title.replace(/^\d+\.\s+/, '');
           const count = visible.length;
           return `<details class="ml-topic-group panel"${terms.length ? ' open' : ''}>
-            <summary><span class="ml-topic-number">${plainText(number.padStart(2, '0'))}</span>
+            <summary><span class="ml-topic-number">${number}</span>
               <span class="ml-topic-title">${plainText(title)}</span>
               <small>${count} ${count === 1 ? 'lesson' : 'lessons'}</small><span class="ml-chevron" aria-hidden="true"></span>
             </summary>${rows(visible)}</details>`;
