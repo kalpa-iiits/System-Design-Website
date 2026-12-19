@@ -2768,4 +2768,248 @@ desk.exit("T1", room)
 print("Next:", desk.check_in("T2", room, "scan-9").ticket)`,
     output:"Before: 0\nSame receipt: True\nSession full\nNext: T2",
   },
+  "Design a transactional key-value store": {
+    intro:"Think of each open transaction as a sheet of edits placed over the committed data.",
+    estimate:"With D open layers, a lookup checks up to D overlays and the base. M distinct writes in a closing layer cost O(M) to merge. Untouched keys consume no overlay space.",
+    scope:"The example runs one session in memory so each visible value can be checked by hand.",
+    code:`from dataclasses import dataclass, field
+
+@dataclass
+class WriteSet:
+    values: dict = field(default_factory=dict)
+
+class Store:
+    def __init__(self):
+        self.committed = {}
+        self.layers = []
+
+    def begin(self):
+        self.layers.append(WriteSet())
+
+    def put(self, key, value):
+        if not self.layers:
+            raise ValueError("Begin a transaction first")
+        self.layers[-1].values[key] = value
+
+    def get(self, key):
+        for layer in reversed(self.layers):
+            if key in layer.values:
+                return layer.values[key]
+        return self.committed.get(key)
+
+    def finish(self, commit):
+        if not self.layers:
+            raise ValueError("No open transaction")
+        layer = self.layers.pop()
+        if commit:
+            parent = self.layers[-1].values if self.layers else self.committed
+            parent.update(layer.values)
+
+# Step 1: Start the outer transaction and set seats to five.
+store = Store()
+store.begin()
+store.put("seats", 5)
+# Step 2: Commit an inner change into the outer transaction.
+store.begin()
+store.put("seats", 3)
+store.finish(commit=True)
+print("Visible inside:", store.get("seats"))
+# Step 3: Roll back the outer transaction, then commit a fresh write.
+store.finish(commit=False)
+print("After rollback:", store.get("seats"))
+store.begin()
+store.put("seats", 7)
+store.finish(commit=True)
+print("Committed:", store.get("seats"))`,
+    output:"Visible inside: 3\nAfter rollback: None\nCommitted: 7",
+  },
+  "Design a database connection pool": {
+    intro:"A connection can serve many requests over its lifetime, but each checkout has exactly one borrower.",
+    estimate:"Ten slots permit ten simultaneous checkouts. With 30 simultaneous callers and no releases, 20 receive a busy result. The free stack and active map take O(capacity) space.",
+    scope:"The example uses a slot name as a stand-in for an open connection.",
+    code:`from dataclasses import dataclass
+from threading import Lock
+
+@dataclass(frozen=True, eq=False)
+class Lease:
+    slot: str
+
+class ConnectionPool:
+    def __init__(self, slots):
+        self.idle = list(slots)
+        if len(set(self.idle)) != len(self.idle):
+            raise ValueError("Duplicate connection slot")
+        self.active = {}
+        self.lock = Lock()
+
+    def acquire(self):
+        with self.lock:
+            if not self.idle:
+                raise RuntimeError("Pool busy")
+            slot = self.idle.pop()
+            lease = Lease(slot)
+            self.active[slot] = lease
+            return lease
+
+    def release(self, lease):
+        with self.lock:
+            if self.active.get(lease.slot) is not lease:
+                return False
+            del self.active[lease.slot]
+            self.idle.append(lease.slot)
+            return True
+
+# Step 1: Borrow the only connection and try a second checkout.
+pool = ConnectionPool(["db-1"])
+first = pool.acquire()
+try:
+    pool.acquire()
+except RuntimeError as error:
+    print(error)
+# Step 2: A new borrower gets a fresh lease on the same slot.
+pool.release(first)
+second = pool.acquire()
+print("Reused:", second.slot)
+# Step 3: A delayed release from the first borrower cannot free it.
+print("Stale release:", pool.release(first))
+print("Current release:", pool.release(second))`,
+    output:"Pool busy\nReused: db-1\nStale release: False\nCurrent release: True",
+  },
+  "Design a group chat with read receipts": {
+    intro:"Message order belongs to the room. Reading progress belongs to each member.",
+    estimate:"For 1,000 messages and 20 members, store 1,000 ordered messages, a retry index, and 20 read positions. A per-message receipt matrix could require 20,000 entries.",
+    scope:"This example keeps the room in memory and processes one operation at a time.",
+    code:`from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Message:
+    seq: int
+    text: str
+
+class Conversation:
+    def __init__(self, members):
+        self.read_through = dict.fromkeys(members, 0)
+        self.messages = []
+        self.receipts = {}
+
+    def send(self, sender, key, text):
+        if sender not in self.read_through:
+            raise ValueError("Unknown member")
+        identity = (sender, key)
+        if identity in self.receipts:
+            message = self.receipts[identity]
+            if message.text != text:
+                raise ValueError("Conflicting retry")
+            return message
+        message = Message(len(self.messages) + 1, text)
+        self.messages.append(message)
+        self.receipts[identity] = message
+        return message
+
+    def mark_read(self, member, seq):
+        if not 0 <= seq <= len(self.messages):
+            raise ValueError("Unknown position")
+        self.read_through[member] = max(self.read_through[member], seq)
+
+# Step 1: Send two messages to a conversation.
+room = Conversation(["Ava", "Ben"])
+room.send("Ava", "a1", "Hello")
+second = room.send("Ava", "a2", "Meet at noon?")
+# Step 2: Retry the second send after a lost acknowledgment.
+print("Retry sequence:", room.send("Ava", "a2", "Meet at noon?").seq)
+print("Messages:", len(room.messages))
+# Step 3: Ben's phone reports an older position after his laptop.
+room.mark_read("Ben", second.seq)
+room.mark_read("Ben", 1)
+print("Read through:", room.read_through["Ben"])`,
+    output:"Retry sequence: 2\nMessages: 2\nRead through: 2",
+  },
+  "Design a limit order matching engine": {
+    intro:"A limit price sets the worst price the incoming participant will accept. A fill records a quantity that actually traded.",
+    estimate:"With N resting orders and K eligible ones, scanning costs O(N) and sorting candidates costs O(K log K). At most K fills result from one incoming order.",
+    scope:"One book processes orders in arrival order for one instrument.",
+    code:`from dataclasses import dataclass
+
+@dataclass
+class Order:
+    sequence: int
+    side: str
+    price: int
+    remaining: int
+
+class OrderBook:
+    def __init__(self):
+        self.open = []
+        self.sequence = 0
+
+    def place(self, side, price, quantity):
+        if side not in ("buy", "sell") or price <= 0 or quantity <= 0:
+            raise ValueError("Invalid order")
+        self.sequence += 1
+        incoming = Order(self.sequence, side, price, quantity)
+        buys = side == "buy"
+        eligible = [o for o in self.open if o.side != side and
+                    (o.price <= price if buys else o.price >= price)]
+        eligible.sort(key=lambda o: (o.price if buys else -o.price, o.sequence))
+        fills = []
+        for resting in eligible:
+            taken = min(resting.remaining, incoming.remaining)
+            resting.remaining -= taken
+            incoming.remaining -= taken
+            fills.append((resting.sequence, resting.price, taken))
+            if incoming.remaining == 0:
+                break
+        self.open = [o for o in self.open if o.remaining]
+        if incoming.remaining:
+            self.open.append(incoming)
+        return fills
+
+# Step 1: Queue two sells at 50 and a more expensive sell at 52.
+book = OrderBook()
+book.place("sell", 50, 2)
+book.place("sell", 50, 4)
+book.place("sell", 52, 1)
+# Step 2: Buy five units with a limit of 51. The earlier seller fills first.
+print("Fills:", book.place("buy", 51, 5))
+# Step 3: Inspect the unmatched quantities at both prices.
+print("Resting:", [(o.price, o.remaining) for o in book.open])`,
+    output:"Fills: [(1, 50, 2), (2, 50, 3)]\nResting: [(50, 1), (52, 1)]",
+  },
+  "Design an extensible file search": {
+    intro:"Start with two questions. Which entry do we visit next, and does this file meet the caller’s criteria?",
+    estimate:"A full search visits N entries once. For two constant-time predicates this costs O(N). The pending stack can hold O(N) entries in a wide directory. Results can be consumed one at a time.",
+    scope:"An in-memory directory tree makes traversal order and filter results reproducible.",
+    code:`from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class File:
+    name: str
+    size: int
+
+@dataclass
+class Directory:
+    children: list
+
+class FileSearch:
+    def find(self, root, matches):
+        pending = [root]
+        while pending:
+            item = pending.pop()
+            if isinstance(item, Directory):
+                pending.extend(reversed(item.children))
+            elif matches(item):
+                yield item.name
+
+# Step 1: Build a directory tree containing text and image files.
+root = Directory([File("log.txt", 40), Directory([
+    File("notes.txt", 12), File("photo.jpg", 60)])])
+# Step 2: Combine two independent rules and stream the matches.
+text_file = lambda file: file.name.endswith(".txt")
+large = lambda file: file.size >= 40
+search = FileSearch()
+print("Large text:", list(search.find(root, lambda f: text_file(f) and large(f))))
+# Step 3: Change the rule and reuse exactly the same traversal.
+print("Any large file:", list(search.find(root, large)))`,
+    output:"Large text: ['log.txt']\nAny large file: ['log.txt', 'photo.jpg']",
+  },
 };
