@@ -15,7 +15,7 @@ function aiStudyCollection(topic) {
     <h2 class="ai-study-heading">Study notes</h2>
     <ul class="ai-study-index panel" aria-label="${plainText(topic.title)} study notes">
       ${sources.map(source => `<li><a href="${aiSourceLink(topic, source)}">
-        <strong>${plainText(aiSourceListTitle(source.title))}</strong>
+        <span>${plainText(aiSourceListTitle(source.title))}</span>
         <small>${source.count} ${source.unit.toLowerCase()}${source.count === 1 ? '' : 's'}${source.excerpt ? ' · Defensive excerpts' : ''}</small>
       </a></li>`).join('')}
     </ul>
