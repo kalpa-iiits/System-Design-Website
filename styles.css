@@ -486,3 +486,20 @@ main[data-view="topics"]>.filters .filter{flex:none}
 .account-identity{display:grid;gap:5px;background:var(--bg);padding:13px;border-radius:8px;overflow-wrap:anywhere}
 .account-identity strong{color:var(--text)}
 @media(max-width:580px){#sync-dialog{margin:4vh auto auto;max-height:90vh}.sync-panel{padding:20px}#sync-open{padding-inline:9px}.topbar{gap:8px}}
+
+.overview-progress { padding:clamp(.75rem,2vw,1.25rem); }
+.overview-progress > p,.overview-hld-stats { color:var(--muted); font-size:var(--type-control); }
+.overview-progress ul { list-style:none; padding:0; margin:.5rem 0 0; }
+.overview-progress-group { border-top:1px solid var(--border); }
+.overview-progress-group > summary,.overview-progress-row { display:flex; align-items:center; gap:.65rem; padding:.65rem .15rem; }
+.overview-progress-group > summary { cursor:pointer; }
+.overview-progress-group > summary::-webkit-details-marker { display:none; }
+.overview-progress-group > summary::before { content:'▸'; color:var(--mint); }
+.overview-progress-group[open] > summary::before { content:'▾'; }
+.overview-progress-group > summary > :first-child,.overview-progress-row > :first-child { flex:1; min-width:0; overflow-wrap:anywhere; }
+.overview-progress-children { margin:0 0 .5rem clamp(.25rem,1.5vw,1rem); padding-left:clamp(.3rem,1vw,.75rem); border-left:1px solid var(--border); }
+.overview-progress-row + .overview-progress-row { border-top:1px solid var(--border); }
+.overview-progress-row > :last-child { color:var(--muted); font-size:var(--type-caption); }
+.overview-progress-row a:hover { color:var(--mint); }
+
+main[data-view="overview"] .metrics { grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); }

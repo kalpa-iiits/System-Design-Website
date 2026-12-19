@@ -176,49 +176,6 @@ function topicGrid(items, revision = false) {
   </article>`).join('')}</div>`;
 }
 
-function overview() {
-  const results = Object.values(progress.interview);
-  const attempted = results.filter(result => result !== 'unanswered').length;
-  const correct = results.filter(result => result === 'correct').length;
-  const stats = [
-    [`${progress.reviewed.length} / ${topics.length}`, 'Topics reviewed', '✓', 'mint'],
-    [number.format(results.length), 'Answers revealed', '◇', 'blue'],
-    [attempted ? `${number.format(correct / attempted * 100)}%` : '—', 'First-attempt accuracy', '◎', 'violet'],
-    [progress.saved.length, 'Saved topics', '☆', 'amber'],
-  ];
-  const reviewedIds = new Set(progress.reviewed);
-  return `<header class="overview-heading">
-    ${heading('Overview', 'Track your revision progress and interview question practice.')}
-    ${progress.last ? action('Continue revision →', `#topic/${progress.last}`, true) : action('Browse topics →', '#topics', true)}
-  </header>
-  <section class="panel section-progress"><h2>Section progress</h2>
-    <ul class="overview-categories">${navigation.slice(1).map(([id, label]) =>
-      `<li><a href="#${id}">${plainText(label)}</a>${progressMeter(sectionProgress(id), label + ' progress')}</li>`).join('')}</ul></section>
-  <section class="metrics" aria-label="Study analytics">${stats.map(([value,label,icon,tone]) => `<div class="metric tone-${tone}"><span class="icon-tile" aria-hidden="true">${icon}</span><div><strong>${value}</strong><small>${label}</small></div></div>`).join('')}</section>
-  <div class="overview-breakdown">
-    <section class="panel" aria-labelledby="review-breakdown">
-      <h2 id="review-breakdown">Review progress by category</h2>
-      <ul class="overview-categories">${Object.entries(groups).map(([id, group]) => {
-        const category = topics.filter(topic => topic.group === id);
-        const count = category.filter(topic => reviewedIds.has(topic.id)).length;
-        return `<li class="tone-${group.tone}">
-          <div><span>${group.name}</span><span>${count} of ${category.length}</span></div>
-          <progress max="${category.length}" value="${count}" aria-label="${group.name} topics reviewed"></progress>
-        </li>`;
-      }).join('')}</ul>
-    </section>
-    <section class="panel overview-practice" aria-labelledby="practice-breakdown">
-      <h2 id="practice-breakdown">Interview question results</h2>
-      <dl>
-        <div><dt>Correct on first reveal</dt><dd>${number.format(correct)}</dd></div>
-        <div><dt>Incorrect on first reveal</dt><dd>${number.format(attempted - correct)}</dd></div>
-        <div><dt>Revealed without a selection</dt><dd>${number.format(results.length - attempted)}</dd></div>
-      </dl>
-      <p>Choose an option before revealing the answer to count it toward accuracy.</p>
-    </section>
-  </div>`;
-}
-
 function topicMatches(query, group = 'all') {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const primary = [];
