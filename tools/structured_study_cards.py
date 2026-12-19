@@ -1,6 +1,7 @@
 """Read the RAG and MCP sources as structured study cards."""
 
 import ctypes
+import json
 import re
 import subprocess
 from collections import defaultdict, deque
@@ -432,12 +433,71 @@ def interview_cards(lines, redact):
     return cards, groups
 
 
+def attach_rag_outputs(cards, path, redact):
+    # Match saved notebook cells to the same examples in the cumulative PDF.
+    # PDF line wrapping can split a word or clip the end of a long input line.
+    saved = defaultdict(list)
+    for notebook in sorted((path.parent / "Updated").glob("*.ipynb")):
+        for cell in json.loads(notebook.read_text())["cells"]:
+            outputs = cell.get("outputs", [])
+            if outputs:
+                source = "".join(cell["source"]).strip()
+                key = "".join(source.split())[:70]
+                saved[key].append((source, outputs))
+
+    if not saved:
+        return
+    # Explanatory chapters repeat fragments. Attach results to the full run.
+    def run_coverage(card):
+        keys = {"".join(value.split())[:70] for kind, value in card["blocks"] if kind == "code"}
+        return len(keys.intersection(saved))
+
+    for card in sorted(cards, key=run_coverage, reverse=True):
+        blocks = []
+        raw = card["blocks"]
+        i = 0
+        while i < len(raw):
+            kind, value = raw[i]
+            i += 1
+            if kind != "code":
+                blocks.append([kind, value])
+                continue
+            key = "".join(value.split())[:70]
+            if not saved.get(key):
+                blocks.append([kind, value])
+                continue
+            source, outputs = saved[key].pop(0)
+            blocks.append(["code", redact(source)])
+            for output in outputs:
+                data = output.get("data", {})
+                if "image/png" in data:
+                    blocks.append(["output-png", "".join(data["image/png"]).strip()])
+                else:
+                    text = "".join(output.get("text", data.get("text/plain", "")))
+                    text = re.sub(r"\x1b\[[0-9;]*m", "", text).rstrip()
+                    if text:
+                        blocks.append(["output", redact(text)])
+            # The PDF may also contain a wrapped copy of this same result.
+            if i < len(raw) and raw[i] == ["image-text", "__start__\ntool_calling_llm\ntools\n__end__"]:
+                i += 1
+            if i < len(raw) and raw[i][0] == "code":
+                next_text = "".join(raw[i][1].split())[:40]
+                normalized = "".join(blocks[-1][1].split())
+                if blocks[-1][0] == "output" and next_text and (
+                        normalized.startswith(next_text) or
+                        (next_text.startswith("====") and "HumanMessage" in next_text)):
+                    i += 1
+        card["blocks"] = blocks
+
+
 def rag_study_cards(path, mode, redact):
     lines = pdf_lines(path)
     cards, groups = guide_chapters(lines, redact) if mode == "guide" else interview_cards(lines, redact)
     for card in cards:
         card["blocks"] = [block for block in card["blocks"]
                           if not (block[0] == "code-label" and PROMPT.fullmatch(block[1]))]
+    if mode == "guide":
+        attach_rag_outputs(cards, path, redact)
     return cards, groups
 
 

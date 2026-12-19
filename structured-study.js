@@ -106,6 +106,12 @@ function structuredStudyBody(card, source) {
     if (kind === 'heading') return '<h3 class="backend-section-label">' + backendInline(value) + '</h3>';
     if (kind === 'code-label') return '<p class="structured-code-label">' + plainText(value) + '</p>';
     if (kind === 'code') return aiNoteCode(value);
+    if (kind === 'output' || kind === 'output-png') {
+      const result = kind === 'output'
+        ? `<pre class="backend-code" tabindex="0">${plainText(value)}</pre>`
+        : `<img src="data:image/png;base64,${plainText(value)}" alt="Graph output showing the tool-calling model, tools, start, and end" style="max-width:100%;height:auto">`;
+      return `<div class="backend-example"><div class="backend-example-top"><span class="backend-code-language">Output</span></div>${result}</div>`;
+    }
     if (kind === 'diagram' && /^figure-\d+\.webp$/.test(value)) {
       if (Object.hasOwn(mcpDiagrams, value)) {
         return `<request-walkthrough data-figure="${value}" data-level="3"></request-walkthrough>`;
