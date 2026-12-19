@@ -87,6 +87,7 @@ function structuredStudyBody(card, source) {
     }
     if (kind === 'output-status') return `<p class="rag-output-status">${plainText(value)}</p>`;
     if (kind === 'output-format' || kind === 'output-example') return `<div class="backend-example"><div class="backend-example-top"><span class="backend-code-language">${kind === 'output-example' ? 'Example output from the notes' : 'Output format · varies by run'}</span></div><pre class="backend-code" tabindex="0">${plainText(value)}</pre></div>`;
+    if (kind === 'lld-class-diagram') return `<request-walkthrough data-lld="${plainText(value)}" data-level="3"></request-walkthrough>`;
     if (kind === 'pattern-diagram') return `<request-walkthrough data-pattern data-lld="${plainText(value)}" data-level="3"></request-walkthrough>`;
     if (kind === 'output' || kind === 'demo-output' || kind === 'output-png') {
       const result = kind !== 'output-png'
@@ -112,9 +113,7 @@ function structuredStudyBody(card, source) {
     return '<p>' + backendInline(value) + '</p>';
   }).join('');
   const reference = card.reference ? `<p><a class="text-link" href="${plainText(card.reference)}" target="_blank" rel="noopener">MCP specification ↗</a></p>` : '';
-  const classDiagram = source.id === 'lld-interview'
-    ? `<request-walkthrough data-lld="${plainText(card.title)}" data-level="3"></request-walkthrough>` : '';
-  return body + reference + classDiagram;
+  return body + reference;
 }
 
 function structuredStudyCard(topic, source, index) {

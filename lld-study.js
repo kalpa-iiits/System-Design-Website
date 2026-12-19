@@ -160,7 +160,7 @@ print(checkout.pay(1200), checkout.pay(6000))`, 'approved declined'],
       const start = cards.length;
       for (const [name, ...parts] of entries) {
         const prompt = mode === 'interview' ? parts.shift() : undefined;
-        cards.push({title:name, prompt, blocks:format(parts)});
+        cards.push({title:name, prompt, blocks:format(parts, name)});
       }
       return {title, start, count:entries.length};
     });
@@ -174,9 +174,6 @@ print(checkout.pay(1200), checkout.pay(6000))`, 'approved declined'],
     collection('guide', lessons, ([idea, example, check, examples = []]) => [
       ['paragraph',idea], ['heading','Worked example'], ['paragraph',example], ...examples, ['heading','Check your design'], ['paragraph',check],
     ]),
-    collection('interview', exercises, ([objects, flow, tests]) => [
-      ['heading','Classes and responsibilities'], ['paragraph',objects],
-      ['heading','Request flow'], ['paragraph',flow], ['heading','Edge cases to test'], ['paragraph',tests],
-    ]),
+    collection('interview', exercises, (parts, name) => lldInterviewWalkthrough(name, parts)),
   ];
 }
