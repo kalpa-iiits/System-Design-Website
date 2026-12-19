@@ -80,6 +80,17 @@ function structuredStudyBody(card) {
     if (kind === 'heading') return '<h3 class="backend-section-label">' + backendInline(value) + '</h3>';
     if (kind === 'code-label') return '<p class="structured-code-label">' + plainText(value) + '</p>';
     if (kind === 'code') return aiNoteCode(value);
+    if (kind === 'diagram' && /^figure-\d+\.webp$/.test(value)) {
+      if (Object.hasOwn(mcpDiagrams, value)) {
+        return `<request-walkthrough data-figure="${value}" data-level="3"></request-walkthrough>`;
+      }
+      const source = `mcp-figures/${value}`;
+      return `<figure class="mcp-original-figure">
+        <a href="${source}" target="_blank" rel="noopener" aria-label="Open original diagram for ${plainText(card.title)}">
+          <img src="${source}" alt="Diagram for ${plainText(card.title)}" loading="lazy" decoding="async">
+        </a>
+      </figure>`;
+    }
     if (kind === 'table') return backendTable(value);
     if (kind === 'image-text' || kind === 'verified-image-text') return aiNoteTranscript(value, kind === 'verified-image-text');
     if (kind === 'list' || kind === 'numbered') {

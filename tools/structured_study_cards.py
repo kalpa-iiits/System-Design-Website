@@ -3,7 +3,7 @@
 import ctypes
 import re
 import subprocess
-from collections import defaultdict
+from collections import defaultdict, deque
 from dataclasses import dataclass
 from pathlib import Path
 from xml.etree import ElementTree
@@ -150,19 +150,24 @@ def mcp_code_rows(page):
     return result
 
 
-def pdf_lines(path: Path, *, mcp=False):
+def pdf_lines(path: Path, *, mcp=False, figure_directory=None):
     tree = ElementTree.fromstring(subprocess.check_output(
         ["pdftohtml", "-q", "-xml", "-i", "-stdout", str(path)]
     ))
     fonts = {node.get("id"): (int(node.get("size")), bool(re.search(r"Menlo|Inconsolata", node.get("family", ""))))
              for node in tree.iter("fontspec")}
-    images = pdf_image_blocks(path)
+    positions = defaultdict(deque)
     result = []
     with PdfDocument(path) as doc:
         regions, code_rows = {}, {}
         for i, page in enumerate(doc, 1):
             try:
                 regions[i] = pdf_table_rows(page)
+                if figure_directory is not None:
+                    for image in page.get_objects(filter=(raw.FPDF_PAGEOBJ_IMAGE,)):
+                        width, height = image.get_px_size()
+                        top = round((page.get_height() - image.get_bounds()[3]) * 1.5)
+                        positions[i, width, height].append(top)
                 if mcp:
                     code_rows[i] = mcp_code_rows(page)
                     for xs, ys, _ in table_grids(page):
@@ -174,6 +179,7 @@ def pdf_lines(path: Path, *, mcp=False):
                             regions[i].append(rows)
             finally:
                 page.close()
+    images = pdf_image_blocks(path, figure_directory, positions)
     for page in tree.findall("page"):
         number = int(page.get("number"))
         fragments = []
@@ -224,9 +230,12 @@ def pdf_lines(path: Path, *, mcp=False):
                     left, code = code_rows[number][saved]
             page_lines.append(Line(number, row[0][0], left, max(part[2] for part in row), size, mono,
                                    text, compact, code=code, prompt=prompt))
+        deferred_images = []
+        for kind, text, y in images.get(number, []):
+            line = Line(number, y or 0, 0, 0, 0, False, text, (), image_kind=kind)
+            (deferred_images if y is None else page_lines).append(line)
         result.extend(sorted([*page_lines, *tables], key=lambda line: line.y))
-        for kind, text in images.get(number, []):
-            result.append(Line(number, 0, 0, 0, 0, False, text, (), image_kind=kind))
+        result.extend(deferred_images)
     return result
 
 
@@ -439,8 +448,8 @@ MCP_CHAPTERS = (
 )
 
 
-def mcp_study_cards(path, redact):
-    lines = pdf_lines(path, mcp=True)
+def mcp_study_cards(path, redact, figure_directory=None):
+    lines = pdf_lines(path, mcp=True, figure_directory=figure_directory)
     marks = [i for i, row in enumerate(lines)
              if row.size == 37 and re.fullmatch(r"Chapter [1-8]", row.text)]
     if len(marks) != len(MCP_CHAPTERS):

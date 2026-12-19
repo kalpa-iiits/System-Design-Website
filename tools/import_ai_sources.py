@@ -179,7 +179,7 @@ def read_document(path):
         pages = raw.removesuffix("\f").split("\f")
         images_by_page = pdf_image_blocks(path)
         return [], [
-            encode([("text", text), *images_by_page.get(page, [])])
+            encode([("text", text), *((kind, value) for kind, value, _ in images_by_page.get(page, []))])
             for page, text in enumerate(pages, 1)
         ], "Page"
     raw = path.read_text(encoding="utf-8")
@@ -243,7 +243,7 @@ def main(input_root):
             if mode:
                 if topic == "mcp":
                     if path:
-                        sections, groups = mcp_study_cards(path, redact)
+                        sections, groups = mcp_study_cards(path, redact, ROOT / "mcp-figures")
                         guide_groups = groups
                     else:
                         sections, groups = mcp_interview_cards(guide_groups)

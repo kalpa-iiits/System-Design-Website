@@ -37,11 +37,25 @@ function diagramAccent(name) {
 class RequestWalkthrough extends HTMLElement {
   connectedCallback() {
     if (this.diagram) return;
-    this.topic = topics[Number(this.dataset.topic) - 1];
-    const page = Array.from({length:this.topic.end - this.topic.page + 1}, (_,i) => this.topic.page+i)
-      .find(number => sourcePages[number - 1][1].length);
-    const [figure] = sourcePages[page - 1][1];
-    this.diagram = diagramHotspots[page];
+    let file, source, title, alt;
+    if (this.dataset.figure) {
+      this.diagram = mcpDiagrams[this.dataset.figure];
+      if (!this.diagram) return;
+      file = this.dataset.figure;
+      source = `mcp-figures/${file}`;
+      title = this.diagram.title;
+      alt = title;
+    } else {
+      this.topic = topics[Number(this.dataset.topic) - 1];
+      const page = Array.from({length:this.topic.end - this.topic.page + 1}, (_,i) => this.topic.page+i)
+        .find(number => sourcePages[number - 1][1].length);
+      const [figure] = sourcePages[page - 1][1];
+      this.diagram = diagramHotspots[page];
+      file = figure.file;
+      source = `source-figures/${file}`;
+      title = 'Architecture diagram';
+      alt = `${this.topic.title} architecture diagram from PDF page ${page}`;
+    }
     const {size:[width,height], components, routes} = this.diagram;
     this.routes = routes;
     this.pathIndex = 0;
@@ -50,11 +64,10 @@ class RequestWalkthrough extends HTMLElement {
     this.timer = null;
 
     const headingTag = this.dataset.level === '3' ? 'h3' : 'h2';
-    const source = `source-figures/${figure.file}`;
-    this.readableWidth = Math.round(width * (figure.file.endsWith('.jpg') ? .56 : .72));
-    this.innerHTML = `<section class="walkthrough" aria-label="${plainText(this.topic.title)} architecture diagram">
+    this.readableWidth = Math.round(width * (file.endsWith('.jpg') ? .56 : .72));
+    this.innerHTML = `<section class="walkthrough" aria-label="${plainText(this.topic ? this.topic.title + ' architecture diagram' : title)}">
       <div class="walkthrough-heading">
-        <${headingTag}>Architecture diagram</${headingTag}>
+        <${headingTag}>${plainText(title)}</${headingTag}>
         <p>Click a component or use Next to follow the selected path.</p>
       </div>
       ${routes.length > 1 ? `<div class="walkthrough-scenarios" role="group" aria-label="Request paths">
@@ -71,7 +84,7 @@ class RequestWalkthrough extends HTMLElement {
       </div>
       <div class="diagram-viewport" data-diagram-view="read" role="group" tabindex="0" aria-label="Scrollable architecture diagram">
         <div class="diagram-image" style="--diagram-fit:${width < height ? '420px' : '100%'};--diagram-read-width:${this.readableWidth}px">
-          <img src="${source}" alt="${plainText(this.topic.title)} architecture diagram from PDF page ${page}" width="${width}" height="${height}" loading="lazy" decoding="async">
+          <img src="${source}" alt="${plainText(alt)}" width="${width}" height="${height}" loading="lazy" decoding="async">
           ${components.map(([x,y,w,h,name],index) => `<button type="button" class="diagram-hotspot" data-walk-step="${index}" data-accent="${diagramAccent(name)}"
             style="left:${x/width*100}%;top:${y/height*100}%;width:${w/width*100}%;height:${h/height*100}%"
             aria-label="${plainText(name)}" title="${plainText(name)}"></button>`).join('')}
@@ -145,7 +158,7 @@ class RequestWalkthrough extends HTMLElement {
   updateSelection(index, focus = false) {
     const inPath = this.inspected === null;
     const [,,,,name, note] = this.diagram.components[index];
-    const explanation = note || componentGuide(this.topic, name);
+    const explanation = note || (this.topic && componentGuide(this.topic, name));
     const completed = new Set(this.steps.slice(0,this.stepIndex));
     this.nodes.forEach((node, i) => {
       if (i === index) node.setAttribute('aria-current', 'step');

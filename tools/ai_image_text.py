@@ -1,4 +1,4 @@
-"""Extract embedded chart, screenshot, and diagram text without publishing the images."""
+"""Extract embedded chart, screenshot, and diagram text and export original MCP figures."""
 
 import base64
 import hashlib
@@ -160,27 +160,53 @@ def read_image_text(data):
     return digest, result
 
 
-def pdf_image_blocks(path):
+def pdf_image_blocks(path, figure_directory=None, positions=None):
     listing = subprocess.check_output(["pdfimages", "-list", str(path)], text=True)
-    images = {}
+    images, masks = {}, {}
     for line in listing.splitlines()[2:]:
         fields = line.split()
-        if len(fields) >= 5 and fields[2] == "image" and int(fields[3]) >= 32 and int(fields[4]) >= 20:
-            images[int(fields[1])] = int(fields[0])
+        if len(fields) < 5:
+            continue
+        page, index, width, height = (int(fields[i]) for i in (0, 1, 3, 4))
+        if fields[2] == "image" and width >= 32 and height >= 20:
+            images[index] = (page, width, height)
+        elif fields[2] in ("smask", "mask") and images.get(index - 1) == (page, width, height):
+            masks[index - 1] = index
     if not images:
         return {}
+    if figure_directory is not None:
+        figure_directory.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as directory:
         prefix = str(Path(directory) / "image")
         subprocess.run(["pdfimages", "-png", str(path), prefix], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        items = [(file, int(file.stem.rsplit("-", 1)[1])) for file in sorted(Path(directory).glob("image-*.png"))]
-        jobs = [(images[index], OCR.submit(lambda path: read_image_text(path.read_bytes()), file))
-                for file, index in items if index in images]
+        files = {int(file.stem.rsplit("-", 1)[1]): file for file in Path(directory).glob("image-*.png")}
+        jobs = [(index, file, OCR.submit(lambda path: read_image_text(path.read_bytes()), file))
+                for index, file in sorted(files.items()) if index in images]
         pages, seen = {}, set()
-        for page, job in jobs:
+        for index, file, job in jobs:
+            page, width, height = images[index]
+            locations = positions.get((page, width, height)) if positions is not None else None
+            y = locations.popleft() if locations else None
             digest, text = job.result()
-            if text and digest not in seen:
+            if digest in seen:
+                continue
+            # Smaller images are usually icons. These two large images are tables.
+            figure_size = (width >= 360 and height >= 75) or (width >= 230 and height >= 375)
+            is_figure = figure_directory is not None and figure_size and index not in (221, 497)
+            if is_figure:
+                filename = f"figure-{index:03d}.webp"
+                with Image.open(file) as image:
+                    drawing = image.convert("RGB")
+                    if index in masks:
+                        with Image.open(files[masks[index]]) as mask:
+                            # PDF backgrounds are white in the source guide.
+                            drawing = Image.composite(drawing, Image.new("RGB", image.size, "white"), mask.convert("L"))
+                    drawing.save(figure_directory / filename, lossless=True)
+                pages.setdefault(page, []).append(("diagram", filename, y))
+            if text:
                 kind = "verified-image-text" if digest in MCP_DIAGRAM_TEXT else "image-text"
-                pages.setdefault(page, []).append((kind, text))
+                pages.setdefault(page, []).append((kind, text, y if is_figure else None))
+            if is_figure or text:
                 seen.add(digest)
         return pages
 

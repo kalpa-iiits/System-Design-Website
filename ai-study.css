@@ -43,3 +43,7 @@ main:has(> .ai-study-index) > .page-heading h1{font-weight:var(--weight-label)}
   .nav{min-width:0;grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:thin}
   .nav a{padding-inline:8px}
 }
+
+.mcp-original-figure{margin:0;width:fit-content;max-width:100%;overflow:hidden;border:1px solid var(--border);border-radius:12px}
+.mcp-original-figure img{display:block;max-width:100%;height:auto}
+request-walkthrough[data-figure] .diagram-image img{filter:none;mix-blend-mode:normal}
