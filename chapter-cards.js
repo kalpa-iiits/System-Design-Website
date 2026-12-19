@@ -65,7 +65,7 @@ function chapterBlocks(topic) {
         if (!major && tail.replace(/^[:—–]\s*/,'').trim()) {
           lead = text.slice(0,label.length + (text[label.length] === ':' ? 1 : 0));
           pending.push(raw);
-        } else blocks.push({page,section,kind:'heading',lines:[raw]});
+        } else blocks.push({page,section,kind:major ? 'section-title' : 'heading',lines:[raw]});
         continue;
       }
       pending.push(raw);
@@ -184,6 +184,7 @@ function chapterCardPanel(topic, card) {
       continue;
     }
     previousTable = null;
+    if (kind === 'section-title') continue; // The card header already names this section.
     if (kind === 'diagram') pageBlocks.push(`<div class="chapter-inline-diagram">${walkthroughMarkup(topic, 3)}</div>`);
     else if (kind === 'heading') {
       if (lines[0].trim() !== card.title) pageBlocks.push(chapterHeading(lines[0].trim()));
