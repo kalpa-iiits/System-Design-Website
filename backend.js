@@ -172,13 +172,13 @@ function backendQuestion(chapter, index) {
         <h2 id="backend-question-title">${plainText(title)}</h2>
         <details class="backend-answer">
           <summary>Reveal answer</summary>
-          <div class="backend-answer-content">${backendAnswer(blocks)}</div>
+          <div class="backend-answer-content" data-read-lesson>${backendAnswer(blocks)}</div>
         </details>
       </div>
     </section>
     <footer class="revision-footer">
       <a class="btn" href="#backend">All backend topics</a>
-      ${reviewButton(backendLink(chapter, index))}
+      ${reviewStatus(backendLink(chapter, index))}
       <nav class="revision-adjacent" aria-label="Adjacent questions">
         ${questionArrow('Previous question', '←', previous)}
         ${questionArrow('Next question', '→', next)}

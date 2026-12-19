@@ -14,7 +14,7 @@ const navigation = [
 const supportingViews = {reader:'Chapter reader', flashcards:'Flashcards', quiz:'Quiz mode', lab:'Architecture lab', saved:'Saved topics'};
 const questionsPerTopic = interviewQuestionGroups(topics[0]).reduce((count, [, questions]) => count + questions.length, 0);
 
-const progress = { reviewed: [], saved: [], revisit: [], best: null, last: null, interview: {}, chapterReviews: {} };
+const progress = { reviewed: [], saved: [], revisit: [], best: null, last: null, interview: {}, readInterview: {}, chapterReviews: {} };
 try {
   const cached = JSON.parse(localStorage.getItem(storageKey));
   if (cached) {
@@ -33,6 +33,7 @@ try {
       if (match && topics[Number(match[1]) - 1] && Number(match[2]) >= 1 && Number(match[2]) <= questionsPerTopic
         && ['correct', 'incorrect', 'unanswered'].includes(result)) {
         progress.interview[key] = result;
+        if (!cached.readInterview || cached.readInterview[key]) progress.readInterview[key] = true;
       }
     }
   }
@@ -283,7 +284,7 @@ function chapterDeck(topic) {
   return `<div class="chapter-card-heading">
       <h2 id="chapter-card-title">${plainText(card.title)}</h2>
       <div class="chapter-heading-tools">
-        <button class="btn" data-action="review-card" aria-pressed="${chapterIsReviewed(topic.id, chapterCardIndex)}">${chapterIsReviewed(topic.id, chapterCardIndex) ? '✓ Card reviewed' : 'Mark card reviewed'}</button>
+        <span role="status" data-card-status>${chapterIsReviewed(topic.id, chapterCardIndex) ? '✓ Card reviewed' : 'Reading'}</span>
         <label class="chapter-jump"><select id="chapter-jump" aria-label="Jump to section">
           <option value="" selected disabled>Jump to section</option>${chapterJumpOptions(chapterCards)}
         </select></label>
@@ -294,7 +295,7 @@ function chapterDeck(topic) {
         </nav>
       </div>
     </div>
-    <div class="chapter-fragment" role="region" aria-labelledby="chapter-card-title" tabindex="0">${chapterCardPanel(topic,card)}</div>`;
+    <div class="chapter-fragment" role="region" aria-labelledby="chapter-card-title" tabindex="0"><div data-read-chapter>${chapterCardPanel(topic,card)}</div></div>`;
 }
 
 function updateChapterCard(index, focusSelector) {
@@ -311,7 +312,6 @@ function readChapterStep(direction, focusSelector) {
 
 function detail() {
   const t = currentTopic;
-  const reviewed = progress.reviewed.includes(t.id);
   const cardsDone = chapterCards.filter((_, i) => chapterIsReviewed(t.id, i)).length;
   const questionsDone = sdTopicProgress(t).done - cardsDone;
   const questionsPath = showInterviewQuestions ? '/questions' : '';
@@ -322,7 +322,7 @@ function detail() {
         <div><h1>${t.title}</h1><p>${t.pattern} · Topic ${t.id} of ${topics.length}</p></div>
       </div>
       <nav class="topic-view-tabs" aria-label="Topic views">
-        <a href="#topic/${t.id}" ${showInterviewQuestions ? '' : 'aria-current="page"'}>Chapter cards · ${cardsDone}/${chapterCards.length}</a>
+        <a href="#topic/${t.id}" ${showInterviewQuestions ? '' : 'aria-current="page"'}>Chapter cards · <span data-cards-done>${cardsDone}</span>/${chapterCards.length}</a>
         <a href="#topic/${t.id}/questions" ${showInterviewQuestions ? 'aria-current="page"' : ''}>Interview questions · <span data-sd-questions-done>${questionsDone}</span>/${questionsPerTopic}</a>
       </nav>
       <div class="revision-header-tools">
@@ -339,7 +339,6 @@ function detail() {
         ${t.id < topics.length ? `<a class="btn" href="#topic/${t.id+1}${questionsPath}" aria-label="Next topic" title="Next topic">→</a>`
           : '<button class="btn" type="button" aria-label="Next topic" disabled>→</button>'}
       </nav>
-      <button type="button" class="btn primary" data-action="review" data-value="${t.id}" aria-pressed="${reviewed}">${reviewed ? '✓ Cards reviewed' : 'Mark all cards reviewed'}</button>
     </footer>
   </article>`;
 }
@@ -522,26 +521,6 @@ main.addEventListener('click', event => {
       }
       break;
     }
-    case 'review-card': {
-      const topicId = currentTopic.id;
-      const marked = chapterCards.map((_, i) => chapterIsReviewed(topicId, i));
-      marked[chapterCardIndex] = !marked[chapterCardIndex];
-      progress.chapterReviews[topicId] = marked.flatMap((done, i) => done ? [i] : []);
-      setFlag('reviewed', topicId, marked.every(Boolean));
-      render();
-      main.querySelector('[data-action="review-card"]').focus({preventScroll:true});
-      return;
-    }
-    case 'review': {
-      const reviewed = !progress.reviewed.includes(id);
-      delete progress.chapterReviews[id];
-      setFlag('reviewed', id, reviewed);
-      if (!showInterviewQuestions) updateChapterCard(chapterCardIndex);
-      control.setAttribute('aria-pressed', String(reviewed));
-      control.textContent = reviewed ? '✓ Cards reviewed' : 'Mark all cards reviewed';
-      main.querySelector('.topic-view-tabs a').textContent = 'Chapter cards · ' + (reviewed ? chapterCards.length : 0) + '/' + chapterCards.length;
-      return;
-    }
     case 'deck': cardMode = value; buildDeck(); break;
     case 'shuffle': buildDeck(true); break;
     case 'flip': cardRevealed = true; break;
@@ -616,14 +595,19 @@ main.addEventListener('toggle', event => {
     ? (selected.closest('[data-correct]') ? 'correct' : 'incorrect')
     : 'unanswered';
   saveProgress();
+}, true);
+
+function recordInterviewRead(answer) {
+  progress.readInterview[answer.dataset.interviewQuestion] = true;
+  saveProgress();
   answer.querySelector('summary').textContent = '✓ Answer reviewed';
   const section = answer.closest('.interview-section');
   const entries = [...section.querySelectorAll('[data-interview-question]')];
   section.querySelector('[data-question-section-progress]').innerHTML = progressMeter(
-    studyTally(entries, entry => Object.hasOwn(progress.interview, entry.dataset.interviewQuestion)), 'Questions reviewed');
-  main.querySelector('[data-sd-questions-done]').textContent = Object.keys(progress.interview)
+    studyTally(entries, entry => Object.hasOwn(progress.readInterview, entry.dataset.interviewQuestion)), 'Questions reviewed');
+  main.querySelector('[data-sd-questions-done]').textContent = Object.keys(progress.readInterview)
     .filter(k => k.startsWith(currentTopic.id + '/')).length;
-}, true);
+}
 
 main.addEventListener('change', event => {
   if (event.target.id === 'reader-select') visit(readerLink(topics[Number(event.target.value) - 1]));

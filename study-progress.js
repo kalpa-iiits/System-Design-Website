@@ -25,32 +25,78 @@ window.addEventListener('storage', event => {
   if (control?.dataset.studyReview === key) updateStudyReview(control);
 });
 
-function reviewButton(key) {
-  const done = studyReviewed.has(key);
-  return `<button type="button" class="btn" data-study-review="${plainText(key)}" aria-pressed="${done}">${done ? '✓ Reviewed' : 'Mark reviewed'}</button>`;
+function reviewStatus(key) {
+  return `<span role="status" data-study-review="${plainText(key)}">${studyReviewed.has(key) ? '✓ Reviewed' : 'Reading'}</span>`;
 }
 
 function updateStudyReview(control) {
-  const done = studyReviewed.has(control.dataset.studyReview);
-  control.setAttribute('aria-pressed', String(done));
-  control.textContent = done ? '✓ Reviewed' : 'Mark reviewed';
+  control.textContent = studyReviewed.has(control.dataset.studyReview) ? '✓ Reviewed' : 'Reading';
 }
 
-document.querySelector('#main').addEventListener('click', event => {
-  const control = event.target.closest('[data-study-review]');
-  if (!control) return;
+function recordLessonRead(control) {
   const key = control.dataset.studyReview;
-  const done = !studyReviewed.has(key);
-  if (done) studyReviewed.add(key);
-  else studyReviewed.delete(key);
-  try {
-    if (done) localStorage.setItem(reviewPrefix + key, '1');
-    else localStorage.removeItem(reviewPrefix + key);
-  } catch {
-    document.querySelector('.local-status').lastChild.textContent = ' Progress available this session';
-  }
+  studyReviewed.add(key);
+  try { localStorage.setItem(reviewPrefix + key, '1'); }
+  catch { document.querySelector('.local-status').lastChild.textContent = ' Progress available this session'; }
   updateStudyReview(control);
-});
+}
+
+// Track visible vertical ranges so jumping straight to the end skips the unread middle.
+const readingSessions = new WeakMap();
+function hasReadContent(element, region) {
+  const bounds = element.getBoundingClientRect();
+  const frame = region.getBoundingClientRect();
+  const top = Math.max(0, frame.top + region.clientTop, bounds.top);
+  const bottom = Math.min(innerHeight, frame.top + region.clientTop + region.clientHeight, bounds.bottom);
+  if (bottom <= top || bounds.width === 0) return false;
+  let session = readingSessions.get(element);
+  if (!session || Math.abs(session.height - bounds.height) > 2) {
+    session = {ranges: [], height: bounds.height, elapsed: 0, last: 0};
+    readingSessions.set(element, session);
+  }
+  const now = performance.now();
+  if (session.last && now - session.last < 500) session.elapsed += now - session.last;
+  session.last = now;
+  const ranges = [...session.ranges, [top - bounds.top, bottom - bounds.top]].sort((a,b) => a[0] - b[0]);
+  session.ranges = [];
+  for (const range of ranges) {
+    const previous = session.ranges.at(-1);
+    if (previous && range[0] <= previous[1] + 2) previous[1] = Math.max(previous[1], range[1]);
+    else session.ranges.push(range);
+  }
+  return session.elapsed >= 2000 && session.ranges.length === 1 && session.ranges[0][0] <= 2 &&
+    session.ranges[0][1] >= bounds.height - 2 && bottom >= bounds.bottom - 2;
+}
+
+function checkReadingProgress() {
+  if (document.hidden || !document.hasFocus()) return;
+  const region = document.querySelector('#main .chapter-fragment');
+  if (!region) return;
+  const lesson = region.querySelector('[data-read-lesson]');
+  const status = document.querySelector('[data-study-review]');
+  if (lesson && status && !studyReviewed.has(status.dataset.studyReview) &&
+      !lesson.closest('details:not([open])') && hasReadContent(lesson, region)) recordLessonRead(status);
+  const card = region.querySelector('[data-read-chapter]');
+  if (card && !chapterIsReviewed(currentTopic.id, chapterCardIndex) && hasReadContent(card, region)) {
+    const id = currentTopic.id;
+    const cards = progress.chapterReviews[id] ||= [];
+    cards.push(chapterCardIndex);
+    setFlag('reviewed', id, cards.length === chapterCards.length);
+    main.querySelector('[data-card-status]').textContent = '✓ Card reviewed';
+    main.querySelector('[data-cards-done]').textContent = cards.length;
+  }
+  for (const answer of region.querySelectorAll('[data-interview-question][open]')) {
+    if (!progress.readInterview[answer.dataset.interviewQuestion] && hasReadContent(answer.querySelector('p'), region)) {
+      recordInterviewRead(answer);
+    }
+  }
+}
+
+let readingFrame = 0;
+document.addEventListener('scroll', () => {
+  if (!readingFrame) readingFrame = requestAnimationFrame(() => { readingFrame = 0; checkReadingProgress(); });
+}, true);
+setInterval(checkReadingProgress, 250);
 
 function studyTally(items, isDone) {
   return {done: items.filter(isDone).length, total: items.length};
@@ -70,7 +116,7 @@ function sdTopicProgress(topic) {
   const reviewed = progress.reviewed.includes(topic.id) ? cards : (progress.chapterReviews[topic.id] || []).length;
   let revealed = 0;
   for (let i = 1; i <= questionsPerTopic; i++) {
-    if (Object.hasOwn(progress.interview, topic.id + '/' + i)) revealed++;
+    if (Object.hasOwn(progress.readInterview, topic.id + '/' + i)) revealed++;
   }
   return {done: reviewed + revealed, total: cards + questionsPerTopic};
 }

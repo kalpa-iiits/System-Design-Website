@@ -129,7 +129,10 @@ function structuredStudyCard(topic, source, index) {
     };
     loadAiSource(source).then(cards => {
       const element = destination();
-      if (element) element.innerHTML = structuredStudyBody(cards[index], source);
+      if (element) {
+        element.innerHTML = structuredStudyBody(cards[index], source);
+        element.dataset.readLesson = "";
+      }
     }).catch(() => {
       const element = destination();
       if (element) element.textContent = 'These notes could not be loaded. Reload this page to try again.';
@@ -138,7 +141,7 @@ function structuredStudyCard(topic, source, index) {
   const step = (offset, label, arrow) => source.cards[index + offset] && index + offset >= first && index + offset < first + count
     ? `<a class="btn" href="${structuredStudyLink(topic, source.mode, index + offset)}" aria-label="${label}">${arrow}</a>`
     : `<button class="btn" type="button" aria-label="${label}" disabled>${arrow}</button>`;
-  const cardBody = `<div class="backend-answer-content structured-card-body" data-structured-card="${key}">
+  const cardBody = `<div class="backend-answer-content structured-card-body" data-structured-card="${key}" ${content ? "data-read-lesson" : ""}>
     ${content ? structuredStudyBody(content[index], source) : '<p role="status">Loading notes…</p>'}
   </div>`;
   return `<article class="revision-card ai-study-card tone-${interview ? 'blue' : topic.tone}">
@@ -161,7 +164,7 @@ function structuredStudyCard(topic, source, index) {
     </section>
     <footer class="revision-footer">
       <a class="btn" href="${structuredStudyLink(topic, source.mode)}">${interview ? 'All interview topics' : 'All study topics'}</a>
-      ${reviewButton(structuredStudyLink(topic, source.mode, index))}
+      ${reviewStatus(structuredStudyLink(topic, source.mode, index))}
       <nav class="revision-adjacent" aria-label="Adjacent ${unit}s">${step(-1, 'Previous ' + unit, '←')}${step(1, 'Next ' + unit, '→')}</nav>
     </footer>
   </article>`;
