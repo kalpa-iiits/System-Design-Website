@@ -1986,8 +1986,694 @@ const aiSourceIndex = {
       "id": "mcp-1",
       "title": "Model Context Protocol",
       "source": "Model Context Protocol",
-      "count": 229,
-      "unit": "Page"
+      "count": 113,
+      "unit": "Topic",
+      "mode": "guide",
+      "cards": [
+        {
+          "title": "Model Context Protocol (MCP) - Comprehensive Guide",
+          "page": 19
+        },
+        {
+          "title": "1. Introduction to MCP",
+          "page": 19
+        },
+        {
+          "title": "2. What is MCP?",
+          "page": 20
+        },
+        {
+          "title": "3. The MCP Trilogy",
+          "page": 21
+        },
+        {
+          "title": "4. Problem Statement: Learning in the Age of AI",
+          "page": 22
+        },
+        {
+          "title": "5. Solution Approach: AI Newsletter Automation",
+          "page": 24
+        },
+        {
+          "title": "6. Step 1: The Newsletter Structure",
+          "page": 24
+        },
+        {
+          "title": "7. Step 2: Defining the Process",
+          "page": 26
+        },
+        {
+          "title": "8. Step 3: Deciding the Tools",
+          "page": 27
+        },
+        {
+          "title": "9. Step 4: The Research Phase",
+          "page": 28
+        },
+        {
+          "title": "10. Step 5: The Editing Phase",
+          "page": 30
+        },
+        {
+          "title": "11. Step 6: The Designing Phase",
+          "page": 32
+        },
+        {
+          "title": "12. MCP Configuration",
+          "page": 34
+        },
+        {
+          "title": "13. Complete Workflow Diagram",
+          "page": 37
+        },
+        {
+          "title": "14. Key Takeaways",
+          "page": 38
+        },
+        {
+          "title": "15. Quick Reference",
+          "page": 39
+        },
+        {
+          "title": "Next Steps",
+          "page": 39
+        },
+        {
+          "title": "Additional Resources",
+          "page": 39
+        },
+        {
+          "title": "Link for slides",
+          "page": 41
+        },
+        {
+          "title": "1. Introduction",
+          "page": 41
+        },
+        {
+          "title": "2. The Arrival of LLMs",
+          "page": 42
+        },
+        {
+          "title": "3. Waves of Adoption",
+          "page": 45
+        },
+        {
+          "title": "4. The Problem of Fragmentation",
+          "page": 47
+        },
+        {
+          "title": "5. Understanding Context",
+          "page": 49
+        },
+        {
+          "title": "6. The Copy-Paste Hell",
+          "page": 52
+        },
+        {
+          "title": "7. The Solution: Function Calling",
+          "page": 53
+        },
+        {
+          "title": "8. Implications of Tools",
+          "page": 56
+        },
+        {
+          "title": "9. Problems with Tools",
+          "page": 57
+        },
+        {
+          "title": "10. Enter MCP: The Solution",
+          "page": 60
+        },
+        {
+          "title": "11. Benefits of MCP",
+          "page": 64
+        },
+        {
+          "title": "12. MCP Ecosystem Growth",
+          "page": 66
+        },
+        {
+          "title": "13. Summary and Key Takeaways",
+          "page": 67
+        },
+        {
+          "title": "Model Context Protocol (MCP) Architecture - Complete Guide",
+          "page": 69
+        },
+        {
+          "title": "1. Introduction to MCP",
+          "page": 69
+        },
+        {
+          "title": "2. MCP Architecture Overview",
+          "page": 70
+        },
+        {
+          "title": "3. Benefits of MCP Architecture",
+          "page": 74
+        },
+        {
+          "title": "4. MCP Primitives",
+          "page": 75
+        },
+        {
+          "title": "5. Primitives - Standard Operations",
+          "page": 78
+        },
+        {
+          "title": "6. MCP Data Layer",
+          "page": 79
+        },
+        {
+          "title": "7. MCP Transport Layer",
+          "page": 85
+        },
+        {
+          "title": "8. Complete Architecture Summary",
+          "page": 91
+        },
+        {
+          "title": "9. Quick Reference",
+          "page": 93
+        },
+        {
+          "title": "Key Takeaways",
+          "page": 94
+        },
+        {
+          "title": "MCP Lifecycle - Complete Comprehensive Guide",
+          "page": 95
+        },
+        {
+          "title": "Introduction",
+          "page": 95
+        },
+        {
+          "title": "What is MCP Lifecycle?",
+          "page": 95
+        },
+        {
+          "title": "Understanding Sessions",
+          "page": 96
+        },
+        {
+          "title": "The Three Stages of MCP Lifecycle",
+          "page": 97
+        },
+        {
+          "title": "Stage 1: Initialization Phase",
+          "page": 97
+        },
+        {
+          "title": "Version Negotiation",
+          "page": 101
+        },
+        {
+          "title": "Capability Negotiation",
+          "page": 102
+        },
+        {
+          "title": "Stage 2: Operation Phase",
+          "page": 107
+        },
+        {
+          "title": "Stage 3: Shutdown Phase",
+          "page": 111
+        },
+        {
+          "title": "Special Cases",
+          "page": 113
+        },
+        {
+          "title": "Complete MCP Lifecycle Flow Diagram",
+          "page": 120
+        },
+        {
+          "title": "Quick Reference",
+          "page": 121
+        },
+        {
+          "title": "Summary",
+          "page": 122
+        },
+        {
+          "title": "MCP Implementation: Practical Guide to Connecting Claude Desktop with MCP Servers",
+          "page": 123
+        },
+        {
+          "title": "1. Introduction and Recap",
+          "page": 123
+        },
+        {
+          "title": "2. Learning Strategy Overview",
+          "page": 124
+        },
+        {
+          "title": "3. Plan of Action",
+          "page": 125
+        },
+        {
+          "title": "4. Types of MCP Server Connections",
+          "page": 126
+        },
+        {
+          "title": "5. Understanding Connectors",
+          "page": 128
+        },
+        {
+          "title": "6. Why Not Use Connectors Always?",
+          "page": 129
+        },
+        {
+          "title": "7. Practical Implementation: Local MCP Servers",
+          "page": 131
+        },
+        {
+          "title": "8. Practical Implementation: Remote MCP Servers",
+          "page": 136
+        },
+        {
+          "title": "9. Discovering New MCP Servers",
+          "page": 139
+        },
+        {
+          "title": "10. Summary and Key Takeaways",
+          "page": 140
+        },
+        {
+          "title": "11. Quick Reference Tables",
+          "page": 141
+        },
+        {
+          "title": "Appendix: Architecture Diagrams",
+          "page": 143
+        },
+        {
+          "title": "Building Local MCP Server: Expense Tracker - Comprehensive Guide",
+          "page": 145
+        },
+        {
+          "title": "1. Introduction",
+          "page": 145
+        },
+        {
+          "title": "2. MCP Playlist Overview",
+          "page": 146
+        },
+        {
+          "title": "3. Understanding MCP SDK vs FastMCP",
+          "page": 147
+        },
+        {
+          "title": "4. Development Environment Setup",
+          "page": 151
+        },
+        {
+          "title": "5. Building a Demo MCP Server",
+          "page": 153
+        },
+        {
+          "title": "6. Building the Expense Tracker MCP Server",
+          "page": 156
+        },
+        {
+          "title": "7. Feature Implementation",
+          "page": 157
+        },
+        {
+          "title": "8. Using Resources for Category Management",
+          "page": 160
+        },
+        {
+          "title": "9. FastMCP and FastAPI Integration",
+          "page": 163
+        },
+        {
+          "title": "10. Complete Code Reference",
+          "page": 165
+        },
+        {
+          "title": "11. Best Practices",
+          "page": 169
+        },
+        {
+          "title": "12. Quick Reference",
+          "page": 170
+        },
+        {
+          "title": "Summary",
+          "page": 171
+        },
+        {
+          "title": "Creating and Deploying Remote MCP Servers",
+          "page": 173
+        },
+        {
+          "title": "1. Introduction",
+          "page": 173
+        },
+        {
+          "title": "2. Local vs Remote MCP Servers",
+          "page": 174
+        },
+        {
+          "title": "4. Step-by-Step Guide to Creating a Simple Remote MCP Server",
+          "page": 177
+        },
+        {
+          "title": "5. Deploying to FastMCP Cloud",
+          "page": 180
+        },
+        {
+          "title": "6. Integrating Expense Tracker MCP Server",
+          "page": 184
+        },
+        {
+          "title": "7. Solving Blocking and Concurrency Issues",
+          "page": 186
+        },
+        {
+          "title": "8. Overcoming Connection Limitations for Free Plan Users",
+          "page": 189
+        },
+        {
+          "title": "9. Addressing User Data Isolation and Authentication Issues",
+          "page": 191
+        },
+        {
+          "title": "10. Complete Code Reference",
+          "page": 193
+        },
+        {
+          "title": "11. Quick Reference Commands",
+          "page": 197
+        },
+        {
+          "title": "12. Best Practices and Recommendations",
+          "page": 198
+        },
+        {
+          "title": "References",
+          "page": 200
+        },
+        {
+          "title": "Building MCP Clients: Complete Guide",
+          "page": 201
+        },
+        {
+          "title": "Code",
+          "page": 201
+        },
+        {
+          "title": "1. Introduction",
+          "page": 201
+        },
+        {
+          "title": "2. MCP Client Development Approaches",
+          "page": 202
+        },
+        {
+          "title": "3. Architecture Overview",
+          "page": 204
+        },
+        {
+          "title": "4. Project Setup",
+          "page": 205
+        },
+        {
+          "title": "5. Building MCP Client Step-by-Step",
+          "page": 206
+        },
+        {
+          "title": "6. Connecting to Local MCP Servers",
+          "page": 210
+        },
+        {
+          "title": "7. Connecting to Remote MCP Servers",
+          "page": 212
+        },
+        {
+          "title": "8. Multi-Server Support",
+          "page": 213
+        },
+        {
+          "title": "9. Tool Invocation Lifecycle",
+          "page": 215
+        },
+        {
+          "title": "10. Streamlit GUI Integration",
+          "page": 218
+        },
+        {
+          "title": "11. Complete Code Examples",
+          "page": 222
+        },
+        {
+          "title": "12. Best Practices & Common Patterns",
+          "page": 226
+        },
+        {
+          "title": "13. Troubleshooting",
+          "page": 228
+        },
+        {
+          "title": "References",
+          "page": 229
+        }
+      ],
+      "groups": [
+        {
+          "title": "MCP foundations and the newsletter project",
+          "scope": "",
+          "start": 0,
+          "count": 18
+        },
+        {
+          "title": "Why MCP exists",
+          "scope": "",
+          "start": 18,
+          "count": 14
+        },
+        {
+          "title": "MCP architecture",
+          "scope": "",
+          "start": 32,
+          "count": 11
+        },
+        {
+          "title": "MCP lifecycle",
+          "scope": "",
+          "start": 43,
+          "count": 14
+        },
+        {
+          "title": "Connecting hosts to MCP servers",
+          "scope": "",
+          "start": 57,
+          "count": 13
+        },
+        {
+          "title": "Building a local MCP server",
+          "scope": "",
+          "start": 70,
+          "count": 14
+        },
+        {
+          "title": "Deploying remote MCP servers",
+          "scope": "",
+          "start": 84,
+          "count": 13
+        },
+        {
+          "title": "Building MCP clients",
+          "scope": "",
+          "start": 97,
+          "count": 16
+        }
+      ]
+    },
+    {
+      "id": "mcp-interview",
+      "title": "Interview Questions",
+      "source": "Practice based on the guide",
+      "count": 40,
+      "unit": "Question",
+      "practice": true,
+      "mode": "interview",
+      "cards": [
+        {
+          "title": "What problem does the Model Context Protocol solve?"
+        },
+        {
+          "title": "How would you divide an MCP-powered newsletter workflow?"
+        },
+        {
+          "title": "What belongs in an MCP server versus the host?"
+        },
+        {
+          "title": "When is a direct API call a reasonable alternative to MCP?"
+        },
+        {
+          "title": "How would you test a newsletter workflow before putting it into use?"
+        },
+        {
+          "title": "What is the difference between model function calling and MCP?"
+        },
+        {
+          "title": "Why does copying context into a chatbot scale poorly?"
+        },
+        {
+          "title": "Does adopting MCP eliminate every provider-specific dependency?"
+        },
+        {
+          "title": "How should an application decide what context to send to a server?"
+        },
+        {
+          "title": "What does adding a new MCP server change in a host?"
+        },
+        {
+          "title": "What are the roles of the MCP host, client, and server?"
+        },
+        {
+          "title": "How do tools, resources, and prompts differ?"
+        },
+        {
+          "title": "How does a client discover and call a tool?"
+        },
+        {
+          "title": "What is the difference between JSON-RPC and the MCP transport?"
+        },
+        {
+          "title": "Why should one server receive only its own request context?"
+        },
+        {
+          "title": "What happens during MCP initialization?"
+        },
+        {
+          "title": "What should a client do if the server chooses a protocol version it cannot support?"
+        },
+        {
+          "title": "Why distinguish a request from a notification?"
+        },
+        {
+          "title": "How should a client handle a slow tool call?"
+        },
+        {
+          "title": "What needs to happen when an MCP connection closes?"
+        },
+        {
+          "title": "When would you connect to a local server instead of a remote connector?"
+        },
+        {
+          "title": "What should a stdio MCP server write to stdout?"
+        },
+        {
+          "title": "How can you give a filesystem tool access to a project safely?"
+        },
+        {
+          "title": "How do you debug a server that appears in configuration but exposes no tools?"
+        },
+        {
+          "title": "Which settings should stay outside a committed MCP configuration?"
+        },
+        {
+          "title": "How would you divide the expense tracker into MCP capabilities?"
+        },
+        {
+          "title": "How should the expense tracker validate its inputs?"
+        },
+        {
+          "title": "How can an expense write safely tolerate a retry?"
+        },
+        {
+          "title": "What would you test in MCP Inspector before connecting a host?"
+        },
+        {
+          "title": "What should a server return when a tool cannot complete its work?"
+        },
+        {
+          "title": "What is the difference between stdio and Streamable HTTP?"
+        },
+        {
+          "title": "What must a remote server verify for a protected operation?"
+        },
+        {
+          "title": "Why is authenticating at a gateway insufficient by itself?"
+        },
+        {
+          "title": "How would you deploy a remote MCP server with minimal exposure?"
+        },
+        {
+          "title": "How do you keep two remote MCP users' workloads isolated?"
+        },
+        {
+          "title": "How should a client handle tools that are discovered from multiple servers?"
+        },
+        {
+          "title": "What should a client verify against a tool schema?"
+        },
+        {
+          "title": "How does a chatbot use an MCP tool result?"
+        },
+        {
+          "title": "How should a client handle partial failures across several servers?"
+        },
+        {
+          "title": "Why should a client treat tool output as untrusted data?"
+        }
+      ],
+      "groups": [
+        {
+          "title": "MCP foundations and the newsletter project",
+          "scope": "",
+          "start": 0,
+          "count": 5
+        },
+        {
+          "title": "Why MCP exists",
+          "scope": "",
+          "start": 5,
+          "count": 5
+        },
+        {
+          "title": "MCP architecture",
+          "scope": "",
+          "start": 10,
+          "count": 5
+        },
+        {
+          "title": "MCP lifecycle",
+          "scope": "",
+          "start": 15,
+          "count": 5
+        },
+        {
+          "title": "Connecting hosts to MCP servers",
+          "scope": "",
+          "start": 20,
+          "count": 5
+        },
+        {
+          "title": "Building a local MCP server",
+          "scope": "",
+          "start": 25,
+          "count": 5
+        },
+        {
+          "title": "Deploying remote MCP servers",
+          "scope": "",
+          "start": 30,
+          "count": 5
+        },
+        {
+          "title": "Building MCP clients",
+          "scope": "",
+          "start": 35,
+          "count": 5
+        }
+      ]
     }
   ]
 };

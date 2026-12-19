@@ -9,7 +9,8 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from markdown_it import MarkdownIt
 from ai_image_text import IMAGE_SUFFIXES, image_bytes, image_from_url, pdf_image_blocks, transcribe_blocks
-from rag_study_cards import rag_study_cards
+from mcp_interview import mcp_interview_cards
+from structured_study_cards import mcp_study_cards, rag_study_cards
 
 ROOT = Path(__file__).resolve().parents[1]
 TOPICS = {
@@ -215,6 +216,11 @@ def study_sources(topic, directory):
     if topic == "rag":
         # Keep existing source IDs so saved links still open at the same page.
         return [(directory / filename, doc_id, title, mode) for filename, doc_id, title, mode in RAG_SOURCES]
+    if topic == "mcp":
+        return [
+            (directory / "Model Context Protocol.pdf", "mcp-1", "Model Context Protocol", "guide"),
+            (None, "mcp-interview", "Interview Questions", "interview"),
+        ]
     paths = sorted(source_paths(directory), key=lambda path: [
         (0, int(part)) if part.isdigit() else (1, part.casefold()) for part in re.split(r"(\d+)", str(path))
     ])
@@ -232,27 +238,37 @@ def main(input_root):
         sources = study_sources(topic, directory)
         if not sources:
             raise ValueError(f"No study documents found in {directory}")
+        guide_groups = []
         for path, doc_id, title, mode in sources:
             if mode:
-                sections, groups = rag_study_cards(path, mode, redact)
+                if topic == "mcp":
+                    if path:
+                        sections, groups = mcp_study_cards(path, redact)
+                        guide_groups = groups
+                    else:
+                        sections, groups = mcp_interview_cards(guide_groups)
+                else:
+                    sections, groups = rag_study_cards(path, mode, redact)
                 unit = "Topic" if mode == "guide" else "Question"
             else:
                 blocks, sections, unit = read_document(path)
             if not sections:
                 continue
             doc_id = doc_id or f"{topic}-{len(docs) + 1}"
-            relative = path.relative_to(directory)
+            relative = path.relative_to(directory) if path else None
             item = {
                 "id": doc_id, "title": title or title_for(path, relative, blocks),
-                "source": str(relative.with_suffix("")).replace("_", " "),
+                "source": str(relative.with_suffix("")).replace("_", " ") if relative else "Practice based on the guide",
                 "count": len(sections), "unit": unit,
             }
-            if path.name in DEFENSIVE_CELLS or path.name == "3.NeMo_Guardrails_Notes.ipynb":
+            if path and (path.name in DEFENSIVE_CELLS or path.name == "3.NeMo_Guardrails_Notes.ipynb"):
                 item["excerpt"] = True
+            if path is None:
+                item["practice"] = True
             if mode:
                 item["mode"] = mode
                 item["cards"] = [
-                    {"title": entry["title"], "page": entry["page"]} for entry in sections
+                    {key: entry[key] for key in ("title", "page") if key in entry} for entry in sections
                 ]
                 if groups:
                     item["groups"] = groups

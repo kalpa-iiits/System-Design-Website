@@ -1,0 +1,179 @@
+'use strict';
+
+function structuredStudyLink(topic, mode, card) {
+  return '#' + topic.id + '/' + mode + (card === undefined ? '' : '/' + (card + 1));
+}
+
+function structuredStudyHome(topic) {
+  const [guide, interview] = aiSourceIndex[topic.id];
+  return `${heading(plainText(topic.title), plainText(topic.summary))}
+    <div class="topic-grid revision-grid structured-study-library">
+      <article class="topic-card tone-${topic.tone}">
+        <h2><a class="card-link" href="${structuredStudyLink(topic, 'guide')}">Study topics</a></h2>
+        <div class="card-foot">${guide.count} topic cards<span class="arrow" aria-hidden="true">↗</span></div>
+      </article>
+      <article class="topic-card tone-blue">
+        <h2><a class="card-link" href="${structuredStudyLink(topic, 'interview')}">Interview questions</a></h2>
+        <div class="card-foot">${interview.count} questions across ${interview.groups.length} topics<span class="arrow" aria-hidden="true">↗</span></div>
+      </article>
+    </div>
+    ${aiRevisionIndex(topic)}`;
+}
+
+function structuredStudyEntries(topic, source, query = '') {
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = value => terms.every(term => value.toLowerCase().includes(term));
+  if (source.mode === 'guide') {
+    const rows = cards => `<ul class="ai-study-index panel" aria-label="${plainText(topic.nav)} study topics">
+      ${cards.map(card => `<li><a href="${structuredStudyLink(topic, source.mode, card.index)}"><span>${plainText(card.title)}</span><span aria-hidden="true">→</span></a></li>`).join('')}
+    </ul>`;
+    const cards = source.cards.map((card, index) => ({...card, index}));
+    if (source.groups) {
+      const sections = source.groups.map(group => {
+        const visible = cards.slice(group.start, group.start + group.count).filter(card => matches(group.title + ' ' + card.title));
+        return visible.length ? `<section><h2 class="ai-study-heading">${plainText(group.title)}</h2>${rows(visible)}</section>` : '';
+      }).join('');
+      return sections || '<p class="list-status" role="status">No study topics match your search.</p>';
+    }
+    const visible = cards.filter(card => matches(card.title));
+    return visible.length ? rows(visible) : '<p class="list-status" role="status">No study topics match your search.</p>';
+  }
+  const groups = source.groups.map(group => ({
+    ...group,
+    matchingQuestions: source.cards.slice(group.start, group.start + group.count)
+      .map((card, offset) => ({...card, index: group.start + offset}))
+      .filter(card => matches(group.title + ' ' + group.scope + ' ' + card.title)),
+  })).filter(group => group.matchingQuestions.length);
+  if (!groups.length) return '<p class="list-status" role="status">No interview questions match your search.</p>';
+  if (terms.length) {
+    return `<ul class="ai-study-index panel" aria-label="Matching ${plainText(topic.nav)} interview questions">
+      ${groups.flatMap(group => group.matchingQuestions.map(card =>
+        `<li><a href="${structuredStudyLink(topic, source.mode, card.index)}"><span>${plainText(card.title)}</span><small>${plainText(group.title)}</small></a></li>`)).join('')}
+    </ul>`;
+  }
+  const scopes = [...new Set(groups.map(group => group.scope))];
+  return scopes.map(scope => `<section class="structured-interview-group">
+    <h2 class="ai-study-heading">${plainText(scope || 'Interview topics')}</h2>
+    <div class="topic-grid revision-grid backend-grid">
+      ${groups.filter(group => group.scope === scope).map(group => `<article class="topic-card tone-blue">
+        <h2><a class="card-link" href="${structuredStudyLink(topic, source.mode, group.start)}">${plainText(group.title)}</a></h2>
+        <div class="card-foot"><span>${group.count} questions</span><span class="arrow" aria-hidden="true">↗</span></div>
+      </article>`).join('')}
+    </div>
+  </section>`).join('');
+}
+
+function structuredStudyCollection(topic, source) {
+  const interview = source.mode === 'interview';
+  const title = plainText(topic.nav) + (interview ? ' interview questions' : ' study topics');
+  const description = interview
+    ? `${source.count} ${source.practice ? 'practice ' : ''}questions with answers.` : `${source.count} topic cards.`;
+  return `${heading(title, description, `<a class="back" href="#${topic.id}">← ${plainText(topic.nav)}</a>`)}
+    <label class="field backend-search">
+      <span aria-hidden="true">⌕</span>
+      <input type="search" data-structured-study-search="${source.mode}" data-study-topic="${topic.id}" aria-label="Search ${title}" placeholder="Search ${interview ? 'interview questions' : 'study topics'}…" aria-controls="structured-study-results">
+    </label>
+    <div id="structured-study-results">${structuredStudyEntries(topic, source)}</div>`;
+}
+
+function structuredStudyBody(card) {
+  const body = card.blocks.map(([kind, value]) => {
+    if (kind === 'heading') return '<h3 class="backend-section-label">' + backendInline(value) + '</h3>';
+    if (kind === 'code-label') return '<p class="structured-code-label">' + plainText(value) + '</p>';
+    if (kind === 'code') return aiNoteCode(value);
+    if (kind === 'table') return backendTable(value);
+    if (kind === 'image-text') return `<section class="ai-note-transcript"><h3>Image and diagram text</h3>${aiNotePlainText(value, 'transcription')}</section>`;
+    if (kind === 'list' || kind === 'numbered') {
+      const tag = kind === 'numbered' ? 'ol' : 'ul';
+      return `<${tag} class="backend-points">${value.map(text => {
+        const numbered = kind === 'numbered' ? /^(\d+)\.\s+(.*)$/.exec(text) : null;
+        return `<li${numbered ? ' value="' + Number(numbered[1]) + '"' : ''}>${backendInline(numbered?.[2] ?? text)}</li>`;
+      }).join('')}</${tag}>`;
+    }
+    return '<p>' + backendInline(value) + '</p>';
+  }).join('');
+  const reference = card.reference ? `<p><a class="text-link" href="${plainText(card.reference)}" target="_blank" rel="noopener">MCP specification ↗</a></p>` : '';
+  return body + reference;
+}
+
+function structuredStudyCard(topic, source, index) {
+  const card = source.cards[index];
+  const interview = source.mode === 'interview';
+  const group = source.groups?.find(entry => index >= entry.start && index < entry.start + entry.count);
+  const first = group?.start ?? 0;
+  const count = group?.count ?? source.count;
+  const unit = interview ? 'question' : 'topic';
+  const key = source.id + '/' + index;
+  const content = aiSourceContent.get(source.id);
+  if (!content) {
+    const destination = () => {
+      const element = document.querySelector('[data-structured-card]');
+      return element?.dataset.structuredCard === key ? element : null;
+    };
+    loadAiSource(source).then(cards => {
+      const element = destination();
+      if (element) element.innerHTML = structuredStudyBody(cards[index]);
+    }).catch(() => {
+      const element = destination();
+      if (element) element.textContent = 'These notes could not be loaded. Reload this page to try again.';
+    });
+  }
+  const step = (offset, label, arrow) => source.cards[index + offset] && index + offset >= first && index + offset < first + count
+    ? `<a class="btn" href="${structuredStudyLink(topic, source.mode, index + offset)}" aria-label="${label}">${arrow}</a>`
+    : `<button class="btn" type="button" aria-label="${label}" disabled>${arrow}</button>`;
+  const cardBody = `<div class="backend-answer-content structured-card-body" data-structured-card="${key}">
+    ${content ? structuredStudyBody(content[index]) : '<p role="status">Loading notes…</p>'}
+  </div>`;
+  return `<article class="revision-card ai-study-card tone-${interview ? 'blue' : topic.tone}">
+    <header class="revision-header">
+      <div class="revision-title"><div><h1>${plainText(group?.title ?? topic.nav + ' study notes')}</h1>
+      <p>${plainText(interview ? topic.nav + ' interview prep' : source.title)}</p></div></div>
+    </header>
+    <section class="revision-panel-cards" aria-label="${plainText(topic.nav)} ${unit} card">
+      <div class="chapter-card-heading">
+        <span class="interview-count" role="status">${interview ? 'Question' : 'Topic'} ${index - first + 1} of ${count}</span>
+        <label class="chapter-jump"><select data-ai-study-jump aria-label="Jump to ${unit}">
+          ${source.cards.slice(first, first + count).map(({title}, i) =>
+            `<option value="${structuredStudyLink(topic, source.mode, first + i)}"${first + i === index ? ' selected' : ''}>${plainText(title)}</option>`).join('')}
+        </select></label>
+      </div>
+      <div class="chapter-fragment ai-note-fragment structured-study-fragment" role="region" aria-labelledby="structured-card-title" tabindex="0">
+        <h2 id="structured-card-title">${plainText(card.title)}</h2>
+        ${interview ? '<details class="backend-answer"><summary>Reveal answer</summary>' + cardBody + '</details>' : cardBody}
+      </div>
+    </section>
+    <footer class="revision-footer">
+      <a class="btn" href="${structuredStudyLink(topic, source.mode)}">${interview ? 'All interview topics' : 'All study topics'}</a>
+      <nav class="revision-adjacent" aria-label="Adjacent ${unit}s">${step(-1, 'Previous ' + unit, '←')}${step(1, 'Next ' + unit, '→')}</nav>
+    </footer>
+  </article>`;
+}
+
+function structuredStudyView(topic, area, position) {
+  if (!area) return structuredStudyHome(topic);
+  const source = aiSourceIndex[topic.id].find(entry => entry.mode === area || 'notes-' + entry.id === area);
+  if (!source) return null;
+  if (area.startsWith('notes-')) {
+    const page = Number(position) || 1;
+    const index = Math.max(0, source.cards.findLastIndex(card => card.page <= page));
+    return structuredStudyCard(topic, source, index);
+  }
+  const index = Number(position) - 1;
+  return Number.isInteger(index) && source.cards[index] ? structuredStudyCard(topic, source, index) : structuredStudyCollection(topic, source);
+}
+
+function structuredStudySearch(matches) {
+  return aiStudyTopics.flatMap(topic => aiSourceIndex[topic.id].filter(source => source.mode).flatMap(source =>
+    source.cards.flatMap((card, i) => matches(card.title) ? [{
+      title: card.title,
+      label: topic.nav + (source.mode === 'interview' ? ' interview' : ' study notes'),
+      href: structuredStudyLink(topic, source.mode, i),
+    }] : [])));
+}
+
+document.querySelector('#main').addEventListener('input', ({target}) => {
+  if (!target.matches('[data-structured-study-search]')) return;
+  const topic = aiStudyTopics.find(item => item.id === target.dataset.studyTopic);
+  const source = aiSourceIndex[topic.id].find(item => item.mode === target.dataset.structuredStudySearch);
+  document.querySelector('#structured-study-results').innerHTML = structuredStudyEntries(topic, source, target.value);
+});

@@ -1,5 +1,6 @@
-"""Read the two cumulative RAG sources as lessons and interview questions."""
+"""Read the RAG and MCP sources as structured study cards."""
 
+import ctypes
 import re
 import subprocess
 from collections import defaultdict
@@ -10,6 +11,7 @@ from xml.etree import ElementTree
 from pypdfium2 import PdfDocument, raw
 
 from ai_image_text import pdf_image_blocks
+from import_tables import table_grids
 
 QUESTION = re.compile(r"^Q\s*(\d+)\s*[.):]\s*", re.I)
 LIST_MARK = re.compile(r"^(?:[•▪◦]\s*|[-–]\s+)(.+)$|^(\d+)\.\s+(.+)$")
@@ -116,19 +118,60 @@ def extract_tables(fragments, regions, page):
     return fragments, tables
 
 
-def pdf_lines(path: Path):
+def mcp_code_rows(page):
+    # PDF extraction inserts spaces inside LaTeX code tokens. Use glyph origins to
+    # distinguish actual columns from those inferred spaces.
+    _, height = page.get_size()
+    rows = defaultdict(list)
+    text = page.get_textpage()
+    try:
+        x, y = ctypes.c_double(), ctypes.c_double()
+        for i in range(text.count_chars()):
+            if raw.FPDFText_IsGenerated(text.raw, i) or not raw.FPDFText_GetCharOrigin(
+                text.raw, i, ctypes.byref(x), ctypes.byref(y)
+            ):
+                continue
+            if x.value < 69:
+                continue
+            character = chr(raw.FPDFText_GetUnicode(text.raw, i))
+            if character.isprintable():
+                rows[round((height - y.value) * 1.5)].append((x.value, character))
+    finally:
+        text.close()
+    result = {}
+    for baseline, glyphs in rows.items():
+        code, previous = [], None
+        for x, char in sorted(glyphs):
+            if previous is not None:
+                code.append(" " * max(0, round((x - previous) / 6.45) - 1))
+            code.append(char)
+            previous = x
+        result[baseline] = (round(min(x for x, _ in glyphs) * 1.5), "".join(code))
+    return result
+
+
+def pdf_lines(path: Path, *, mcp=False):
     tree = ElementTree.fromstring(subprocess.check_output(
         ["pdftohtml", "-q", "-xml", "-i", "-stdout", str(path)]
     ))
-    fonts = {node.get("id"): (int(node.get("size")), "Menlo" in node.get("family", ""))
+    fonts = {node.get("id"): (int(node.get("size")), bool(re.search(r"Menlo|Inconsolata", node.get("family", ""))))
              for node in tree.iter("fontspec")}
     images = pdf_image_blocks(path)
     result = []
     with PdfDocument(path) as doc:
-        regions = {}
+        regions, code_rows = {}, {}
         for i, page in enumerate(doc, 1):
             try:
                 regions[i] = pdf_table_rows(page)
+                if mcp:
+                    code_rows[i] = mcp_code_rows(page)
+                    for xs, ys, _ in table_grids(page):
+                        edges = [round(x * 1.5) for x in xs]
+                        rows = [(round(top * 1.5), round(bottom * 1.5), edges)
+                                for top, bottom in zip(ys, ys[1:])]
+                        if not any(region[0][0] < rows[-1][1] and rows[0][0] < region[-1][1]
+                                   for region in regions[i]):
+                            regions[i].append(rows)
             finally:
                 page.close()
     for page in tree.findall("page"):
@@ -138,6 +181,8 @@ def pdf_lines(path: Path):
             text = "".join(node.itertext())
             if text:
                 size, mono = fonts[node.get("font")]
+                if mcp and size == 9:
+                    continue
                 left = int(node.get("left"))
                 baseline = int(node.get("top")) + round(int(node.get("height")) * .75)
                 fragments.append((baseline, left, left + int(node.get("width")), size, mono, text))
@@ -172,6 +217,11 @@ def pdf_lines(path: Path):
             mono = all(part[4] for part in visible) or bool(prompt)
             code = "".join(part[-1] for part in code_parts).rstrip() if mono else ""
             left = code_parts[0][1] if mono and code_parts else ordered[0][1]
+            if mcp and mono:
+                baseline = row[0][0]
+                saved = min(code_rows[number], key=lambda y: abs(y - baseline), default=None)
+                if saved is not None and abs(saved - baseline) <= 4:
+                    left, code = code_rows[number][saved]
             page_lines.append(Line(number, row[0][0], left, max(part[2] for part in row), size, mono,
                                    text, compact, code=code, prompt=prompt))
         result.extend(sorted([*page_lines, *tables], key=lambda line: line.y))
@@ -192,7 +242,7 @@ def code_line(row, left):
     return " " * max(0, round((row.left - left) / 9)) + row.code
 
 
-def structured_blocks(lines, redact):
+def structured_blocks(lines, redact, heading_size=27):
     blocks = []
     paragraph = []
     list_items = []
@@ -246,10 +296,10 @@ def structured_blocks(lines, redact):
             if any(fragment.strip() for fragment in snippets):
                 blocks.append(["code", redact("\n".join(snippets))])
             row = code[-1]
-        elif row.size >= 27 or (row.text[:1].isupper() and row.text.endswith(":") and len(row.text) <= 85 and len(row.columns) == 1):
+        elif row.size >= heading_size or (row.text[:1].isupper() and row.text.endswith(":") and len(row.text) <= 85 and len(row.columns) == 1):
             flush()
             heading = [row.text]
-            if row.size >= 27:
+            if row.size >= heading_size:
                 while i + 1 < len(lines):
                     following = lines[i + 1]
                     if following.size != row.size or following.mono or not nearby(row, following):
@@ -375,3 +425,52 @@ def interview_cards(lines, redact):
 def rag_study_cards(path, mode, redact):
     lines = pdf_lines(path)
     return guide_chapters(lines, redact) if mode == "guide" else interview_cards(lines, redact)
+
+
+MCP_CHAPTERS = (
+    "MCP foundations and the newsletter project",
+    "Why MCP exists",
+    "MCP architecture",
+    "MCP lifecycle",
+    "Connecting hosts to MCP servers",
+    "Building a local MCP server",
+    "Deploying remote MCP servers",
+    "Building MCP clients",
+)
+
+
+def mcp_study_cards(path, redact):
+    lines = pdf_lines(path, mcp=True)
+    marks = [i for i, row in enumerate(lines)
+             if row.size == 37 and re.fullmatch(r"Chapter [1-8]", row.text)]
+    if len(marks) != len(MCP_CHAPTERS):
+        raise ValueError("Expected eight chapters in the MCP guide")
+    cards, groups = [], []
+    for chapter, start in enumerate(marks, 1):
+        end = marks[chapter] if chapter < len(marks) else len(lines)
+        section = [i for i in range(start + 1, end)
+                   if lines[i].size == 26 and re.match(rf"^{chapter}\.\d+\s+", lines[i].text)]
+        group_start = len(cards)
+        for first, last in zip([start, *section], [*section, end]):
+            row = lines[first]
+            title_end = first + 1
+            if first == start:
+                while title_end < last and lines[title_end].size == 37:
+                    title_end += 1
+                title = clean_text(" ".join(line.text for line in lines[first + 1:title_end]))
+            else:
+                title = re.sub(rf"^{chapter}\.\d+\s+", "", row.text)
+                while title_end < last and lines[title_end].size == 26 and nearby(lines[title_end - 1], lines[title_end]):
+                    following = lines[title_end].text
+                    title = title[:-1] + following if title.endswith("-") and following[:1].islower() else title + " " + following
+                    title_end += 1
+            body = [line for line in lines[title_end:last]
+                    if not re.fullmatch(r"(?:CampusX\s+\d+|\d+\s+CampusX|CampusX)", line.text)]
+            if first == marks[0]:
+                body = [line for line in lines if line.page == 1] + body
+            blocks = structured_blocks(body, redact, heading_size=22)
+            if blocks:
+                cards.append({"title": redact(title), "page": row.page, "blocks": blocks})
+        groups.append({"title": MCP_CHAPTERS[chapter - 1], "scope": "", "start": group_start,
+                       "count": len(cards) - group_start})
+    return cards, groups
