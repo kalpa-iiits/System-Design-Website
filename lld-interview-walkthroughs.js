@@ -366,7 +366,6 @@ function lldInterviewWalkthrough(title, [objects, flow, tests]) {
   return sections.map((section, index) => ({
     ...section,
     blocks: [
-      ['code-label','How I’d explain it in an interview'],
       ['paragraph',lldInterviewExplanations[title][index]],
       ...section.blocks,
     ],
