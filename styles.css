@@ -230,9 +230,12 @@ request-walkthrough{display:block;min-width:0}
 .diagram-toolbar .text-link{font-weight:var(--weight-label);color:#a8bce4}
 .diagram-toolbar .text-link:hover{color:var(--mint)}
 .diagram-viewport{
-  position:relative;isolation:isolate;max-height:min(480px,65vh);overflow:auto;
+  position:relative;max-height:min(480px,65vh);overflow:auto;
   padding:8px;scroll-padding:8px;
-  border:1px solid #3b4b6b;border-radius:13px;scrollbar-color:#60749a #192337;
+  scrollbar-color:#60749a #192337
+}
+.diagram-viewport,.mcp-original-figure{
+  isolation:isolate;border:1px solid #3b4b6b;border-radius:13px;
   background:
     radial-gradient(circle,#94acda33 1px,transparent 1.5px) 11px 11px/23px 23px,
     radial-gradient(ellipse at 68% 40%,#343b63 0,transparent 65%),
@@ -243,7 +246,9 @@ request-walkthrough{display:block;min-width:0}
 .diagram-image{position:relative;width:min(var(--diagram-fit),100%);margin-inline:auto}
 .diagram-viewport[data-diagram-view=read] .diagram-image{width:max(var(--diagram-read-width),min(var(--diagram-fit),100%))}
 .diagram-image img{
-  display:block;width:100%;height:auto;
+  display:block;width:100%;height:auto
+}
+.diagram-image img,.mcp-original-figure img{
   filter:grayscale(1) invert(1) contrast(1.52) brightness(1.08) sepia(.13) hue-rotate(174deg) saturate(1.28);
   mix-blend-mode:screen
 }
