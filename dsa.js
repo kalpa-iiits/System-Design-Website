@@ -26,6 +26,13 @@ function saveDsaProgress(id, update) {
   }
 }
 
+function setDsaSolved(id, solved, button) {
+  const saved = saveDsaProgress(id, {solved});
+  button.setAttribute('aria-pressed', String(solved));
+  button.textContent = solved ? '✓ Solved' : 'Mark solved';
+  return saved;
+}
+
 function dsaLink(topic, index) {
   return `#dsa/${topic.id}${index === undefined ? '' : '/' + (index + 1)}`;
 }
@@ -331,9 +338,7 @@ dsaRoot.addEventListener('click', ({target}) => {
       break;
     case 'solved': {
       const solved = !dsaProgress.get(problem.id)?.solved;
-      const saved = saveDsaProgress(problem.id, {solved});
-      control.setAttribute('aria-pressed', String(solved));
-      control.textContent = solved ? '✓ Solved' : 'Mark solved';
+      const saved = setDsaSolved(problem.id, solved, control);
       if (!saved) status.textContent = 'Progress saved for this session only.';
       break;
     }
@@ -348,8 +353,10 @@ dsaRoot.addEventListener('click', ({target}) => {
       break;
     case 'run': {
       const stop = dsaRoot.querySelector('[data-dsa="stop"]');
+      const solvedButton = dsaRoot.querySelector('[data-dsa="solved"]');
       const custom = dsaRoot.querySelector('#dsa-tests').value.trim();
       const cases = dsaTestCases(problem.id);
+      const hasBuiltInTests = cases.length > 0;
       if (custom) cases.push({label: 'Custom tests', code: custom});
       control.disabled = true;
       stop.hidden = false;
@@ -362,8 +369,14 @@ dsaRoot.addEventListener('click', ({target}) => {
           return;
         }
         const passed = result.results.filter(item => item.passed).length;
-        status.textContent = !cases.length && passed ? 'Code ran. Add a custom assertion to check the result.'
+        let summary = !cases.length && passed ? 'Code ran. Add a custom assertion to check the result.'
           : `${passed} of ${result.results.length} ${cases.length ? 'test groups passed' : 'runs completed'}.`;
+        if (hasBuiltInTests && passed === cases.length && result.results.length === cases.length
+          && !dsaProgress.get(problem.id)?.solved) {
+          const saved = setDsaSolved(problem.id, true, solvedButton);
+          summary += saved ? ' Marked as solved.' : ' Marked as solved for this session only.';
+        }
+        status.textContent = summary;
         output.hidden = false;
         output.textContent = result.results.map(({label, passed: ok, message}) =>
           `${label}: ${ok ? 'OK' : 'Failed'}${message ? '\n' + message : ''}`).join('\n\n')
