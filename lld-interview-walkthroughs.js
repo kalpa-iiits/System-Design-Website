@@ -325,15 +325,42 @@ function lldInterviewWalkthrough(title, [objects, flow, tests]) {
   const example = lldPythonExamples[title];
   const followUp = lldFollowUpBlock(title, extension);
   const steps = [...example.code.matchAll(/^# Step \d+: (.+)$/gm)].map(match => match[1]);
+  const guide = lldDesignSteps[title];
+  const [, classes] = lldClassModels[title];
+  const relationships = classes.slice(1).map(([name,,, parent, relation]) =>
+    [classes[parent][0], relation, name]);
   return [
-    {title:'Requirements', blocks:[['paragraph',example.intro], ['lld-reading-help'], ['paragraph',scope]]},
-    {title:'Estimates', blocks:[['paragraph',example.estimate]]},
-    {title:'API & data contract', blocks:[['paragraph',contract]]},
-    {title:'Architecture', blocks:[['paragraph',objects], ['paragraph',boundary], ['lld-class-diagram',title]]},
-    {title:'Deep dives', blocks:[
-      ['paragraph',flow], ['numbered',trace], ['paragraph',tradeoff],
-      ['code-label','Python implementation'], ['paragraph',example.scope], ['numbered',steps], ['code',example.code], ['output',example.output],
+    {title:'Clarify requirements and scope', blocks:[
+      ['paragraph',example.intro], ['lld-reading-help'], ['paragraph',scope],
+      ['code-label','Sizing assumptions'], ['paragraph',example.estimate],
     ]},
-    {title:'Failure handling', blocks:[['paragraph',failure], ['paragraph',tests], ...(lldFollowUps[title] ? [['code-label','Extension'], ['paragraph',extension]] : []), followUp, ...(related ? [['study-links',related]] : [])]},
+    {title:'Identify core use cases', blocks:[['list',guide.uses]]},
+    {title:'Identify core entities and their responsibilities', blocks:[
+      ['paragraph',objects], ['table',[['Entity','Responsibility'], ...classes.map(([name,,note]) => [name,note])]],
+    ]},
+    {title:'Establish relationships between entities', blocks:[
+      ['paragraph',boundary], ['lld-class-diagram',title],
+      ['table',[['From','Relationship','To'], ...relationships]],
+    ]},
+    {title:'Define class attributes and methods', blocks:[
+      ['table',[['Python class','Stored attributes','Public methods'], ...guide.members]],
+    ]},
+    {title:'Define interfaces and service contracts', blocks:[['paragraph',contract]]},
+    {title:'Apply SOLID principles', blocks:[['paragraph',guide.solid]]},
+    {title:'Identify suitable design patterns', blocks:[['paragraph',guide.pattern]]},
+    {title:'Explain end-to-end flow and object interactions', blocks:[
+      ['paragraph',flow], ['numbered',trace], ['lld-class-diagram',title],
+    ]},
+    {title:'Handle edge cases and concurrency', blocks:[
+      ['paragraph',failure], ['code-label','Concurrent requests'], ['paragraph',guide.concurrency],
+      ['code-label','Cases to test'], ['paragraph',tests],
+    ]},
+    {title:'Implement core business logic', blocks:[
+      ['paragraph',example.scope], ['numbered',steps], ['code',example.code], ['output',example.output],
+    ]},
+    {title:'Discuss extensibility and design trade-offs', blocks:[
+      ['paragraph',tradeoff], ...(lldFollowUps[title] ? [['code-label','Extension'], ['paragraph',extension]] : []),
+      followUp, ...(related ? [['study-links',related]] : []),
+    ]},
   ];
 }

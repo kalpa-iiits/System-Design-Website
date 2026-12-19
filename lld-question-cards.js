@@ -1,9 +1,20 @@
 'use strict';
 
+// The original six cards covered scope, estimates, contracts, architecture, implementation and failures.
+const lldLegacyDestinations = [0, 0, 5, 3, 10, 9];
+
+function lldStepReviewed(key, number) {
+  if (studyReviewed.has(key + '/step/' + number)) return true;
+  // Scope and estimates now share the first step. Credit it once both were read.
+  const previous = lldLegacyDestinations.flatMap((step, index) => step === number - 1 ? [index + 1] : []);
+  return previous.length > 0 && previous.every(index => studyReviewed.has(key + '/section/' + index));
+}
+
 function lldQuestionView(topic, source, index) {
   const question = aiSourceContent.get(source.id)[index];
   const href = structuredStudyLink(topic, source.mode, index);
-  const saved = readingPositions.get('card:lld/' + (index + 1));
+  const legacy = readingPositions.get('card:lld/' + (index + 1));
+  const saved = readingPositions.get('card:lld12/' + (index + 1)) ?? lldLegacyDestinations[legacy];
   const sectionIndex = Number.isInteger(saved) && question.sections[saved] ? saved : 0;
   const adjacent = (offset, label, arrow) => source.cards[index + offset]
     ? `<a class="btn" href="${structuredStudyLink(topic, source.mode, index + offset)}" aria-label="${label}" title="${label}">${arrow}</a>`
@@ -26,7 +37,7 @@ function lldQuestionView(topic, source, index) {
 function lldCardPanel(question, source, href, index) {
   const {sections} = question;
   const section = sections[index];
-  const key = href + '/section/' + (index + 1);
+  const key = href + '/step/' + (index + 1);
   const step = (offset, label, arrow) => `<button type="button" class="btn${offset === 1 ? ' primary' : ''}"
     data-lld-step="${offset}" aria-label="${label}" title="${label}" ${sections[index + offset] ? '' : 'disabled'}>${arrow}</button>`;
   return `<div class="chapter-card-heading"><h2 id="lld-section-title">${plainText(section.title)}</h2>
@@ -55,7 +66,7 @@ function changeLldCard(index, focusSelector) {
   const question = aiSourceContent.get(source.id)[questionIndex];
   if (!question.sections[index]) return;
   rememberReading();
-  storePosition('card:lld/' + (questionIndex + 1), index);
+  storePosition('card:lld12/' + (questionIndex + 1), index);
   const deck = article.querySelector('[data-lld-deck]');
   deck.innerHTML = lldCardPanel(question, source, article.querySelector('[data-study-review]').dataset.studyReview, index);
   startReadingPosition();
@@ -67,7 +78,7 @@ function lldReviewLabel(key, count) {
   if (studyReviewed.has(key)) return '✓ Reviewed';
   let read = 0;
   for (let i = 1; i <= count; i++) {
-    if (studyReviewed.has(key + '/section/' + i)) read++;
+    if (lldStepReviewed(key, i)) read++;
   }
   return read + '/' + count + ' cards reviewed';
 }
@@ -83,7 +94,7 @@ function updateLldReading(region, content, status) {
   }
   const count = Number(region.dataset.lldSectionCount);
   for (let i = 1; i <= count; i++) {
-    if (!studyReviewed.has(questionKey + '/section/' + i)) return;
+    if (!lldStepReviewed(questionKey, i)) return;
   }
   recordLessonRead(status);
 }
