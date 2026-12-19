@@ -85,6 +85,7 @@ function structuredStudyBody(card, source) {
     if (kind === 'heading') return '<h3 class="backend-section-label">' + backendInline(value) + '</h3>';
     if (kind === 'code-label') return '<p class="structured-code-label">' + plainText(value) + '</p>';
     if (kind === 'markdown') return aiNoteMarkdown(value);
+    if (kind === 'code' && source.id === 'mcp-1' && Object.hasOwn(pdfEquations,value)) return aiNoteMarkdown(pdfEquations[value]);
     if (kind === 'code') return aiNoteCode(value);
     if ((kind === 'output-chart' || kind === 'demo-chart' || ['trace-waterfall', 'security-chart', 'security-illustration'].includes(kind)) && /^[a-f0-9]{24}\.(?:svg|webp)$/.test(value)) {
       const directory = source.id === 'ai-security-guide' ? 'security-outputs' : source.id === 'agentic-ai-guide' ? 'agentic-outputs' : 'rag-outputs';

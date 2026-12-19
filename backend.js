@@ -113,6 +113,11 @@ function backendAnswer(blocks) {
   const callout = text => /^(?:Interview (?:tip|trap|takeaway|detail)|Important(?: distinction| edge case)?|Critical detail|Never|Warning|Avoid|Do not)\b/i.test(text);
   for (let i = 0; i < blocks.length; i++) {
     const [kind, value] = blocks[i];
+    if (kind === 'text' && Object.hasOwn(pdfEquations,value)) {
+      flushPoints();
+      content.push(aiNoteMarkdown(pdfEquations[value]));
+      continue;
+    }
     if (kind === 'code') {
       let intro = '';
       if (points.length && !/^(?:[•●▪]|\d+\.)/.test(points.at(-1)) && !callout(points.at(-1))) intro = points.pop();

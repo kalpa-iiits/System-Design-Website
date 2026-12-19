@@ -56,6 +56,8 @@ def output_format(source):
 
 
 def build_notebook_cards(cards, notebooks, markdown, redact, directory, interview=False):
+    from import_ai_sources import notebook_markdown
+
     def normalize(text):
         return re.sub(r"[^a-z0-9]", "", text.lower())
 
@@ -66,7 +68,7 @@ def build_notebook_cards(cards, notebooks, markdown, redact, directory, intervie
 
     def prose(lines):
         if index >= 0 and lines.strip():
-            groups[index].append(["markdown", markdown.render(redact(lines))])
+            groups[index].append(["markdown", notebook_markdown(redact(lines))])
 
     def example(source, outputs, language="python"):
         nonlocal ordinal

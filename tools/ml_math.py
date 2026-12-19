@@ -19,6 +19,19 @@ def typeset_notes(notes, *, parser=None):
     formulas = {}
     md = parser or MarkdownIt("commonmark", {"html": False}).enable("table")
     md.use(dollarmath_plugin, double_inline=True, allow_space=False, allow_labels=False)
+    def currency(state, silent):
+        if state.src[state.pos] != "$":
+            return False
+        # Monetary amounts in prose can sit beside another price on the same line.
+        price = re.match(r"\$\d[\d,]*(?:\.\d+)?(?=/(?:day|year|month|hour)|[\"’”]| / \$| × \d+(?:\.\d+)? = \*\*\$)", state.src[state.pos:])
+        if not price:
+            return False
+        if not silent:
+            state.pending += price[0]
+        state.pos += len(price[0])
+        return True
+
+    md.inline.ruler.before("math_inline", "currency", currency)
     dollar_block = math_block_dollar(allow_labels=False, allow_blank_lines=True)
 
     def display_block(state, start, end, silent):
@@ -40,7 +53,19 @@ def typeset_notes(notes, *, parser=None):
     for name in ("math_inline", "math_inline_double", "math_block", "math_block_eqno"):
         md.add_render_rule(name, formula)
 
-    rendered = [md.render(source) for _, source in notes]
+    def repair_display(match):
+        return "$$\n" + match[1] + "\n$$"
+
+    # Some exported notebooks escaped the opening delimiter and inserted a bare
+    # backslash before its closing delimiter. Repair only this paired form.
+    def normalize(source):
+        # Join inline math wrapped over lines before parsing Markdown tables.
+        source = re.sub(r"(?<!\$)\$\n([^\n$]+)\n\$(?!\$)", r"$\1$", source)
+        source = source.replace(r"\times |V|", r"\times \vert V\vert")
+        return source
+
+    rendered = [md.render(re.sub(r"(?m)^\\\$\$\s*\n([\s\S]+?)\n\\\s*\n\$\$[ \t]*$", repair_display, normalize(source)))
+                for _, source in notes]
     if not formulas:
         return
     # Let Pandoc handle only math tokens. Prose, fenced code, and inline

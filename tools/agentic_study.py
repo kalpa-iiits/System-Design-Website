@@ -11,6 +11,8 @@ from structured_study_cards import literal_list_output
 
 
 def build_agentic_guide(directory, destination, markdown, redact):
+    from import_ai_sources import notebook_markdown
+
     examples = json.loads(Path(__file__).with_name("agentic_example_results.json").read_text())
     cards, groups = [], []
     for path in sorted(directory.glob("*.ipynb"), key=lambda p: int(p.name.split(".", 1)[0])):
@@ -30,7 +32,7 @@ def build_agentic_guide(directory, destination, markdown, redact):
 
         def prose(text):
             if text.strip():
-                add("markdown", markdown.render(redact(text)))
+                add("markdown", notebook_markdown(redact(text)))
 
         for cell in json.loads(path.read_text())["cells"]:
             source = "".join(cell["source"])

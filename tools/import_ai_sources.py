@@ -138,19 +138,22 @@ def notebook(path):
     return transcribe_blocks(blocks)
 
 
+def notebook_markdown(source):
+    block = ["markdown", markdown.render(source)]
+    if "$" in source or r"\[" in source or r"\(" in source:
+        from ml_math import typeset_notes
+        typeset_notes([(block, source)], parser=notes_parser())
+    return block[1]
+
+
 def encode(blocks, *, typeset_math=False):
-    math_notes = []
     encoded = []
     for kind, value in blocks:
         if not value.strip():
             continue
         clean = redact(re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", value))
-        encoded.append([kind, markdown.render(clean) if kind == "markdown" else clean])
-        if typeset_math and kind == "markdown" and "$" in clean:
-            math_notes.append((encoded[-1], clean))
-    if math_notes:
-        from ml_math import typeset_notes
-        typeset_notes(math_notes, parser=notes_parser())
+        render = notebook_markdown if typeset_math else markdown.render
+        encoded.append([kind, render(clean) if kind == "markdown" else clean])
     return encoded
 
 
@@ -183,7 +186,7 @@ def title_for(path, relative, blocks):
 
 def read_document(path):
     if path.suffix == ".ipynb":
-        blocks = encode(notebook(path), typeset_math=path.name == "1.LangSmith_Observability_Notes.ipynb")
+        blocks = encode(notebook(path), typeset_math=True)
         return blocks, notebook_sections(blocks), "Section"
     if path.suffix == ".pdf":
         raw = subprocess.check_output(["pdftotext", "-layout", str(path), "-"], text=True)
