@@ -19,7 +19,9 @@ function structuredStudyEntries(topic, source, query = '') {
     const items = source.cards.slice(group.start, group.start + group.count)
       .map((card, offset) => ({title: card.title, href: structuredStudyLink(topic, source.mode, group.start + offset)}))
       .filter(card => matches([group.scope, group.title, card.title].join(' ')));
-    return studyGroup(index, group.title, items.length, interview ? 'question' : 'lesson', studyLinks(items), terms.length);
+    return studyGroup(index, group.title, items.length, interview ? 'question' : 'lesson', studyLinks(items), terms.length,
+      studyTally(source.cards.slice(group.start, group.start + group.count), (_, i) =>
+        studyReviewed.has(structuredStudyLink(topic, source.mode, group.start + i))));
   }).join('');
   return sections || '<p class="list-status" role="status">No matches found.</p>';
 }
@@ -35,6 +37,7 @@ function structuredStudyCollection(topic, source, home = false) {
     <a href="#${topic.id}/interview" ${interview ? 'aria-current="page"' : ''}>Interview questions</a></nav>` : '';
   return `${heading(hasInterview ? topic.title : title, !interview && source.groups ? source.groups.length + ' study topics' : description, hasInterview || home ? '' : `<a class="back" href="#${topic.id}">← ${plainText(topic.nav)}</a>`)}
     ${tabs}
+    ${progressMeter(sourceProgress(topic, source), title + ' progress')}
     <label class="field backend-search">
       <span aria-hidden="true">⌕</span>
       <input type="search" data-structured-study-search="${source.mode}" data-study-topic="${topic.id}" aria-label="Search ${title}" placeholder="Search ${interview ? 'interview questions' : 'study topics'}…" aria-controls="structured-study-results">
@@ -158,6 +161,7 @@ function structuredStudyCard(topic, source, index) {
     </section>
     <footer class="revision-footer">
       <a class="btn" href="${structuredStudyLink(topic, source.mode)}">${interview ? 'All interview topics' : 'All study topics'}</a>
+      ${reviewButton(structuredStudyLink(topic, source.mode, index))}
       <nav class="revision-adjacent" aria-label="Adjacent ${unit}s">${step(-1, 'Previous ' + unit, '←')}${step(1, 'Next ' + unit, '→')}</nav>
     </footer>
   </article>`;
@@ -170,8 +174,10 @@ function structuredStudyView(topic, area, position) {
     const group = guide.groups[Number(position) - 1];
     if (!group) return structuredStudyHome(topic);
     return `${heading(plainText(group.title), group.count + ' lessons', '<a class="back" href="#ml">← ML topics</a>')}
-      <ul class="ai-study-index panel" aria-label="Lessons">${guide.cards.slice(group.start, group.start + group.count).map((card, i) =>
-        `<li><a href="${structuredStudyLink(topic, 'guide', group.start + i)}"><span>${plainText(card.title)}</span><span aria-hidden="true">→</span></a></li>`).join('')}</ul>`;
+      ${progressMeter(studyTally(guide.cards.slice(group.start, group.start + group.count), (_, i) =>
+        studyReviewed.has(structuredStudyLink(topic, 'guide', group.start + i))), group.title + ' progress')}
+      ${studyLinks(guide.cards.slice(group.start, group.start + group.count).map((card, i) =>
+        ({title: card.title, href: structuredStudyLink(topic, 'guide', group.start + i)})))}`;
   }
   const source = aiSourceIndex[topic.id].find(entry => entry.mode && (entry.mode === area || 'notes-' + entry.id === area));
   if (!source) return null;

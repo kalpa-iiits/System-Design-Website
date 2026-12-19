@@ -413,7 +413,7 @@ function interviewQuestionItem(topicId, position, question, options) {
       </label>`).join('')}
     </fieldset>
     <details class="interview-answer" data-interview-question="${topicId}/${position}">
-      <summary>Reveal answer</summary>
+      <summary>${Object.hasOwn(progress.interview, topicId + '/' + position) ? '✓ Answer reviewed' : 'Reveal answer'}</summary>
       <p><strong>Correct answer</strong> · ${correctLetter}. ${plainText(options[0])}</p>
     </details>
   </li>`;
@@ -434,6 +434,8 @@ function interviewQuestionsView(topic) {
     <div class="chapter-fragment interview-content" role="region" aria-labelledby="interview-title" tabindex="0">
       ${sections.map(([title,questions],index) => `<section class="interview-section" id="interview-section-${index}" tabindex="-1">
         <h3>${plainText(title)}</h3>
+        <span data-question-section-progress>${progressMeter(studyTally(questions, (_, offset) =>
+          Object.hasOwn(progress.interview, topic.id + '/' + (position + offset + 1))), title + ' questions reviewed')}</span>
         <ol class="interview-list" start="${position+1}">
           ${questions.map(([question,options]) => interviewQuestionItem(topic.id, ++position, question, options)).join('')}
         </ol>

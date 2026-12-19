@@ -14,12 +14,17 @@ const navigation = [
 const supportingViews = {reader:'Chapter reader', flashcards:'Flashcards', quiz:'Quiz mode', lab:'Architecture lab', saved:'Saved topics'};
 const questionsPerTopic = interviewQuestionGroups(topics[0]).reduce((count, [, questions]) => count + questions.length, 0);
 
-const progress = { reviewed: [], saved: [], revisit: [], best: null, last: null, interview: {} };
+const progress = { reviewed: [], saved: [], revisit: [], best: null, last: null, interview: {}, chapterReviews: {} };
 try {
   const cached = JSON.parse(localStorage.getItem(storageKey));
   if (cached) {
     for (const field of ['reviewed', 'saved', 'revisit']) {
       if (Array.isArray(cached[field])) progress[field] = topics.filter(t => cached[field].includes(t.id)).map(t => t.id);
+    }
+    for (const topic of topics) {
+      const stored = cached.chapterReviews?.[topic.id];
+      if (Array.isArray(stored)) progress.chapterReviews[topic.id] =
+        [...new Set(stored.filter(i => Number.isInteger(i) && i >= 0 && i < sourceHeadings.length))];
     }
     if (Number.isFinite(cached.best)) progress.best = cached.best;
     if (topics.some(t => t.id === cached.last)) progress.last = cached.last;
@@ -175,6 +180,9 @@ function overview() {
     ${heading('Overview', 'Track your revision progress and interview question practice.')}
     ${progress.last ? action('Continue revision →', `#topic/${progress.last}`, true) : action('Browse topics →', '#topics', true)}
   </header>
+  <section class="panel section-progress"><h2>Section progress</h2>
+    <ul class="overview-categories">${navigation.slice(1).map(([id, label]) =>
+      `<li><a href="#${id}">${id === 'topics' ? 'System Design' : plainText(label)}</a>${progressMeter(sectionProgress(id), label + ' progress')}</li>`).join('')}</ul></section>
   <section class="metrics" aria-label="Study analytics">${stats.map(([value,label,icon,tone]) => `<div class="metric tone-${tone}"><span class="icon-tile" aria-hidden="true">${icon}</span><div><strong>${value}</strong><small>${label}</small></div></div>`).join('')}</section>
   <div class="overview-breakdown">
     <section class="panel" aria-labelledby="review-breakdown">
@@ -242,8 +250,9 @@ function filteredLibrary() {
   return Object.entries(groups).map(([key, group], index) => {
     const items = matches.filter(topic => topic.group === key);
     const content = `<ul class="ai-study-index panel system-topic-links">${items.map(topic =>
-      `<li><a href="#topic/${topic.id}"><span>${plainText(topic.title)}</span><small>${progress.reviewed.includes(topic.id) ? '✓ Reviewed · ' : ''}${plainText(topic.pattern)}</small></a>${bookmark(topic)}</li>`).join('')}</ul>`;
-    return studyGroup(index, group.name, items.length, 'topic', content, listQuery.trim() || activeGroup !== 'all');
+      `<li><a href="#topic/${topic.id}"><span>${plainText(topic.title)}</span><small>${progress.reviewed.includes(topic.id) ? '✓ Reviewed · ' : ''}${plainText(topic.pattern)}</small>${progressMeter(sdTopicProgress(topic), topic.title + ' progress')}</a>${bookmark(topic)}</li>`).join('')}</ul>`;
+    return studyGroup(index, group.name, items.length, 'topic', content, listQuery.trim() || activeGroup !== 'all',
+      combinedProgress(topics.filter(topic => topic.group === key).map(sdTopicProgress)));
   }).join('');
 }
 
@@ -252,7 +261,7 @@ function library() {
       <h1>Topic home</h1>
       <label class="field"><span aria-hidden="true">⌕</span><input id="library-search" type="search" placeholder="Search topics or chapter text…" aria-label="Search topics or chapter text"></label>
     </div>
-    ${filters(activeGroup)}<div id="library-results">${filteredLibrary()}</div>`;
+    ${progressMeter(sectionProgress('topics'), 'System Design progress')}${filters(activeGroup)}<div id="library-results">${filteredLibrary()}</div>`;
 }
 
 function savedTopics() {
@@ -265,11 +274,16 @@ function saved() {
   return `<div class="topic-list-heading"><h1>Saved topics</h1></div><div id="saved-results">${savedTopics()}</div>`;
 }
 
+function chapterIsReviewed(id, index) {
+  return progress.reviewed.includes(id) || (progress.chapterReviews[id] || []).includes(index);
+}
+
 function chapterDeck(topic) {
   const card = chapterCards[chapterCardIndex];
   return `<div class="chapter-card-heading">
       <h2 id="chapter-card-title">${plainText(card.title)}</h2>
       <div class="chapter-heading-tools">
+        <button class="btn" data-action="review-card" aria-pressed="${chapterIsReviewed(topic.id, chapterCardIndex)}">${chapterIsReviewed(topic.id, chapterCardIndex) ? '✓ Card reviewed' : 'Mark card reviewed'}</button>
         <label class="chapter-jump"><select id="chapter-jump" aria-label="Jump to section">
           <option value="" selected disabled>Jump to section</option>${chapterJumpOptions(chapterCards)}
         </select></label>
@@ -298,6 +312,8 @@ function readChapterStep(direction, focusSelector) {
 function detail() {
   const t = currentTopic;
   const reviewed = progress.reviewed.includes(t.id);
+  const cardsDone = chapterCards.filter((_, i) => chapterIsReviewed(t.id, i)).length;
+  const questionsDone = sdTopicProgress(t).done - cardsDone;
   const questionsPath = showInterviewQuestions ? '/questions' : '';
   return `<article class="revision-card tone-${groups[t.group].tone}">
     <header class="revision-header">
@@ -306,8 +322,8 @@ function detail() {
         <div><h1>${t.title}</h1><p>${t.pattern} · Topic ${t.id} of ${topics.length}</p></div>
       </div>
       <nav class="topic-view-tabs" aria-label="Topic views">
-        <a href="#topic/${t.id}" ${showInterviewQuestions ? '' : 'aria-current="page"'}>Chapter cards</a>
-        <a href="#topic/${t.id}/questions" ${showInterviewQuestions ? 'aria-current="page"' : ''}>Interview questions</a>
+        <a href="#topic/${t.id}" ${showInterviewQuestions ? '' : 'aria-current="page"'}>Chapter cards · ${cardsDone}/${chapterCards.length}</a>
+        <a href="#topic/${t.id}/questions" ${showInterviewQuestions ? 'aria-current="page"' : ''}>Interview questions · <span data-sd-questions-done>${questionsDone}</span>/${questionsPerTopic}</a>
       </nav>
       <div class="revision-header-tools">
         <a class="btn" href="${readerLink(t)}" aria-label="Read chapter" title="Read chapter">↗</a>
@@ -323,7 +339,7 @@ function detail() {
         ${t.id < topics.length ? `<a class="btn" href="#topic/${t.id+1}${questionsPath}" aria-label="Next topic" title="Next topic">→</a>`
           : '<button class="btn" type="button" aria-label="Next topic" disabled>→</button>'}
       </nav>
-      <button type="button" class="btn primary" data-action="review" data-value="${t.id}" aria-pressed="${reviewed}">${reviewed ? '✓ Reviewed' : 'Mark reviewed'}</button>
+      <button type="button" class="btn primary" data-action="review" data-value="${t.id}" aria-pressed="${reviewed}">${reviewed ? '✓ Cards reviewed' : 'Mark all cards reviewed'}</button>
     </footer>
   </article>`;
 }
@@ -506,11 +522,24 @@ main.addEventListener('click', event => {
       }
       break;
     }
+    case 'review-card': {
+      const topicId = currentTopic.id;
+      const marked = chapterCards.map((_, i) => chapterIsReviewed(topicId, i));
+      marked[chapterCardIndex] = !marked[chapterCardIndex];
+      progress.chapterReviews[topicId] = marked.flatMap((done, i) => done ? [i] : []);
+      setFlag('reviewed', topicId, marked.every(Boolean));
+      render();
+      main.querySelector('[data-action="review-card"]').focus({preventScroll:true});
+      return;
+    }
     case 'review': {
       const reviewed = !progress.reviewed.includes(id);
+      delete progress.chapterReviews[id];
       setFlag('reviewed', id, reviewed);
+      if (!showInterviewQuestions) updateChapterCard(chapterCardIndex);
       control.setAttribute('aria-pressed', String(reviewed));
-      control.textContent = reviewed ? '✓ Reviewed' : 'Mark reviewed';
+      control.textContent = reviewed ? '✓ Cards reviewed' : 'Mark all cards reviewed';
+      main.querySelector('.topic-view-tabs a').textContent = 'Chapter cards · ' + (reviewed ? chapterCards.length : 0) + '/' + chapterCards.length;
       return;
     }
     case 'deck': cardMode = value; buildDeck(); break;
@@ -587,6 +616,13 @@ main.addEventListener('toggle', event => {
     ? (selected.closest('[data-correct]') ? 'correct' : 'incorrect')
     : 'unanswered';
   saveProgress();
+  answer.querySelector('summary').textContent = '✓ Answer reviewed';
+  const section = answer.closest('.interview-section');
+  const entries = [...section.querySelectorAll('[data-interview-question]')];
+  section.querySelector('[data-question-section-progress]').innerHTML = progressMeter(
+    studyTally(entries, entry => Object.hasOwn(progress.interview, entry.dataset.interviewQuestion)), 'Questions reviewed');
+  main.querySelector('[data-sd-questions-done]').textContent = Object.keys(progress.interview)
+    .filter(k => k.startsWith(currentTopic.id + '/')).length;
 }, true);
 
 main.addEventListener('change', event => {

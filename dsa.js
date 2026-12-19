@@ -75,7 +75,8 @@ function dsaCatalogRows(topicId = '', query = '', status = '') {
     if (!rows.length) return [];
     count += rows.length;
     return [studyGroup(groupIndex, topic.title, rows.length, 'problem',
-      `<ul class="dsa-problem-list">${rows.join('')}</ul>`, topicId || terms.length || status)];
+      `<ul class="dsa-problem-list">${rows.join('')}</ul>`, topicId || terms.length || status,
+      studyTally(topic.problems, p => dsaProgress.get(p.id)?.solved))];
   });
   return `<p class="dsa-count dsa-result-count" role="status">${count} ${count === 1 ? 'problem' : 'problems'}</p>
     ${groups.length ? groups.join('') : '<p class="dsa-empty">No problems match these filters.</p>'}`;

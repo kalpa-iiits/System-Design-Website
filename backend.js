@@ -9,6 +9,7 @@ function backendLibrary() {
   return `<header class="backend-page-heading">
     ${heading('Backend interview prep', `${total} questions with answers.`)}
   </header>
+  ${progressMeter(sectionProgress('backend'), 'Backend progress')}
   <label class="field backend-search">
     <span aria-hidden="true">⌕</span>
     <input id="backend-search" type="search" placeholder="Search questions, answers, or code…" aria-label="Search backend questions, answers, or code" aria-controls="backend-results">
@@ -22,7 +23,8 @@ function backendChapterGrid(query = '') {
   return backendChapters.map((chapter, index) => {
     const items = chapter.questions.map(([title], i) => ({title, href: backendLink(chapter, i)}))
       .filter(item => !matched || matched.has(item.href));
-    return studyGroup(index, chapter.title, items.length, 'question', studyLinks(items), terms.length);
+    return studyGroup(index, chapter.title, items.length, 'question', studyLinks(items), terms.length,
+      studyTally(chapter.questions, (_, i) => studyReviewed.has(backendLink(chapter, i))));
   }).join('') || '<p class="list-status" role="status">No matching backend questions.</p>';
 }
 
@@ -176,6 +178,7 @@ function backendQuestion(chapter, index) {
     </section>
     <footer class="revision-footer">
       <a class="btn" href="#backend">All backend topics</a>
+      ${reviewButton(backendLink(chapter, index))}
       <nav class="revision-adjacent" aria-label="Adjacent questions">
         ${questionArrow('Previous question', '←', previous)}
         ${questionArrow('Next question', '→', next)}
