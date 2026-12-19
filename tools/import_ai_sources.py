@@ -338,6 +338,11 @@ def main(input_root):
                     encoding="utf-8",
                 )
                 written.add(filename)
+        if topic == "ml":
+            from ml_curriculum import write_ml_curriculum
+            curriculum, files = write_ml_curriculum(output, docs)
+            docs[:0] = curriculum
+            written.update(files)
         if topic == "agentic-ai":
             guide, filename = write_agentic_guide(directory, output)
             docs.insert(0, guide)

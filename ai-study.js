@@ -39,7 +39,7 @@ function aiStudySearch(query) {
   const matches = title => terms.every(term => title.toLowerCase().includes(term));
   const topics = aiStudyTopics.filter(topic => matches(topic.title + ' ' + topic.id))
     .map(topic => ({title: topic.title, label: 'Study notes', href: aiStudyLink(topic)}));
-  const sources = aiStudyTopics.flatMap(topic => aiSourceIndex[topic.id].flatMap(source =>
+  const sources = aiStudyTopics.flatMap(topic => aiSourceIndex[topic.id].filter(source => topic.id !== 'ml' || source.mode).flatMap(source =>
     matches(source.title + ' ' + source.source) ? [{title: aiSourceListTitle(source.title), label: topic.title,
       href: source.mode ? structuredStudyLink(topic, source.mode) : aiSourceLink(topic, source)}] : []));
   return [...topics, ...sources, ...structuredStudySearch(matches)].slice(0, 5);

@@ -1172,6 +1172,3977 @@ const aiSourceIndex = {
   ],
   "ml": [
     {
+      "id": "ml-guide",
+      "title": "Machine Learning",
+      "mode": "guide",
+      "count": 1035,
+      "groups": [
+        {
+          "title": "1. Statistics",
+          "scope": "",
+          "start": 0,
+          "count": 53
+        },
+        {
+          "title": "2. Probability",
+          "scope": "",
+          "start": 53,
+          "count": 76
+        },
+        {
+          "title": "3. Inferential Statistics",
+          "scope": "",
+          "start": 129,
+          "count": 37
+        },
+        {
+          "title": "4. Feature Engineering",
+          "scope": "",
+          "start": 166,
+          "count": 16
+        },
+        {
+          "title": "5. Exploratory Data Analysis",
+          "scope": "",
+          "start": 182,
+          "count": 19
+        },
+        {
+          "title": "6. Introduction to ML and Linear Regression",
+          "scope": "",
+          "start": 201,
+          "count": 71
+        },
+        {
+          "title": "7. Support Vector Machines",
+          "scope": "",
+          "start": 272,
+          "count": 167
+        },
+        {
+          "title": "8. Naive Bayes and K-Nearest Neighbors",
+          "scope": "",
+          "start": 439,
+          "count": 57
+        },
+        {
+          "title": "9. Decision Trees",
+          "scope": "",
+          "start": 496,
+          "count": 29
+        },
+        {
+          "title": "10. Logistic Regression",
+          "scope": "",
+          "start": 525,
+          "count": 313
+        },
+        {
+          "title": "11. Random Forest",
+          "scope": "",
+          "start": 838,
+          "count": 15
+        },
+        {
+          "title": "12. AdaBoost",
+          "scope": "",
+          "start": 853,
+          "count": 26
+        },
+        {
+          "title": "13. Gradient Boosting",
+          "scope": "",
+          "start": 879,
+          "count": 15
+        },
+        {
+          "title": "14. XGBoost",
+          "scope": "",
+          "start": 894,
+          "count": 15
+        },
+        {
+          "title": "15. Unsupervised Machine Learning",
+          "scope": "",
+          "start": 909,
+          "count": 19
+        },
+        {
+          "title": "16. Natural Language Processing",
+          "scope": "",
+          "start": 928,
+          "count": 32
+        },
+        {
+          "title": "17. Deep Learning",
+          "scope": "",
+          "start": 960,
+          "count": 44
+        },
+        {
+          "title": "18. NLP with Deep Learning",
+          "scope": "",
+          "start": 1004,
+          "count": 7
+        },
+        {
+          "title": "19. Advanced Deep Learning and NLP",
+          "scope": "",
+          "start": 1011,
+          "count": 12
+        },
+        {
+          "title": "20. Transformers",
+          "scope": "",
+          "start": 1023,
+          "count": 12
+        }
+      ],
+      "cards": [
+        {
+          "title": "Statistics for Machine Learning & Data Science"
+        },
+        {
+          "title": "Understanding Data using Graphs"
+        },
+        {
+          "title": "Types of Statistics"
+        },
+        {
+          "title": "College Height Example"
+        },
+        {
+          "title": "Quick Comparison"
+        },
+        {
+          "title": "Population and Sample"
+        },
+        {
+          "title": "From Sample to Population"
+        },
+        {
+          "title": "Measures of Central Tendency"
+        },
+        {
+          "title": "Comparison"
+        },
+        {
+          "title": "Measures of Dispersion"
+        },
+        {
+          "title": "Example 1"
+        },
+        {
+          "title": "Example 2"
+        },
+        {
+          "title": "Why Square the Deviations?"
+        },
+        {
+          "title": "Intuition"
+        },
+        {
+          "title": "Understanding the Bias"
+        },
+        {
+          "title": "Bessel's Correction"
+        },
+        {
+          "title": "Interpreting Standard Deviation"
+        },
+        {
+          "title": "Complete Formula Sheet"
+        },
+        {
+          "title": "Machine Learning Connection"
+        },
+        {
+          "title": "Classification of Variables"
+        },
+        {
+          "title": "Quantitative Variables"
+        },
+        {
+          "title": "Discrete Quantitative Variables"
+        },
+        {
+          "title": "Continuous Quantitative Variables"
+        },
+        {
+          "title": "Qualitative (Categorical) Variables"
+        },
+        {
+          "title": "Count vs Measurement"
+        },
+        {
+          "title": "Machine Learning Perspective"
+        },
+        {
+          "title": "Understanding Through an Equation"
+        },
+        {
+          "title": "Random Experiment"
+        },
+        {
+          "title": "Example 1: Tossing a Coin"
+        },
+        {
+          "title": "Example 2: Rolling a Fair Die"
+        },
+        {
+          "title": "Types of Random Variables"
+        },
+        {
+          "title": "Discrete Random Variable"
+        },
+        {
+          "title": "Continuous Random Variable"
+        },
+        {
+          "title": "Discrete vs Continuous"
+        },
+        {
+          "title": "Frequency Table"
+        },
+        {
+          "title": "Understanding Bins"
+        },
+        {
+          "title": "Histogram vs Bar Chart"
+        },
+        {
+          "title": "From Histogram to Probability Density Function (PDF)"
+        },
+        {
+          "title": "Why Histograms Matter in Machine Learning"
+        },
+        {
+          "title": "Common Shapes of Histograms"
+        },
+        {
+          "title": "Example Dataset"
+        },
+        {
+          "title": "Percentile Rank of a Value"
+        },
+        {
+          "title": "Finding the Value at a Given Percentile"
+        },
+        {
+          "title": "Quartiles"
+        },
+        {
+          "title": "Why Quartiles Matter"
+        },
+        {
+          "title": "Machine Learning Perspective"
+        },
+        {
+          "title": "The Five Number Summary"
+        },
+        {
+          "title": "Example Dataset"
+        },
+        {
+          "title": "Step 1: Compute Quartiles"
+        },
+        {
+          "title": "Step 2: Compute the Interquartile Range (IQR)"
+        },
+        {
+          "title": "Revision Summary"
+        },
+        {
+          "title": "13. Pearson Correlation Coefficient"
+        },
+        {
+          "title": "19. Spearman Formula"
+        },
+        {
+          "title": "1. Probability Basics — Expert Notes"
+        },
+        {
+          "title": "Complete Probability and Inferential Statistics Learning Guide"
+        },
+        {
+          "title": "2. Independent Events, Dependent Events, Conditional Probability & Bayes' Theorem"
+        },
+        {
+          "title": "3. PMF, PDF and CDF — Expert Notes"
+        },
+        {
+          "title": "4. Bernoulli Distribution — Expert Notes"
+        },
+        {
+          "title": "5. Binomial Distribution — Expert Notes"
+        },
+        {
+          "title": "6. Poisson Distribution — Expert Notes"
+        },
+        {
+          "title": "7. Normal (Gaussian) Distribution — Expert Notes"
+        },
+        {
+          "title": "8. Standard Normal Distribution, Z-Score & Standardization"
+        },
+        {
+          "title": "Uniform Distribution (Continuous & Discrete)"
+        },
+        {
+          "title": "1. Intuition"
+        },
+        {
+          "title": "2. Continuous Uniform Distribution"
+        },
+        {
+          "title": "Worked Example"
+        },
+        {
+          "title": "3. Discrete Uniform Distribution"
+        },
+        {
+          "title": "Continuous vs Discrete Uniform"
+        },
+        {
+          "title": "Machine Learning Applications"
+        },
+        {
+          "title": "Log-Normal Distribution"
+        },
+        {
+          "title": "1. Intuition"
+        },
+        {
+          "title": "2. Definition"
+        },
+        {
+          "title": "3. Shape"
+        },
+        {
+          "title": "4. Relationship with Normal Distribution"
+        },
+        {
+          "title": "5. Mathematical Properties"
+        },
+        {
+          "title": "6. Why Does It Become Normal After Taking Log?"
+        },
+        {
+          "title": "7. Real-World Examples"
+        },
+        {
+          "title": "8. Machine Learning Applications"
+        },
+        {
+          "title": "10. Formula Sheet"
+        },
+        {
+          "title": "1. Intuition"
+        },
+        {
+          "title": "2. Mathematical Idea"
+        },
+        {
+          "title": "3. Long Tail Property"
+        },
+        {
+          "title": "4. Pareto (80–20) Principle"
+        },
+        {
+          "title": "5. Real-World Examples"
+        },
+        {
+          "title": "6. Power Law vs Normal vs Log-Normal"
+        },
+        {
+          "title": "7. Transformation"
+        },
+        {
+          "title": "8. Machine Learning Applications"
+        },
+        {
+          "title": "10. Formula Sheet"
+        },
+        {
+          "title": "Pareto Distribution"
+        },
+        {
+          "title": "1. Intuition"
+        },
+        {
+          "title": "2. Pareto Distribution"
+        },
+        {
+          "title": "3. Heavy Tail"
+        },
+        {
+          "title": "4. Pareto Principle (80–20 Rule)"
+        },
+        {
+          "title": "5. Transforming Skewed Data"
+        },
+        {
+          "title": "6. Applications"
+        },
+        {
+          "title": "7. Machine Learning Connections"
+        },
+        {
+          "title": "Formula Sheet"
+        },
+        {
+          "title": "Central Limit Theorem (CLT) — Expert Illustrated Notes"
+        },
+        {
+          "title": "1. Intuition"
+        },
+        {
+          "title": "2. Formal Statement"
+        },
+        {
+          "title": "3. Two Important Cases"
+        },
+        {
+          "title": "4. Sampling Distribution"
+        },
+        {
+          "title": "5. Mean and Standard Error"
+        },
+        {
+          "title": "6. Why CLT Matters"
+        },
+        {
+          "title": "7. Common Misconceptions"
+        },
+        {
+          "title": "8. Machine Learning Applications"
+        },
+        {
+          "title": "Formula Sheet"
+        },
+        {
+          "title": "Estimates in Inferential Statistics"
+        },
+        {
+          "title": "1. From Descriptive to Inferential Statistics"
+        },
+        {
+          "title": "2. What is an Estimate?"
+        },
+        {
+          "title": "3. Point Estimate"
+        },
+        {
+          "title": "4. Interval Estimate"
+        },
+        {
+          "title": "5. Point Estimate vs Interval Estimate"
+        },
+        {
+          "title": "6. Why Interval Estimates are Better"
+        },
+        {
+          "title": "7. Applications"
+        },
+        {
+          "title": "Formula Sheet"
+        },
+        {
+          "title": "15. How to Choose an Appropriate Probability Distribution"
+        },
+        {
+          "title": "16. Expected Value: The Long-Run Center of a Distribution"
+        },
+        {
+          "title": "17. Variance and Standard Deviation"
+        },
+        {
+          "title": "18. Covariance and Correlation"
+        },
+        {
+          "title": "19. Law of Large Numbers vs Central Limit Theorem"
+        },
+        {
+          "title": "20. Confidence Intervals for a Population Mean"
+        },
+        {
+          "title": "21. Qualities of a Good Estimator"
+        },
+        {
+          "title": "22. Bias–Variance Trade-Off"
+        },
+        {
+          "title": "23. Distribution Diagnostics"
+        },
+        {
+          "title": "24. Common Statistical Mistakes"
+        },
+        {
+          "title": "25. Integrated Worked Example: Support Tickets"
+        },
+        {
+          "title": "26. Practice Problems"
+        },
+        {
+          "title": "27. Solutions"
+        },
+        {
+          "title": "Inferential Statistics"
+        },
+        {
+          "title": "Chapter 1: Hypothesis Testing Foundations"
+        },
+        {
+          "title": "2. Descriptive vs Inferential Statistics"
+        },
+        {
+          "title": "3. What is a Statistical Hypothesis?"
+        },
+        {
+          "title": "4. Null and Alternative Hypotheses"
+        },
+        {
+          "title": "5. Courtroom Analogy"
+        },
+        {
+          "title": "6. Complete Hypothesis Testing Workflow"
+        },
+        {
+          "title": "7. Types of Tests"
+        },
+        {
+          "title": "8. Worked Example"
+        },
+        {
+          "title": "9. Common Mistakes"
+        },
+        {
+          "title": "Interview Questions with Answers"
+        },
+        {
+          "title": "Practice Questions"
+        },
+        {
+          "title": "Formula Summary"
+        },
+        {
+          "title": "P-Value and Significance Level — Expert Illustrated Notes"
+        },
+        {
+          "title": "1. Introduction"
+        },
+        {
+          "title": "2. Relationship Between Concepts"
+        },
+        {
+          "title": "3. Significance Level"
+        },
+        {
+          "title": "4. Coin Toss Example"
+        },
+        {
+          "title": "5. Important Facts"
+        },
+        {
+          "title": "Interview Questions"
+        },
+        {
+          "title": "Chapter 3: Z-Test"
+        },
+        {
+          "title": "Chapter 4: Student's t-Distribution and t-Test"
+        },
+        {
+          "title": "Chapter 5: One-Sample t-Test"
+        },
+        {
+          "title": "Chapter 6: Z-Test vs t-Test"
+        },
+        {
+          "title": "Chapter 7: Type I and Type II Errors"
+        },
+        {
+          "title": "Chapter 8: Bayesian Statistics and Bayes' Theorem"
+        },
+        {
+          "title": "Chapter 9: Confidence Intervals and Margin of Error"
+        },
+        {
+          "title": "Chapter 10: Chi-Square Goodness-of-Fit Test"
+        },
+        {
+          "title": "Chapter 11: Chi-Square Goodness-of-Fit: Solved Example"
+        },
+        {
+          "title": "Chapter 12: ANOVA Introduction"
+        },
+        {
+          "title": "Chapter 13: ANOVA Assumptions"
+        },
+        {
+          "title": "Chapter 14: Types of ANOVA"
+        },
+        {
+          "title": "1. One-Way ANOVA"
+        },
+        {
+          "title": "2. Repeated Measures ANOVA"
+        },
+        {
+          "title": "3. Factorial ANOVA"
+        },
+        {
+          "title": "Chapter 15: One-Way ANOVA Hypothesis Testing"
+        },
+        {
+          "title": "Final Expert Reference"
+        },
+        {
+          "title": "Feature Engineering: Beginner-Friendly Practical Notes"
+        },
+        {
+          "title": "Chapter Overview: Handling Missing Values"
+        },
+        {
+          "title": "Missing Values"
+        },
+        {
+          "title": "Examples"
+        },
+        {
+          "title": "Imputing Missing Values"
+        },
+        {
+          "title": "Handling an Imbalanced Dataset"
+        },
+        {
+          "title": "Downsampling"
+        },
+        {
+          "title": "SMOTE: Synthetic Minority Over-sampling Technique"
+        },
+        {
+          "title": "Chapter Overview: Handling Outliers"
+        },
+        {
+          "title": "Five-Number Summary and Box Plot"
+        },
+        {
+          "title": "Chapter Overview: One-Hot Encoding"
+        },
+        {
+          "title": "Data Encoding"
+        },
+        {
+          "title": "Chapter Overview: Label and Ordinal Encoding"
+        },
+        {
+          "title": "Data Encoding"
+        },
+        {
+          "title": "Chapter 7: 8.0 Target Guided Ordinal Encoding"
+        },
+        {
+          "title": "Target-Guided Ordinal Encoding"
+        },
+        {
+          "title": "Exploratory Data Analysis with the Red Wine Quality Dataset"
+        },
+        {
+          "title": "Key Findings"
+        },
+        {
+          "title": "Quick EDA Checklist"
+        },
+        {
+          "title": "Common Mistakes"
+        },
+        {
+          "title": "Interview Questions"
+        },
+        {
+          "title": "Flight Price Prediction: Complete EDA and Feature Engineering"
+        },
+        {
+          "title": "Feature Engineering"
+        },
+        {
+          "title": "Exploratory Data Analysis"
+        },
+        {
+          "title": "Final Data Preparation"
+        },
+        {
+          "title": "Final Summary"
+        },
+        {
+          "title": "Common Mistakes"
+        },
+        {
+          "title": "Interview Questions"
+        },
+        {
+          "title": "Google Play Store: Complete EDA and Feature Engineering"
+        },
+        {
+          "title": "Exploratory Data Analysis"
+        },
+        {
+          "title": "Feature Engineering"
+        },
+        {
+          "title": "Key insights"
+        },
+        {
+          "title": "Common mistakes"
+        },
+        {
+          "title": "Interview questions"
+        },
+        {
+          "title": "Quick revision checklist"
+        },
+        {
+          "title": "AI vs Machine Learning vs Deep Learning vs Data Science"
+        },
+        {
+          "title": "Types of Machine Learning"
+        },
+        {
+          "title": "Equation of a Straight Line, Plane, and Hyperplane"
+        },
+        {
+          "title": "Distance of a Point from a Plane (Expert Notes)"
+        },
+        {
+          "title": "Instance-Based Learning vs Model-Based Learning"
+        },
+        {
+          "title": "Simple Linear Regression"
+        },
+        {
+          "title": "Cost Function and Gradient Descent Intuition (Simple Linear Regression)"
+        },
+        {
+          "title": "Gradient Descent & Convergence Algorithm (Expert Notes)"
+        },
+        {
+          "title": "Gradient Descent Derivation & Parameter Update"
+        },
+        {
+          "title": "Multiple Linear Regression - Expert Notes"
+        },
+        {
+          "title": "Linear Regression Performance Metrics: R² and Adjusted R²"
+        },
+        {
+          "title": "Regression Error Metrics: MSE, MAE & RMSE (Expert Notes)"
+        },
+        {
+          "title": "Train/Test Split, Validation, Overfitting & Underfitting (Expert Notes)"
+        },
+        {
+          "title": "Ordinary Least Squares (OLS) for Linear Regression – Expert Notes"
+        },
+        {
+          "title": "Simple Linear Regression with Scikit-learn & OLS (Complete Practical Notes)"
+        },
+        {
+          "title": "Multiple Linear Regression Practical (Scikit-learn & OLS) – Expert Notes"
+        },
+        {
+          "title": "Polynomial Regression – Expert Notes"
+        },
+        {
+          "title": "Polynomial Regression Practical (Scikit-learn) – Expert Notes"
+        },
+        {
+          "title": "Polynomial Regression using Pipelines – Expert Notes"
+        },
+        {
+          "title": "Simple Linear Regression"
+        },
+        {
+          "title": "Performance Metrics"
+        },
+        {
+          "title": "R square"
+        },
+        {
+          "title": "Adjusted R Square"
+        },
+        {
+          "title": "Multiple Linear Regression"
+        },
+        {
+          "title": "Model Training"
+        },
+        {
+          "title": "Assumptions"
+        },
+        {
+          "title": "Pickling"
+        },
+        {
+          "title": "Algerian Forest Fires Dataset"
+        },
+        {
+          "title": "Data Cleaning"
+        },
+        {
+          "title": "Exploratory Data Analysis"
+        },
+        {
+          "title": "Correlation"
+        },
+        {
+          "title": "Feature Scaling Or Standardization"
+        },
+        {
+          "title": "Feature Scaling Or Standardization"
+        },
+        {
+          "title": "Box Plots To understand Effect Of Standard Scaler"
+        },
+        {
+          "title": "Linear Regression Model"
+        },
+        {
+          "title": "Lasso Regression"
+        },
+        {
+          "title": "Ridge Regression model"
+        },
+        {
+          "title": "Elasticnet Regression"
+        },
+        {
+          "title": "Ridge, Lasso, and Elastic Net Regression"
+        },
+        {
+          "title": "Chapter 1: Why Regularization?"
+        },
+        {
+          "title": "Chapter 2: Feature Scaling Before Regularization"
+        },
+        {
+          "title": "Chapter 3: Ridge Regression"
+        },
+        {
+          "title": "Ridge Interview Questions with Answers"
+        },
+        {
+          "title": "Chapter 4: Lasso Regression"
+        },
+        {
+          "title": "Lasso Interview Questions with Answers"
+        },
+        {
+          "title": "Chapter 5: Elastic Net Regression"
+        },
+        {
+          "title": "Elastic Net Interview Questions with Answers"
+        },
+        {
+          "title": "Chapter 6: Coefficient Shrinkage Paths"
+        },
+        {
+          "title": "Chapter 7: Hyperparameter Tuning"
+        },
+        {
+          "title": "Chapter 8: Model Evaluation and Comparison"
+        },
+        {
+          "title": "Chapter 9: Ridge vs Lasso vs Elastic Net"
+        },
+        {
+          "title": "Chapter 10: Common Mistakes"
+        },
+        {
+          "title": "Chapter 11: Complete Interview Questions"
+        },
+        {
+          "title": "Chapter 12: Practice Questions"
+        },
+        {
+          "title": "Chapter 13: Formula Summary"
+        },
+        {
+          "title": "Cross-Validation in Machine Learning"
+        },
+        {
+          "title": "Chapter 1: Why Cross-Validation Is Needed"
+        },
+        {
+          "title": "Chapter 2: Parameters and Hyperparameters"
+        },
+        {
+          "title": "Chapter 3: Hold-Out Validation"
+        },
+        {
+          "title": "Chapter 4: Leave-One-Out Cross-Validation"
+        },
+        {
+          "title": "Chapter 5: Leave-P-Out Cross-Validation"
+        },
+        {
+          "title": "Chapter 6: K-Fold Cross-Validation"
+        },
+        {
+          "title": "Chapter 7: Stratified K-Fold Cross-Validation"
+        },
+        {
+          "title": "Chapter 8: Time-Series Cross-Validation"
+        },
+        {
+          "title": "Chapter 9: Cross-Validation and Hyperparameter Tuning"
+        },
+        {
+          "title": "Chapter 10: Cross-Validation with Preprocessing"
+        },
+        {
+          "title": "Chapter 11: Cross-Validation Scoring Metrics"
+        },
+        {
+          "title": "Chapter 12: Choosing the Correct Cross-Validation Method"
+        },
+        {
+          "title": "Chapter 13: Common Mistakes"
+        },
+        {
+          "title": "Chapter 14: Interview Questions with Answers"
+        },
+        {
+          "title": "Chapter 15: Practice Questions"
+        },
+        {
+          "title": "Support Vector Machine (SVM): Complete Introduction"
+        },
+        {
+          "title": "1. Learning Objectives"
+        },
+        {
+          "title": "2. What Is a Support Vector Machine?"
+        },
+        {
+          "title": "3. SVC and SVR"
+        },
+        {
+          "title": "4. Why Logistic Regression Is a Useful Prerequisite"
+        },
+        {
+          "title": "5. Binary Classification Setup"
+        },
+        {
+          "title": "6. A Two-Dimensional Dataset"
+        },
+        {
+          "title": "7. What Is a Decision Boundary?"
+        },
+        {
+          "title": "8. Decision Boundary in Three Dimensions"
+        },
+        {
+          "title": "9. Decision Boundary in Higher Dimensions"
+        },
+        {
+          "title": "10. What Is a Hyperplane?"
+        },
+        {
+          "title": "11. The SVM Decision Function"
+        },
+        {
+          "title": "12. Many Separating Lines May Exist"
+        },
+        {
+          "title": "13. The Central Idea of SVM"
+        },
+        {
+          "title": "14. Marginal Hyperplanes"
+        },
+        {
+          "title": "15. Meaning of the Two Marginal Hyperplanes"
+        },
+        {
+          "title": "16. What Is the Margin?"
+        },
+        {
+          "title": "17. Why the Margin Must Be Maximised"
+        },
+        {
+          "title": "18. Maximum-Margin Classifier"
+        },
+        {
+          "title": "19. Equivalent Optimisation Objective"
+        },
+        {
+          "title": "20. Hard-Margin Constraints"
+        },
+        {
+          "title": "21. Hard-Margin SVM Optimisation Problem"
+        },
+        {
+          "title": "22. What Are Support Vectors?"
+        },
+        {
+          "title": "23. Why Are They Called Support Vectors?"
+        },
+        {
+          "title": "24. Only a Few Points May Determine the Boundary"
+        },
+        {
+          "title": "25. Visualising the Maximum-Margin Boundary"
+        },
+        {
+          "title": "26. Distance from a Point to a Hyperplane"
+        },
+        {
+          "title": "27. Distance from the Decision Boundary to Each Margin"
+        },
+        {
+          "title": "28. Why Equal Distance Matters"
+        },
+        {
+          "title": "29. Predicting a New Point"
+        },
+        {
+          "title": "30. Decision Function vs Probability"
+        },
+        {
+          "title": "31. Hard Margin"
+        },
+        {
+          "title": "32. When Hard Margin Works"
+        },
+        {
+          "title": "33. Limitations of Hard Margin"
+        },
+        {
+          "title": "34. Real-World Data Is Rarely Perfectly Separable"
+        },
+        {
+          "title": "35. Soft Margin"
+        },
+        {
+          "title": "36. Slack Variables"
+        },
+        {
+          "title": "37. Interpreting Slack Variables"
+        },
+        {
+          "title": "38. Soft-Margin Optimisation"
+        },
+        {
+          "title": "39. Meaning of the Parameter C"
+        },
+        {
+          "title": "40. C Is an Inverse Regularisation Parameter"
+        },
+        {
+          "title": "41. Hard Margin as a Limiting Case"
+        },
+        {
+          "title": "42. Comparing Different Values of C"
+        },
+        {
+          "title": "43. Visual Comparison of C"
+        },
+        {
+          "title": "44. Hard Margin vs Soft Margin"
+        },
+        {
+          "title": "45. Bias–Variance Interpretation"
+        },
+        {
+          "title": "46. Why Feature Scaling Is Important"
+        },
+        {
+          "title": "47. Correct Use of a Pipeline"
+        },
+        {
+          "title": "48. Understanding support_vectors_"
+        },
+        {
+          "title": "49. Understanding support_"
+        },
+        {
+          "title": "50. Understanding n_support_"
+        },
+        {
+          "title": "51. Why More Support Vectors May Indicate a Harder Problem"
+        },
+        {
+          "title": "52. Prediction Complexity"
+        },
+        {
+          "title": "53. Linear SVM and Logistic Regression"
+        },
+        {
+          "title": "54. Hinge Loss Preview"
+        },
+        {
+          "title": "55. Interpreting Hinge Loss"
+        },
+        {
+          "title": "56. Functional Margin vs Geometric Margin"
+        },
+        {
+          "title": "57. Why the Canonical Scaling Is Used"
+        },
+        {
+          "title": "58. Outlier Sensitivity Demonstration"
+        },
+        {
+          "title": "59. Why Soft Margin Handles Outliers Better"
+        },
+        {
+          "title": "60. Multiclass Classification"
+        },
+        {
+          "title": "61. One-vs-One Intuition"
+        },
+        {
+          "title": "62. Linear vs Non-Linear Separation"
+        },
+        {
+          "title": "63. Kernel Preview"
+        },
+        {
+          "title": "64. Practical Model with Train/Test Split"
+        },
+        {
+          "title": "65. Hyperparameter Tuning Preview"
+        },
+        {
+          "title": "66. Tuning C with Cross-Validation"
+        },
+        {
+          "title": "67. Why Cross-Validation Is Better Than Training Accuracy"
+        },
+        {
+          "title": "68. Common Mistakes"
+        },
+        {
+          "title": "69. Interview Questions and Answers"
+        },
+        {
+          "title": "70. Practice Exercises"
+        },
+        {
+          "title": "71. Formula Sheet"
+        },
+        {
+          "title": "72. Final Revision Sheet"
+        },
+        {
+          "title": "73. Lecture Coverage"
+        },
+        {
+          "title": "Support Vector Classifier Mathematics: Hyperplanes, Maximum Margin, Soft Margin, and Hinge Loss"
+        },
+        {
+          "title": "1. Learning Objectives"
+        },
+        {
+          "title": "2. Binary-Class Notation"
+        },
+        {
+          "title": "3. Linear Decision Function"
+        },
+        {
+          "title": "4. Decision Hyperplane"
+        },
+        {
+          "title": "5. Connection with the General Straight-Line Equation"
+        },
+        {
+          "title": "6. What Happens When the Line Passes Through the Origin?"
+        },
+        {
+          "title": "7. The Weight Vector Is Normal to the Hyperplane"
+        },
+        {
+          "title": "8. Why w w Is Perpendicular: Algebraic Proof"
+        },
+        {
+          "title": "9. Sign of the Decision Function"
+        },
+        {
+          "title": "10. Signed Distance to a Hyperplane"
+        },
+        {
+          "title": "11. Why the Distance Can Be Positive or Negative"
+        },
+        {
+          "title": "12. Geometric Visualisation of Signed Distance"
+        },
+        {
+          "title": "13. Classification Rule"
+        },
+        {
+          "title": "14. The SVM Does More Than Separate Classes"
+        },
+        {
+          "title": "15. Central Hyperplane and Marginal Hyperplanes"
+        },
+        {
+          "title": "16. Why Use + 1 +1 and − 1 -1 ?"
+        },
+        {
+          "title": "17. Scale Invariance of the Decision Boundary"
+        },
+        {
+          "title": "18. Support Vectors"
+        },
+        {
+          "title": "19. Distance from the Central Plane to the Positive Margin"
+        },
+        {
+          "title": "20. Distance from the Central Plane to the Negative Margin"
+        },
+        {
+          "title": "21. Total Margin Width"
+        },
+        {
+          "title": "22. Alternative Vector Derivation"
+        },
+        {
+          "title": "23. Important Correction About Unit Vectors"
+        },
+        {
+          "title": "24. SVM's Geometric Objective"
+        },
+        {
+          "title": "25. Why Maximising the Margin Becomes Minimisation"
+        },
+        {
+          "title": "26. Why Square the Norm?"
+        },
+        {
+          "title": "27. Why Include the Factor 1 2 \\frac12 ?"
+        },
+        {
+          "title": "28. Separate Hard-Margin Constraints"
+        },
+        {
+          "title": "29. Combining the Constraints"
+        },
+        {
+          "title": "30. Critical Notation Correction"
+        },
+        {
+          "title": "31. Hard-Margin Optimisation Problem"
+        },
+        {
+          "title": "32. Functional Margin"
+        },
+        {
+          "title": "33. Geometric Margin"
+        },
+        {
+          "title": "34. Support Vectors and Equality"
+        },
+        {
+          "title": "35. Visual Hard-Margin Example"
+        },
+        {
+          "title": "36. Verifying the Margin Numerically"
+        },
+        {
+          "title": "37. Why Hard Margin Is Often Unrealistic"
+        },
+        {
+          "title": "38. What Happens If the Data Overlaps?"
+        },
+        {
+          "title": "39. Soft-Margin Idea"
+        },
+        {
+          "title": "40. Slack Variables"
+        },
+        {
+          "title": "41. Interpreting ξ i = 0 \\xi_i=0"
+        },
+        {
+          "title": "42. Interpreting 0 < ξ i < 1 0<\\xi_i<1"
+        },
+        {
+          "title": "43. Interpreting ξ i = 1 \\xi_i=1"
+        },
+        {
+          "title": "44. Interpreting ξ i > 1 \\xi_i>1"
+        },
+        {
+          "title": "45. Correct Soft-Margin Objective"
+        },
+        {
+          "title": "46. Critical Correction About C C"
+        },
+        {
+          "title": "47. Correct Interpretation of C C"
+        },
+        {
+          "title": "48. Why C C Is a Hyperparameter"
+        },
+        {
+          "title": "49. C C Is Shared Across Samples in Standard SVC"
+        },
+        {
+          "title": "50. What Does the Sum of Slack Variables Mean?"
+        },
+        {
+          "title": "51. Connection Between Slack and Geometry"
+        },
+        {
+          "title": "52. Hinge Loss"
+        },
+        {
+          "title": "53. Why Hinge Loss Is Zero Outside the Margin"
+        },
+        {
+          "title": "54. Hinge Loss for a Point Inside the Margin"
+        },
+        {
+          "title": "55. Hinge Loss for a Misclassified Point"
+        },
+        {
+          "title": "56. Unconstrained Hinge-Loss Form"
+        },
+        {
+          "title": "57. Regularisation Term vs Loss Term"
+        },
+        {
+          "title": "58. Trade-Off Controlled by C C"
+        },
+        {
+          "title": "59. Why the Lecture's “Ignore Five Errors” Interpretation Is Misleading"
+        },
+        {
+          "title": "60. Numerical Hinge-Loss Examples"
+        },
+        {
+          "title": "61. Soft-Margin SVC in scikit-learn"
+        },
+        {
+          "title": "62. Visualising Soft-Margin Violations"
+        },
+        {
+          "title": "63. Counting Margin Violations"
+        },
+        {
+          "title": "64. Comparing Different Values of C C"
+        },
+        {
+          "title": "65. Typical Effect of Increasing C C"
+        },
+        {
+          "title": "66. Typical Effect of Decreasing C C"
+        },
+        {
+          "title": "67. Why Feature Scaling Is Essential"
+        },
+        {
+          "title": "68. Model Selection for C C"
+        },
+        {
+          "title": "69. SVM Objective and Logistic Regression Objective"
+        },
+        {
+          "title": "70. Why Hinge Loss Focuses on Difficult Points"
+        },
+        {
+          "title": "71. Relationship to Support Vectors"
+        },
+        {
+          "title": "72. Dual-Form Preview"
+        },
+        {
+          "title": "73. Kernel Preview"
+        },
+        {
+          "title": "74. Common Errors in the Two-Lecture Explanation"
+        },
+        {
+          "title": "75. Common Implementation Mistakes"
+        },
+        {
+          "title": "76. Interview Questions and Answers"
+        },
+        {
+          "title": "77. Practice Exercises"
+        },
+        {
+          "title": "78. Formula Sheet"
+        },
+        {
+          "title": "79. Final Revision Sheet"
+        },
+        {
+          "title": "80. Coverage of the Two Supplied Videos"
+        },
+        {
+          "title": "Support Vector Regression and SVM Kernels"
+        },
+        {
+          "title": "Part I — Support Vector Regression"
+        },
+        {
+          "title": "Part II — SVM Kernels"
+        },
+        {
+          "title": "Support Vector Machines: Three Complete Practical Examples"
+        },
+        {
+          "title": "0. Common Imports"
+        },
+        {
+          "title": "Example 1 — Basic Support Vector Classifier"
+        },
+        {
+          "title": "Example 2 — SVM Kernels and Manual Feature Transformation"
+        },
+        {
+          "title": "Example 3 — Support Vector Regression"
+        },
+        {
+          "title": "Final Comparison of the Three Examples"
+        },
+        {
+          "title": "Important Corrections Made to the Original Notebooks"
+        },
+        {
+          "title": "Interview and Revision Questions"
+        },
+        {
+          "title": "Final Takeaways"
+        },
+        {
+          "title": "Naive Bayes: Mathematical Foundations, Bayes' Theorem, and Manual Classification"
+        },
+        {
+          "title": "1. Probability Foundations"
+        },
+        {
+          "title": "2. Independent and Dependent Events"
+        },
+        {
+          "title": "3. Conditional Probability"
+        },
+        {
+          "title": "4. Derivation of Bayes' Theorem"
+        },
+        {
+          "title": "5. Meaning of Each Term"
+        },
+        {
+          "title": "6. From Bayes' Theorem to Machine Learning"
+        },
+        {
+          "title": "7. Why Naive Bayes is Called Naive"
+        },
+        {
+          "title": "8. Naive Bayes Classification Rule"
+        },
+        {
+          "title": "9. Play Tennis Dataset"
+        },
+        {
+          "title": "10. Prior Probabilities"
+        },
+        {
+          "title": "11. Likelihoods for Outlook"
+        },
+        {
+          "title": "12. Likelihoods for Temperature"
+        },
+        {
+          "title": "13. Manual Prediction: Sunny and Hot"
+        },
+        {
+          "title": "14. Normalize the Scores"
+        },
+        {
+          "title": "15. Visualizing the Posterior Probabilities"
+        },
+        {
+          "title": "16. Manual Naive Bayes Function"
+        },
+        {
+          "title": "17. Zero-Frequency Problem"
+        },
+        {
+          "title": "18. Laplace Smoothing"
+        },
+        {
+          "title": "19. Numerical Stability and Log Probabilities"
+        },
+        {
+          "title": "20. Types of Naive Bayes"
+        },
+        {
+          "title": "21. Scikit-learn Implementation with CategoricalNB"
+        },
+        {
+          "title": "22. Strengths of Naive Bayes"
+        },
+        {
+          "title": "23. Limitations of Naive Bayes"
+        },
+        {
+          "title": "24. Common Mistakes"
+        },
+        {
+          "title": "25. Formula Sheet"
+        },
+        {
+          "title": "26. Interview Questions"
+        },
+        {
+          "title": "27. Practice Exercises"
+        },
+        {
+          "title": "28. Final Takeaways"
+        },
+        {
+          "title": "Naive Bayes Variants and Practical Implementation"
+        },
+        {
+          "title": "K-Nearest Neighbors (KNN): Mathematical Foundations"
+        },
+        {
+          "title": "Why KNN is called a Lazy Learner"
+        },
+        {
+          "title": "Bias-Variance Trade-off"
+        },
+        {
+          "title": "Worked Numerical Example"
+        },
+        {
+          "title": "Importance of Feature Scaling"
+        },
+        {
+          "title": "Curse of Dimensionality"
+        },
+        {
+          "title": "Weighted KNN"
+        },
+        {
+          "title": "Practical Tips"
+        },
+        {
+          "title": "KD-Tree: Why Do We Need It?"
+        },
+        {
+          "title": "KD-Tree Construction (Step-by-Step)"
+        },
+        {
+          "title": "KD-Tree Search and Backtracking"
+        },
+        {
+          "title": "Ball Tree"
+        },
+        {
+          "title": "KD-Tree vs Ball Tree"
+        },
+        {
+          "title": "scikit-learn Example"
+        },
+        {
+          "title": "Interview Questions"
+        },
+        {
+          "title": "How a KD-Tree is Generated (Complete Example)"
+        },
+        {
+          "title": "Binary Tree Representation of the KD-Tree"
+        },
+        {
+          "title": "How a Ball Tree is Generated"
+        },
+        {
+          "title": "Why Ball Trees Work Better in High Dimensions"
+        },
+        {
+          "title": "KNN Classifier and Regressor — Explained Notebook"
+        },
+        {
+          "title": "Important KNN Foundation"
+        },
+        {
+          "title": "KNN Classification"
+        },
+        {
+          "title": "Classification Interpretation"
+        },
+        {
+          "title": "KNN Regression"
+        },
+        {
+          "title": "Regression Interpretation"
+        },
+        {
+          "title": "Common Mistakes"
+        },
+        {
+          "title": "Final Summary"
+        },
+        {
+          "title": "Decision Tree Classifier — Complete Expert Notes"
+        },
+        {
+          "title": "1. What Is a Decision Tree?"
+        },
+        {
+          "title": "2. Decision-Tree Terminology"
+        },
+        {
+          "title": "3. Why Decision Trees Matter"
+        },
+        {
+          "title": "4. ID3 Versus CART"
+        },
+        {
+          "title": "5. Running Example: Play Tennis"
+        },
+        {
+          "title": "6. Entropy"
+        },
+        {
+          "title": "7. Gini Impurity"
+        },
+        {
+          "title": "8. Entropy Versus Gini Impurity"
+        },
+        {
+          "title": "9. Calculating Impurity for the Play Tennis Root"
+        },
+        {
+          "title": "10. Weighted Child Impurity"
+        },
+        {
+          "title": "11. Why Feature Selection Is Necessary"
+        },
+        {
+          "title": "12. From-Scratch Impurity Report"
+        },
+        {
+          "title": "13. Basic DecisionTreeClassifier Example"
+        },
+        {
+          "title": "14. Entropy and Gini Models Can Differ"
+        },
+        {
+          "title": "15. Common Misconceptions"
+        },
+        {
+          "title": "16. Interview Questions"
+        },
+        {
+          "title": "17. Practice Exercises"
+        },
+        {
+          "title": "18. Final Summary"
+        },
+        {
+          "title": "19. Information Gain"
+        },
+        {
+          "title": "20. When Should You Use Entropy vs Gini Impurity?"
+        },
+        {
+          "title": "21. Decision Tree Split for Numerical Features"
+        },
+        {
+          "title": "22. Why Numerical Splits Are Expensive"
+        },
+        {
+          "title": "23. Pre-Pruning and Post-Pruning"
+        },
+        {
+          "title": "24. Decision Tree Regressor"
+        },
+        {
+          "title": "25. Decision Tree Classifier vs Regressor"
+        },
+        {
+          "title": "Decision Tree Classifier Practical"
+        },
+        {
+          "title": "Decision Tree Classifier Practical — Pre-Pruning & Hyperparameter Tuning"
+        },
+        {
+          "title": "Diabetes Prediction Using Decision Tree Regressor"
+        },
+        {
+          "title": "Logistic Regression"
+        },
+        {
+          "title": "2. Why Is It Called Logistic Regression?"
+        },
+        {
+          "title": "3. Attempting Classification with Linear Regression"
+        },
+        {
+          "title": "4. Sigmoid Function"
+        },
+        {
+          "title": "5. Logistic Regression Hypothesis"
+        },
+        {
+          "title": "6. Threshold and Decision Boundary"
+        },
+        {
+          "title": "7. Odds and Log-Odds"
+        },
+        {
+          "title": "8. Why Mean Squared Error Is Not Preferred"
+        },
+        {
+          "title": "9. Log Loss for One Observation"
+        },
+        {
+          "title": "10. Dataset Cost Function"
+        },
+        {
+          "title": "11. Maximum Likelihood Derivation"
+        },
+        {
+          "title": "12. Convexity"
+        },
+        {
+          "title": "13. Gradient Derivation"
+        },
+        {
+          "title": "14. Vectorised Gradient Descent"
+        },
+        {
+          "title": "15. Worked Numerical Example"
+        },
+        {
+          "title": "16. Numerical Stability"
+        },
+        {
+          "title": "17. Logistic Regression from Scratch Using NumPy"
+        },
+        {
+          "title": "18. Scikit-Learn Implementation"
+        },
+        {
+          "title": "19. Regularisation"
+        },
+        {
+          "title": "20. Evaluation Metrics"
+        },
+        {
+          "title": "21. Assumptions and Practical Conditions"
+        },
+        {
+          "title": "22. Advantages and Limitations"
+        },
+        {
+          "title": "23. Common Mistakes"
+        },
+        {
+          "title": "24. Interview Questions"
+        },
+        {
+          "title": "25. Practice Questions"
+        },
+        {
+          "title": "26. Formula Sheet"
+        },
+        {
+          "title": "27. Final Revision Sheet"
+        },
+        {
+          "title": "Classification Performance Metrics — Complete Detailed Notes"
+        },
+        {
+          "title": "1. Why Do Classification Models Need Different Metrics?"
+        },
+        {
+          "title": "2. Example: Actual and Predicted Values"
+        },
+        {
+          "title": "3. Confusion Matrix"
+        },
+        {
+          "title": "4. Correct and Incorrect Predictions"
+        },
+        {
+          "title": "5. Accuracy"
+        },
+        {
+          "title": "6. Why Accuracy Can Be Misleading"
+        },
+        {
+          "title": "7. Precision"
+        },
+        {
+          "title": "8. Recall"
+        },
+        {
+          "title": "9. Precision vs Recall"
+        },
+        {
+          "title": "10. Spam Classification Example"
+        },
+        {
+          "title": "11. Medical Diagnosis Example"
+        },
+        {
+          "title": "12. Specificity"
+        },
+        {
+          "title": "13. False Positive Rate and False Negative Rate"
+        },
+        {
+          "title": "14. Precision–Recall Trade-Off"
+        },
+        {
+          "title": "15. F1 Score"
+        },
+        {
+          "title": "16. General F-beta Score"
+        },
+        {
+          "title": "17. Worked Numerical Example"
+        },
+        {
+          "title": "18. Stock Market Crash Example"
+        },
+        {
+          "title": "19. Multiclass Confusion Matrix"
+        },
+        {
+          "title": "20. Precision and Recall in Multiclass Classification"
+        },
+        {
+          "title": "21. Macro, Micro, and Weighted Averaging"
+        },
+        {
+          "title": "22. Undefined Metric Cases"
+        },
+        {
+          "title": "23. Choosing the Right Metric"
+        },
+        {
+          "title": "24. Complete Scikit-Learn Evaluation"
+        },
+        {
+          "title": "25. Common Mistakes"
+        },
+        {
+          "title": "26. Important Interview Questions"
+        },
+        {
+          "title": "27. Practice Questions"
+        },
+        {
+          "title": "28. Formula Sheet"
+        },
+        {
+          "title": "Logistic Regression for Multiclass Classification"
+        },
+        {
+          "title": "1. Binary Classification Recap"
+        },
+        {
+          "title": "2. What Is Multiclass Classification?"
+        },
+        {
+          "title": "3. Why Standard Binary Logistic Regression Is Not Enough"
+        },
+        {
+          "title": "4. One-vs-Rest Strategy"
+        },
+        {
+          "title": "5. Internal Models"
+        },
+        {
+          "title": "6. Target Transformation"
+        },
+        {
+          "title": "7. Relationship with One-Hot Encoding"
+        },
+        {
+          "title": "8. Training Each OvR Classifier"
+        },
+        {
+          "title": "9. Prediction in One-vs-Rest"
+        },
+        {
+          "title": "10. Important Correction: OvR Outputs Are Independent"
+        },
+        {
+          "title": "11. Decision Boundaries in One-vs-Rest"
+        },
+        {
+          "title": "12. One-vs-One Strategy"
+        },
+        {
+          "title": "13. Prediction in One-vs-One"
+        },
+        {
+          "title": "14. One-vs-Rest vs One-vs-One"
+        },
+        {
+          "title": "15. Multinomial Logistic Regression"
+        },
+        {
+          "title": "16. Softmax Function"
+        },
+        {
+          "title": "17. Multiclass Cross-Entropy Loss"
+        },
+        {
+          "title": "18. OvR vs Multinomial Logistic Regression"
+        },
+        {
+          "title": "19. Manual One-vs-Rest Implementation with Scikit-Learn"
+        },
+        {
+          "title": "20. NumPy Implementation of One-vs-Rest"
+        },
+        {
+          "title": "21. Scikit-Learn Multiclass Logistic Regression"
+        },
+        {
+          "title": "22. Visual Comparison of OvR and Joint Multiclass Model"
+        },
+        {
+          "title": "23. Computational Complexity"
+        },
+        {
+          "title": "24. Class Imbalance in OvR"
+        },
+        {
+          "title": "25. Evaluation Metrics for Multiclass Classification"
+        },
+        {
+          "title": "26. Common Mistakes"
+        },
+        {
+          "title": "27. Interview Questions"
+        },
+        {
+          "title": "28. Practice Questions"
+        },
+        {
+          "title": "29. Formula Sheet"
+        },
+        {
+          "title": "30. Final Revision Sheet"
+        },
+        {
+          "title": "31. Lecture Coverage and Corrections"
+        },
+        {
+          "title": "Logistic Regression with Python and Scikit-Learn"
+        },
+        {
+          "title": "Hyperparameter Tuning with GridSearchCV — Complete Expert Notes"
+        },
+        {
+          "title": "1. Learning Objectives"
+        },
+        {
+          "title": "2. Why Did Accuracy Change After Changing random_state ?"
+        },
+        {
+          "title": "3. The Weakness of a Single Train–Test Split"
+        },
+        {
+          "title": "4. Parameters vs Hyperparameters"
+        },
+        {
+          "title": "5. Logistic Regression Objective Function"
+        },
+        {
+          "title": "6. Regularisation"
+        },
+        {
+          "title": "7. Understanding C"
+        },
+        {
+          "title": "8. Important Logistic Regression Hyperparameters"
+        },
+        {
+          "title": "9. Solver–Penalty Compatibility"
+        },
+        {
+          "title": "10. What Is Hyperparameter Tuning?"
+        },
+        {
+          "title": "11. What Is Grid Search?"
+        },
+        {
+          "title": "12. Why Cross-Validation Is Used Inside Grid Search"
+        },
+        {
+          "title": "13. K-Fold Cross-Validation"
+        },
+        {
+          "title": "14. Stratified K-Fold"
+        },
+        {
+          "title": "15. Why shuffle=True Matters"
+        },
+        {
+          "title": "16. Choosing the Scoring Metric"
+        },
+        {
+          "title": "17. Why Accuracy May Be a Bad Objective"
+        },
+        {
+          "title": "18. Preparing the Dataset"
+        },
+        {
+          "title": "19. Data Leakage and Scaling"
+        },
+        {
+          "title": "20. Parameter Names Inside a Pipeline"
+        },
+        {
+          "title": "21. Safe Parameter Grid"
+        },
+        {
+          "title": "22. Configuring Stratified Cross-Validation"
+        },
+        {
+          "title": "23. Creating GridSearchCV"
+        },
+        {
+          "title": "24. Fitting the Grid Search"
+        },
+        {
+          "title": "25. Best Parameters and Best Cross-Validation Score"
+        },
+        {
+          "title": "26. The Best Estimator"
+        },
+        {
+          "title": "27. Final Evaluation on the Test Set"
+        },
+        {
+          "title": "28. Confusion Matrix Visualisation"
+        },
+        {
+          "title": "29. Inspecting cv_results_"
+        },
+        {
+          "title": "30. Train–Validation Gap"
+        },
+        {
+          "title": "31. Visualising Score Against C"
+        },
+        {
+          "title": "32. Heatmap of Hyperparameter Performance"
+        },
+        {
+          "title": "33. Cross-Validation Uncertainty"
+        },
+        {
+          "title": "34. Baseline vs Tuned Model"
+        },
+        {
+          "title": "35. Important Interpretation"
+        },
+        {
+          "title": "36. Multiple Scoring Metrics"
+        },
+        {
+          "title": "37. Custom Scoring"
+        },
+        {
+          "title": "38. Nested Cross-Validation"
+        },
+        {
+          "title": "39. GridSearchCV vs RandomizedSearchCV"
+        },
+        {
+          "title": "40. Coarse-to-Fine Search"
+        },
+        {
+          "title": "41. Common Errors"
+        },
+        {
+          "title": "42. Handling Failed Fits"
+        },
+        {
+          "title": "43. Computational Cost"
+        },
+        {
+          "title": "44. Production Best Practices"
+        },
+        {
+          "title": "45. Saving the Best Pipeline"
+        },
+        {
+          "title": "46. Loading and Using the Saved Pipeline"
+        },
+        {
+          "title": "47. Interview Questions with Answers"
+        },
+        {
+          "title": "48. Practice Exercises"
+        },
+        {
+          "title": "49. Coding Exercise: Elastic Net Grid"
+        },
+        {
+          "title": "50. Formula Sheet"
+        },
+        {
+          "title": "51. Final Revision Sheet"
+        },
+        {
+          "title": "52. Lecture Corrections and Extensions"
+        },
+        {
+          "title": "Hyperparameter Tuning with RandomizedSearchCV — Complete Expert Notes"
+        },
+        {
+          "title": "1. Learning Objectives"
+        },
+        {
+          "title": "2. Recap: GridSearchCV"
+        },
+        {
+          "title": "3. What Is RandomizedSearchCV?"
+        },
+        {
+          "title": "4. Why Random Search Can Be More Efficient"
+        },
+        {
+          "title": "5. Grid Search vs Random Search"
+        },
+        {
+          "title": "6. Important Correction to the Lecture"
+        },
+        {
+          "title": "7. Random Search Budget: n_iter"
+        },
+        {
+          "title": "8. Sampling from Lists"
+        },
+        {
+          "title": "9. Sampling from Probability Distributions"
+        },
+        {
+          "title": "10. Why Log-Uniform for C ?"
+        },
+        {
+          "title": "11. Logistic Regression Hyperparameters"
+        },
+        {
+          "title": "12. Solver–Penalty Compatibility"
+        },
+        {
+          "title": "13. Why Invalid Combinations Cause Warnings"
+        },
+        {
+          "title": "14. Safe Search Spaces"
+        },
+        {
+          "title": "15. Random State and Reproducibility"
+        },
+        {
+          "title": "16. Cross-Validation Inside RandomizedSearchCV"
+        },
+        {
+          "title": "17. Stratified K-Fold"
+        },
+        {
+          "title": "18. Selecting a Scoring Metric"
+        },
+        {
+          "title": "19. Why Accuracy May Be Misleading"
+        },
+        {
+          "title": "20. Creating the Dataset"
+        },
+        {
+          "title": "21. Train–Test Split"
+        },
+        {
+          "title": "22. Pipeline and Data Leakage"
+        },
+        {
+          "title": "23. Creating the Cross-Validation Strategy"
+        },
+        {
+          "title": "24. Creating RandomizedSearchCV"
+        },
+        {
+          "title": "25. Fitting the Random Search"
+        },
+        {
+          "title": "26. Best Parameters and Best Score"
+        },
+        {
+          "title": "27. Best Estimator"
+        },
+        {
+          "title": "28. Final Test Evaluation"
+        },
+        {
+          "title": "29. Confusion Matrix Visualisation"
+        },
+        {
+          "title": "30. Inspecting cv_results_"
+        },
+        {
+          "title": "31. Train–Validation Gap"
+        },
+        {
+          "title": "32. Visualising Sampled C Values"
+        },
+        {
+          "title": "33. Visualising Search Progress"
+        },
+        {
+          "title": "34. Baseline vs Tuned Model"
+        },
+        {
+          "title": "35. Comparing Runtime with GridSearchCV"
+        },
+        {
+          "title": "36. Important Runtime Interpretation"
+        },
+        {
+          "title": "37. Multiple Scoring Metrics"
+        },
+        {
+          "title": "38. Custom Scoring"
+        },
+        {
+          "title": "39. Repeated Random Searches"
+        },
+        {
+          "title": "40. Coarse-to-Fine Random Search"
+        },
+        {
+          "title": "41. Successive Halving"
+        },
+        {
+          "title": "42. Bayesian Optimisation"
+        },
+        {
+          "title": "43. Common Mistakes"
+        },
+        {
+          "title": "44. Handling Failed Fits"
+        },
+        {
+          "title": "45. Production Best Practices"
+        },
+        {
+          "title": "46. Saving the Best Pipeline"
+        },
+        {
+          "title": "47. Loading the Saved Pipeline"
+        },
+        {
+          "title": "48. Interview Questions with Answers"
+        },
+        {
+          "title": "49. Practice Exercises"
+        },
+        {
+          "title": "50. Formula Sheet"
+        },
+        {
+          "title": "51. Final Revision Sheet"
+        },
+        {
+          "title": "52. Lecture Coverage and Corrections"
+        },
+        {
+          "title": "Multiclass Classification with Logistic Regression — Complete Expert Notes"
+        },
+        {
+          "title": "1. Learning Objectives"
+        },
+        {
+          "title": "2. Binary vs Multiclass Classification"
+        },
+        {
+          "title": "3. Important Dataset Constraint"
+        },
+        {
+          "title": "4. Inspecting the Dataset"
+        },
+        {
+          "title": "5. Train–Test Split"
+        },
+        {
+          "title": "6. Why Logistic Regression Needs a Multiclass Strategy"
+        },
+        {
+          "title": "7. One-vs-Rest Strategy"
+        },
+        {
+          "title": "8. Multinomial Logistic Regression"
+        },
+        {
+          "title": "9. Multiclass Cross-Entropy Loss"
+        },
+        {
+          "title": "10. Important API Note"
+        },
+        {
+          "title": "11. Scaling with a Pipeline"
+        },
+        {
+          "title": "12. Training Multinomial Logistic Regression"
+        },
+        {
+          "title": "13. Explicit One-vs-Rest Implementation"
+        },
+        {
+          "title": "14. Accuracy"
+        },
+        {
+          "title": "15. Multiclass Confusion Matrix"
+        },
+        {
+          "title": "16. Why Binary TP, TN, FP, and FN Are Not Directly Sufficient"
+        },
+        {
+          "title": "17. Classification Report"
+        },
+        {
+          "title": "18. Per-Class Precision and Recall"
+        },
+        {
+          "title": "19. Macro Average"
+        },
+        {
+          "title": "20. Weighted Average"
+        },
+        {
+          "title": "21. Micro Average"
+        },
+        {
+          "title": "22. Multiclass Log Loss"
+        },
+        {
+          "title": "23. Multiclass ROC–AUC"
+        },
+        {
+          "title": "24. Coefficient Shapes"
+        },
+        {
+          "title": "25. Interpreting Multiclass Coefficients"
+        },
+        {
+          "title": "26. Feature Importance by Absolute Coefficient"
+        },
+        {
+          "title": "27. Comparing Multinomial and One-vs-Rest"
+        },
+        {
+          "title": "28. One-vs-Rest vs Multinomial"
+        },
+        {
+          "title": "29. Hyperparameter Tuning — Multinomial Model"
+        },
+        {
+          "title": "30. Hyperparameter Tuning — One-vs-Rest Model"
+        },
+        {
+          "title": "31. Comparing Tuned Models"
+        },
+        {
+          "title": "32. RandomizedSearchCV for Multiclass Logistic Regression"
+        },
+        {
+          "title": "33. Why f1_macro Can Be Better Than Accuracy"
+        },
+        {
+          "title": "34. Visualising Multiclass Decision Boundaries"
+        },
+        {
+          "title": "35. Class Probability Visualisation"
+        },
+        {
+          "title": "36. Common Mistakes"
+        },
+        {
+          "title": "37. Multiclass vs Multilabel"
+        },
+        {
+          "title": "38. Production Best Practices"
+        },
+        {
+          "title": "39. Saving the Best Multiclass Model"
+        },
+        {
+          "title": "40. Loading and Using the Saved Model"
+        },
+        {
+          "title": "41. Interview Questions with Answers"
+        },
+        {
+          "title": "42. Practice Exercises"
+        },
+        {
+          "title": "43. Formula Sheet"
+        },
+        {
+          "title": "44. Final Revision Sheet"
+        },
+        {
+          "title": "45. Lecture Coverage and Corrections"
+        },
+        {
+          "title": "Logistic Regression for Imbalanced Datasets — Expert Notes"
+        },
+        {
+          "title": "Important Notes"
+        },
+        {
+          "title": "Interview Questions"
+        },
+        {
+          "title": "Logistic Regression: ROC Curve, ROC-AUC, and Threshold Selection"
+        },
+        {
+          "title": "1. Learning Objectives"
+        },
+        {
+          "title": "2. Binary Classification Recap"
+        },
+        {
+          "title": "3. Logistic Regression Produces Probabilities"
+        },
+        {
+          "title": "4. Interpreting Sigmoid Output"
+        },
+        {
+          "title": "5. The Decision Threshold"
+        },
+        {
+          "title": "6. predict() vs predict_proba()"
+        },
+        {
+          "title": "7. Why 0.5 Is Not Always Optimal"
+        },
+        {
+          "title": "8. Healthcare Example"
+        },
+        {
+          "title": "9. Spam Detection Example"
+        },
+        {
+          "title": "10. Fraud Detection Example"
+        },
+        {
+          "title": "11. Credit-Risk Example"
+        },
+        {
+          "title": "12. Confusion Matrix Review"
+        },
+        {
+          "title": "13. True Positive Rate"
+        },
+        {
+          "title": "14. False Positive Rate"
+        },
+        {
+          "title": "15. Specificity"
+        },
+        {
+          "title": "16. What Is the ROC Curve?"
+        },
+        {
+          "title": "17. Intuition Behind ROC"
+        },
+        {
+          "title": "18. Ideal ROC Behaviour"
+        },
+        {
+          "title": "19. Random Classifier Baseline"
+        },
+        {
+          "title": "20. Creating a Binary Classification Dataset"
+        },
+        {
+          "title": "21. Training Logistic Regression"
+        },
+        {
+          "title": "22. Label Predictions"
+        },
+        {
+          "title": "23. Probability Predictions"
+        },
+        {
+          "title": "24. Selecting the Positive-Class Probability"
+        },
+        {
+          "title": "25. Verifying the Default Threshold"
+        },
+        {
+          "title": "26. Evaluating the Default Threshold"
+        },
+        {
+          "title": "27. Creating a Dummy Baseline"
+        },
+        {
+          "title": "28. Computing ROC-AUC"
+        },
+        {
+          "title": "29. Interpreting ROC-AUC"
+        },
+        {
+          "title": "30. Computing the ROC Curve"
+        },
+        {
+          "title": "31. Why roc_curve() Returns Thresholds"
+        },
+        {
+          "title": "32. Plotting the ROC Curve"
+        },
+        {
+          "title": "33. Area Under the Curve"
+        },
+        {
+          "title": "34. Every ROC Point Represents a Threshold"
+        },
+        {
+          "title": "35. Annotating Thresholds on the ROC Curve"
+        },
+        {
+          "title": "36. Threshold Selection Is a Decision Problem"
+        },
+        {
+          "title": "37. Youden's J Statistic"
+        },
+        {
+          "title": "38. Evaluating the Youden Threshold"
+        },
+        {
+          "title": "39. Minimum Distance to the Top-Left Corner"
+        },
+        {
+          "title": "40. Comparing Automatic Threshold Methods"
+        },
+        {
+          "title": "41. Manual Threshold Sweep"
+        },
+        {
+          "title": "42. Visualising Metrics Across Thresholds"
+        },
+        {
+          "title": "43. Precision–Recall Trade-Off"
+        },
+        {
+          "title": "44. Plotting TPR and FPR Across Thresholds"
+        },
+        {
+          "title": "45. Precision–Recall Curve"
+        },
+        {
+          "title": "46. ROC Curve vs Precision–Recall Curve"
+        },
+        {
+          "title": "47. Threshold for Maximum F1"
+        },
+        {
+          "title": "48. Threshold for a Minimum Recall Requirement"
+        },
+        {
+          "title": "49. Cost-Sensitive Threshold Selection"
+        },
+        {
+          "title": "50. Cost Curve"
+        },
+        {
+          "title": "51. Manual ROC Construction with a Tiny Dataset"
+        },
+        {
+          "title": "52. Plotting the Manually Constructed ROC Curve"
+        },
+        {
+          "title": "53. Why Thresholds Can Repeat or Overlap Visually"
+        },
+        {
+          "title": "54. Why ROC-AUC Does Not Depend on One Threshold"
+        },
+        {
+          "title": "55. Why Accuracy Is Not Enough"
+        },
+        {
+          "title": "56. Probability Calibration"
+        },
+        {
+          "title": "57. Calibration Curve"
+        },
+        {
+          "title": "58. Brier Score"
+        },
+        {
+          "title": "59. Threshold Selection on Validation Data"
+        },
+        {
+          "title": "60. A Better Train–Validation–Test Workflow"
+        },
+        {
+          "title": "61. Choosing a Validation Threshold"
+        },
+        {
+          "title": "62. Final Test Evaluation with the Selected Threshold"
+        },
+        {
+          "title": "63. Common Mistakes"
+        },
+        {
+          "title": "64. Interview Questions and Answers"
+        },
+        {
+          "title": "65. Practice Exercises"
+        },
+        {
+          "title": "66. Formula Sheet"
+        },
+        {
+          "title": "67. Final Revision Sheet"
+        },
+        {
+          "title": "68. Lecture Coverage and Corrections"
+        },
+        {
+          "title": "🚀 Ensemble Techniques in Machine Learning"
+        },
+        {
+          "title": "🌲 Random Forest: Classification and Regression"
+        },
+        {
+          "title": "1. The Core Mechanism: Data & Feature Sampling"
+        },
+        {
+          "title": "2. Making Predictions: Aggregation"
+        },
+        {
+          "title": "3. The Golden Interview Question"
+        },
+        {
+          "title": "Holiday Package Prediciton"
+        },
+        {
+          "title": "Data Cleaning"
+        },
+        {
+          "title": "Imputing Null values"
+        },
+        {
+          "title": "Feature Engineering"
+        },
+        {
+          "title": "Train Test Split And Model Training"
+        },
+        {
+          "title": "Random Forest Classifier Training"
+        },
+        {
+          "title": "Used Car Price Prediction"
+        },
+        {
+          "title": "Data Cleaning"
+        },
+        {
+          "title": "Feature Encoding and Scaling"
+        },
+        {
+          "title": "Model Training And Model Selection"
+        },
+        {
+          "title": "Ensemble Techniques: Random Forest & AdaBoost — Complete Detailed Notes"
+        },
+        {
+          "title": "1. The Core of Ensembles: Bagging vs. Boosting"
+        },
+        {
+          "title": "2. Random Forest Architecture"
+        },
+        {
+          "title": "4. AdaBoost: Mathematical Intuition"
+        },
+        {
+          "title": "5. Scikit-Learn Implementation"
+        },
+        {
+          "title": "6. Interview Questions"
+        },
+        {
+          "title": "7. Formula Sheet"
+        },
+        {
+          "title": "AdaBoost Mathematical Intuition — Complete Detailed Notes"
+        },
+        {
+          "title": "1. The Weak Learner: Decision Tree Stumps"
+        },
+        {
+          "title": "2. Step 1: Creating and Selecting the Best Stump"
+        },
+        {
+          "title": "3. Step 2: Assigning Initial Sample Weights"
+        },
+        {
+          "title": "4. Step 3: Calculating Total Error (TE)"
+        },
+        {
+          "title": "5. Step 4: Calculating the Performance of the Stump ( α \\alpha )"
+        },
+        {
+          "title": "Final Revision Summary"
+        },
+        {
+          "title": "AdaBoost Mathematical Intuition (Part 2) — Complete Detailed Notes"
+        },
+        {
+          "title": "1. Step 3: Updating the Sample Weights"
+        },
+        {
+          "title": "2. Step 4: Normalizing the Updated Weights"
+        },
+        {
+          "title": "3. Step 5: Assigning Cumulative Bins for Resampling"
+        },
+        {
+          "title": "4. Interview Questions"
+        },
+        {
+          "title": "AdaBoost Mathematical Intuition (Part 3) — Complete Detailed Notes"
+        },
+        {
+          "title": "1. Step 6: Dataset Resampling using Random Values"
+        },
+        {
+          "title": "2. Step 7: Iteration and Reset"
+        },
+        {
+          "title": "3. Final Prediction: Weighted Voting Aggregation"
+        },
+        {
+          "title": "4. A Note on AdaBoost Regression"
+        },
+        {
+          "title": "Final Revision Summary of the Entire Algorithm"
+        },
+        {
+          "title": "Used Car Price Prediction"
+        },
+        {
+          "title": "Gradient Boosting Machine Learning Algorithm"
+        },
+        {
+          "title": "1. Introduction to Gradient Boosting"
+        },
+        {
+          "title": "2. The Dataset (Regression Use Case)"
+        },
+        {
+          "title": "3. Step-by-Step Implementation"
+        },
+        {
+          "title": "4. Final Mathematical Function"
+        },
+        {
+          "title": "Holiday Package Prediciton"
+        },
+        {
+          "title": "Data Cleaning"
+        },
+        {
+          "title": "Imputing Null values"
+        },
+        {
+          "title": "Feature Engineering"
+        },
+        {
+          "title": "Train Test Split And Model Training"
+        },
+        {
+          "title": "GradientBoost Classifier Training"
+        },
+        {
+          "title": "Used Car Price Prediction"
+        },
+        {
+          "title": "Data Cleaning"
+        },
+        {
+          "title": "Feature Encoding and Scaling"
+        },
+        {
+          "title": "Model Training And Model Selection"
+        },
+        {
+          "title": "XGBoost Classification — Complete Detailed Notes"
+        },
+        {
+          "title": "1. Introduction to XGBoost and the Dataset"
+        },
+        {
+          "title": "2. Step 1: Creating the Base Model"
+        },
+        {
+          "title": "3. Step 2: Calculating Residuals"
+        },
+        {
+          "title": "4. Step 3 & 4: Tree Construction using Similarity Rate and Gain"
+        },
+        {
+          "title": "5. Step 5: Making Predictions with Log Odds and Sigmoid"
+        },
+        {
+          "title": "6. Iteration and Advanced Parameters"
+        },
+        {
+          "title": "XGBoost Regression — Complete Detailed Notes"
+        },
+        {
+          "title": "1. Regression Dataset Overview"
+        },
+        {
+          "title": "2. Step 1: Create a Base Model"
+        },
+        {
+          "title": "3. Step 2: Compute the Residuals"
+        },
+        {
+          "title": "4. Step 3: Construct a Decision Tree and Calculate Similarity Weight"
+        },
+        {
+          "title": "5. Step 4: Calculate Gain"
+        },
+        {
+          "title": "6. Step 5: Calculate Final Predicted Output"
+        },
+        {
+          "title": "7. Formula Comparison: Regression vs. Classification"
+        },
+        {
+          "title": "Introduction to Unsupervised Machine Learning"
+        },
+        {
+          "title": "Principal Component Analysis (PCA) and the Curse of Dimensionality"
+        },
+        {
+          "title": "Feature Selection vs. Feature Extraction"
+        },
+        {
+          "title": "Geometric Intuition of Principal Component Analysis (PCA)"
+        },
+        {
+          "title": "Mathematics and Intuition Behind PCA (Part 1)"
+        },
+        {
+          "title": "Mathematics and Intuition Behind PCA (Part 2)"
+        },
+        {
+          "title": "Geometric Intuition Behind K-Means Clustering"
+        },
+        {
+          "title": "Selecting the 'K' Value and Distance Metrics"
+        },
+        {
+          "title": "The Random Initialization Trap & K-Means++"
+        },
+        {
+          "title": "Hierarchical Clustering & Dendrograms"
+        },
+        {
+          "title": "K-Means vs. Hierarchical Clustering"
+        },
+        {
+          "title": "DBSCAN Clustering Fundamentals"
+        },
+        {
+          "title": "DBSCAN Clustering Examples & Outcomes"
+        },
+        {
+          "title": "Advantages and Disadvantages of DBSCAN"
+        },
+        {
+          "title": "Silhouette Scoring in Clustering"
+        },
+        {
+          "title": "Silhouette Scoring for Clustering Validation"
+        },
+        {
+          "title": "Anomaly Detection & Isolation Forests"
+        },
+        {
+          "title": "Anomaly Detection using DBSCAN"
+        },
+        {
+          "title": "Local Outlier Factor (LOF) for Anomaly Detection"
+        },
+        {
+          "title": "Introduction to Natural Language Processing (NLP) & Roadmap"
+        },
+        {
+          "title": "Real-World Use Cases of Natural Language Processing (NLP)"
+        },
+        {
+          "title": "NLP Basic Terminologies & Tokenization"
+        },
+        {
+          "title": "NLP Text Preprocessing: Stemming"
+        },
+        {
+          "title": "NLP Text Preprocessing: Lemmatization"
+        },
+        {
+          "title": "NLP Text Preprocessing: Stop Words Removal"
+        },
+        {
+          "title": "NLP Text Preprocessing: Parts of Speech (POS) Tagging"
+        },
+        {
+          "title": "NLP Text Preprocessing: Named Entity Recognition (NER)"
+        },
+        {
+          "title": "The Complete NLP Project Lifecycle: Text to Vectors"
+        },
+        {
+          "title": "Text Vectorization: One-Hot Encoding"
+        },
+        {
+          "title": "One-Hot Encoding in NLP: Advantages & Disadvantages"
+        },
+        {
+          "title": "Text Vectorization: Bag of Words (BoW)"
+        },
+        {
+          "title": "Bag of Words (BoW): Advantages & Disadvantages"
+        },
+        {
+          "title": "Text Vectorization: N-grams"
+        },
+        {
+          "title": "Text Vectorization: TF-IDF (Term Frequency-Inverse Document Frequency)"
+        },
+        {
+          "title": "TF-IDF: Advantages & Disadvantages"
+        },
+        {
+          "title": "Introduction to Word Embeddings"
+        },
+        {
+          "title": "Deep Learning Word Embeddings: Word2Vec & Cosine Similarity"
+        },
+        {
+          "title": "Deep Learning Word Embeddings: Continuous Bag of Words (CBOW)"
+        },
+        {
+          "title": "Deep Learning Word Embeddings: Skip-gram Architecture"
+        },
+        {
+          "title": "Deep Learning Word Embeddings: Advantages of Word2Vec"
+        },
+        {
+          "title": "Deep Learning Word Embeddings: Average Word2Vec"
+        },
+        {
+          "title": "4-Tokenization Example Using NLTK"
+        },
+        {
+          "title": "Stemming"
+        },
+        {
+          "title": "Wordnet Lemmatizer"
+        },
+        {
+          "title": "7-Text Preprocessing-Stopwords With NLTK"
+        },
+        {
+          "title": "8-Parts Of Speech Tagging"
+        },
+        {
+          "title": "9-Named Entity Recognition"
+        },
+        {
+          "title": "Create Bag Of Words"
+        },
+        {
+          "title": "Create Bag Of Words"
+        },
+        {
+          "title": "Create TF-IDF And NGrams"
+        },
+        {
+          "title": "Create TF-IDF And NGrams"
+        },
+        {
+          "title": "Introduction to Deep Learning & Its Ecosystem"
+        },
+        {
+          "title": "Why Deep Learning is Becoming Popular"
+        },
+        {
+          "title": "Deep Learning Foundations: The Perceptron"
+        },
+        {
+          "title": "Deep Learning Foundations: Single-Layer vs. Multi-Layer Perceptron (MLP)"
+        },
+        {
+          "title": "Deep Learning Foundations: Multi-Layer Neural Networks (MLP)"
+        },
+        {
+          "title": "Deep Learning Foundations: Backpropagation & Weight Updates"
+        },
+        {
+          "title": "1. Network Architecture & Mathematical Setup"
+        },
+        {
+          "title": "2. Common Loss Functions Overview"
+        },
+        {
+          "title": "3. The General Weight Update Rule"
+        },
+        {
+          "title": "4. Mathematical Mechanics of Gradient Descent"
+        },
+        {
+          "title": "5. The Role of Learning Rate ($"
+        },
+        {
+          "title": "Deep Learning Foundations: The Chain Rule of Derivatives"
+        },
+        {
+          "title": "Deep Learning Foundations: Vanishing Gradient Problem & Sigmoid Activation"
+        },
+        {
+          "title": "Deep Learning Foundations: The Sigmoid Activation Function"
+        },
+        {
+          "title": "Deep Learning Foundations: The Sigmoid Activation Function"
+        },
+        {
+          "title": "Deep Learning Foundations: The Hyperbolic Tangent (Tanh) Activation Function"
+        },
+        {
+          "title": "Deep Learning Foundations: The Rectified Linear Unit (ReLU) Activation Function"
+        },
+        {
+          "title": "Deep Learning Foundations: Leaky ReLU & Parametric ReLU (PReLU)"
+        },
+        {
+          "title": "Deep Learning Foundations: Exponential Linear Unit (ELU)"
+        },
+        {
+          "title": "Deep Learning Foundations: The Softmax Activation Function"
+        },
+        {
+          "title": "Deep Learning Foundations: Which Activation Function to Use When"
+        },
+        {
+          "title": "Deep Learning Foundations: Loss Function vs. Cost Function"
+        },
+        {
+          "title": "Deep Learning Foundations: Regression Loss Functions"
+        },
+        {
+          "title": "Deep Learning Foundations: Classification Loss Functions"
+        },
+        {
+          "title": "Deep Learning Foundations: The Right Combinations of Activation & Loss Functions"
+        },
+        {
+          "title": "Deep Learning Foundations: Gradient Descent Optimizer"
+        },
+        {
+          "title": "Deep Learning Foundations: Stochastic Gradient Descent (SGD) Optimizer"
+        },
+        {
+          "title": "Deep Learning Foundations: Mini-Batch Stochastic Gradient Descent (Mini-Batch SGD)"
+        },
+        {
+          "title": "Deep Learning Foundations: SGD with Momentum & Exponentially Weighted Averages"
+        },
+        {
+          "title": "Deep Learning Foundations: Adaptive Gradient (AdaGrad) Optimizer"
+        },
+        {
+          "title": "Deep Learning Foundations: RMSprop & AdaDelta Optimizers"
+        },
+        {
+          "title": "Deep Learning Foundations: The Adam Optimizer (Adaptive Moment Estimation)"
+        },
+        {
+          "title": "Deep Learning Foundations: The Exploding Gradient Problem"
+        },
+        {
+          "title": "Deep Learning Foundations: Weight Initialization Techniques"
+        },
+        {
+          "title": "Deep Learning Foundations: The Dropout Regularization Layer"
+        },
+        {
+          "title": "Deep Learning Foundations: Introduction to Convolutional Neural Networks (CNNs)"
+        },
+        {
+          "title": "Deep Learning Foundations: Visual Cortex Hierarchy vs. CNN Layers"
+        },
+        {
+          "title": "Deep Learning Foundations: RGB Color Channels vs. Grayscale Image Representations"
+        },
+        {
+          "title": "Deep Learning Foundations: The Convolution Operation"
+        },
+        {
+          "title": "Deep Learning Foundations: Padding in Convolutional Neural Networks"
+        },
+        {
+          "title": "Deep Learning Foundations: CNN vs. ANN Mathematical Operations"
+        },
+        {
+          "title": "Deep Learning Foundations: Spatial Pooling Operations (Max, Min & Average Pooling)"
+        },
+        {
+          "title": "Deep Learning Foundations: End-to-End CNN Architecture & The Flattening Layer"
+        },
+        {
+          "title": "Deep Learning Foundations: Complete End-to-End CNN Pipeline with RGB Feature Extraction"
+        },
+        {
+          "title": "Deep Learning Foundations: Introduction to NLP in Deep Learning & Sequential Data"
+        },
+        {
+          "title": "Deep Learning Foundations: Why ANNs Fail on Sequential NLP & Introduction to RNNs"
+        },
+        {
+          "title": "Deep Learning Foundations: Forward Propagation & Parameter Math in Simple RNNs"
+        },
+        {
+          "title": "Deep Learning Foundations: Backpropagation Through Time (BPTT) in Simple RNNs"
+        },
+        {
+          "title": "Deep Learning Foundations: Long-Term Dependencies & Vanishing Gradients in Simple RNNs"
+        },
+        {
+          "title": "Deep Learning Foundations: End-to-End Simple RNN Project Pipeline & Word Embeddings"
+        },
+        {
+          "title": "Deep Learning Foundations: Word Embeddings & Feature Representation"
+        },
+        {
+          "title": "Deep Learning Foundations: Introduction to Long Short-Term Memory (LSTM) Networks"
+        },
+        {
+          "title": "Deep Learning Foundations: Long Short-Term Memory (LSTM) Architecture & Component Anatomy"
+        },
+        {
+          "title": "Deep Learning Foundations: The Forget Gate in LSTM Networks"
+        },
+        {
+          "title": "Deep Learning Foundations: The Input Gate & Candidate Memory Cell in LSTMs"
+        },
+        {
+          "title": "Deep Learning Foundations: The Output Gate & Hidden State Generation in LSTMs"
+        },
+        {
+          "title": "Deep Learning Foundations: Training Walkthrough & Context Flow in LSTMs"
+        },
+        {
+          "title": "Deep Learning Foundations: LSTM Architectural Variants (Peephole Connections & Coupled Gates)"
+        },
+        {
+          "title": "Deep Learning Foundations: Gated Recurrent Unit (GRU) Networks"
+        },
+        {
+          "title": "Deep Learning Foundations: Bidirectional Recurrent Neural Networks (BiRNN / BiLSTM)"
+        },
+        {
+          "title": "Deep Learning Foundations: Sequence-to-Sequence (Seq2Seq) Encoder-Decoder Architecture"
+        },
+        {
+          "title": "Deep Learning Foundations: Bottleneck Problems in Seq2Seq & The Need for Attention"
+        },
+        {
+          "title": "Deep Learning Foundations: The Attention Mechanism"
+        },
+        {
+          "title": "The Definitive Step-by-Step Mathematical & Architectural Guide to Transformers"
+        },
+        {
+          "title": "1. Evolution from Recurrence to Attention: Mathematical Foundations"
+        },
+        {
+          "title": "2. Complete Transformer Architecture & Tensor Dimensionality"
+        },
+        {
+          "title": "3. Mathematical Foundations of Scaled Dot-Product Self-Attention"
+        },
+        {
+          "title": "4. Multi-Head Attention and Position-Wise Feed-Forward Networks"
+        },
+        {
+          "title": "5. Positional Encoding: Theory, Equations & Proofs"
+        },
+        {
+          "title": "6. Layer Normalization & Residual Connections"
+        },
+        {
+          "title": "7. Decoder Mechanics: Masking, Cross-Attention & Output Layer"
+        },
+        {
+          "title": "8. Complete Step-by-Step Numerical Walkthrough: Self-Attention"
+        },
+        {
+          "title": "9. Complete Step-by-Step Numerical Walkthrough: Layer Normalization"
+        },
+        {
+          "title": "10. Computational Complexity, FLOP Derivations, & Path Length Analysis"
+        },
+        {
+          "title": "The Illustrated Transformer – Jay Alammar – Visualizing machine learning one concept at a time "
+        }
+      ]
+    },
+    {
+      "id": "ml-interview",
+      "title": "ML interview questions",
+      "mode": "interview",
+      "count": 180,
+      "groups": [
+        {
+          "title": "Probability Theory & Bayesian Thinking",
+          "scope": "Statistics & Mathematics for AI",
+          "start": 0,
+          "count": 7
+        },
+        {
+          "title": "Linear Algebra for Machine Learning",
+          "scope": "Statistics & Mathematics for AI",
+          "start": 7,
+          "count": 8
+        },
+        {
+          "title": "Optimization & Gradient Descent",
+          "scope": "Statistics & Mathematics for AI",
+          "start": 15,
+          "count": 5
+        },
+        {
+          "title": "Loss Functions & Activation Functions",
+          "scope": "Statistics & Mathematics for AI",
+          "start": 20,
+          "count": 5
+        },
+        {
+          "title": "Deep Learning Mathematics",
+          "scope": "Statistics & Mathematics for AI",
+          "start": 25,
+          "count": 5
+        },
+        {
+          "title": "Supervised vs Unsupervised Learning",
+          "scope": "Machine Learning Fundamentals",
+          "start": 30,
+          "count": 7
+        },
+        {
+          "title": "Feature Engineering & Preprocessing",
+          "scope": "Machine Learning Fundamentals",
+          "start": 37,
+          "count": 4
+        },
+        {
+          "title": "Overfitting, Underfitting & Regularization",
+          "scope": "Machine Learning Fundamentals",
+          "start": 41,
+          "count": 4
+        },
+        {
+          "title": "Model Evaluation",
+          "scope": "Machine Learning Fundamentals",
+          "start": 45,
+          "count": 6
+        },
+        {
+          "title": "Hyperparameters & Optimization",
+          "scope": "Machine Learning Fundamentals",
+          "start": 51,
+          "count": 3
+        },
+        {
+          "title": "Ensemble Methods",
+          "scope": "Machine Learning Fundamentals",
+          "start": 54,
+          "count": 3
+        },
+        {
+          "title": "Model Complexity & Dataset Considerations",
+          "scope": "Machine Learning Fundamentals",
+          "start": 57,
+          "count": 3
+        },
+        {
+          "title": "Production ML & System Design",
+          "scope": "Machine Learning Fundamentals",
+          "start": 60,
+          "count": 5
+        },
+        {
+          "title": "Neural Network Fundamentals",
+          "scope": "Deep Learning & NLP Foundations",
+          "start": 65,
+          "count": 10
+        },
+        {
+          "title": "Scale & Architecture",
+          "scope": "Deep Learning & NLP Foundations",
+          "start": 75,
+          "count": 4
+        },
+        {
+          "title": "CNN, RNN, and Transformer Architectures",
+          "scope": "Deep Learning & NLP Foundations",
+          "start": 79,
+          "count": 6
+        },
+        {
+          "title": "Text Tokenization & Embeddings",
+          "scope": "Deep Learning & NLP Foundations",
+          "start": 85,
+          "count": 7
+        },
+        {
+          "title": "NLP Tasks & Models",
+          "scope": "Deep Learning & NLP Foundations",
+          "start": 92,
+          "count": 3
+        },
+        {
+          "title": "Modern NLP & Transformers",
+          "scope": "Deep Learning & NLP Foundations",
+          "start": 95,
+          "count": 5
+        },
+        {
+          "title": "Core Transformer Architecture",
+          "scope": "Transformers: Architecture & Training",
+          "start": 100,
+          "count": 6
+        },
+        {
+          "title": "Encoder, Decoder and Encoder-Decoder Models",
+          "scope": "Transformers: Architecture & Training",
+          "start": 106,
+          "count": 6
+        },
+        {
+          "title": "Attention Mechanisms",
+          "scope": "Transformers: Architecture & Training",
+          "start": 112,
+          "count": 6
+        },
+        {
+          "title": "Positional Encoding and Sequence Representation",
+          "scope": "Transformers: Architecture & Training",
+          "start": 118,
+          "count": 6
+        },
+        {
+          "title": "Pooling and Sequence Representation",
+          "scope": "Transformers: Architecture & Training",
+          "start": 124,
+          "count": 4
+        },
+        {
+          "title": "Training Objectives and Language Modeling",
+          "scope": "Transformers: Architecture & Training",
+          "start": 128,
+          "count": 4
+        },
+        {
+          "title": "Mixture of Experts Transformers",
+          "scope": "Transformers: Architecture & Training",
+          "start": 132,
+          "count": 6
+        },
+        {
+          "title": "Practical Training Challenges",
+          "scope": "Transformers: Architecture & Training",
+          "start": 138,
+          "count": 2
+        },
+        {
+          "title": "Model Behavior & Generation Control",
+          "scope": "Large Language Models (LLMs)",
+          "start": 140,
+          "count": 10
+        },
+        {
+          "title": "Tokenization, Context and Cost",
+          "scope": "Large Language Models (LLMs)",
+          "start": 150,
+          "count": 10
+        },
+        {
+          "title": "Model Selection and Optimization",
+          "scope": "Large Language Models (LLMs)",
+          "start": 160,
+          "count": 10
+        },
+        {
+          "title": "Scenario-Based LLM Questions",
+          "scope": "Large Language Models (LLMs)",
+          "start": 170,
+          "count": 10
+        }
+      ],
+      "cards": [
+        {
+          "title": "How does probability theory help in modeling uncertainty in machine learning systems?"
+        },
+        {
+          "title": "In what situations would Bayes' theorem improve model predictions?"
+        },
+        {
+          "title": "Why is understanding probability distributions important for machine learning algorithms?"
+        },
+        {
+          "title": "How do mean and variance influence the interpretation of a dataset?"
+        },
+        {
+          "title": "Why can a dataset with the same mean behave very differently depending on variance?"
+        },
+        {
+          "title": "How does covariance differ from correlation, and when is each useful?"
+        },
+        {
+          "title": "Why is correlation alone insufficient to determine causal relationships?"
+        },
+        {
+          "title": "How do vectors represent data points in machine learning models?"
+        },
+        {
+          "title": "Why are matrices used to represent datasets in machine learning pipelines?"
+        },
+        {
+          "title": "How does the dot product help measure similarity between vectors?"
+        },
+        {
+          "title": "Why is cosine similarity commonly used for comparing embeddings?"
+        },
+        {
+          "title": "How does dimensionality affect similarity calculations in high-dimensional vector spaces?"
+        },
+        {
+          "title": "What problems arise when vectors become extremely high dimensional?"
+        },
+        {
+          "title": "How do eigenvectors help understand data transformations?"
+        },
+        {
+          "title": "Why is matrix multiplication fundamental to neural network computation?"
+        },
+        {
+          "title": "How does gradient descent optimize model parameters?"
+        },
+        {
+          "title": "What factors influence the convergence speed of gradient descent?"
+        },
+        {
+          "title": "Why might gradient descent fail to reach a global minimum?"
+        },
+        {
+          "title": "How do learning rate choices influence optimization stability?"
+        },
+        {
+          "title": "Why are loss functions necessary when training machine learning models?"
+        },
+        {
+          "title": "How does cross-entropy measure prediction error in classification tasks?"
+        },
+        {
+          "title": "What makes cross-entropy suitable for language modeling tasks?"
+        },
+        {
+          "title": "How does the softmax function convert logits into probabilities?"
+        },
+        {
+          "title": "Why does softmax emphasize larger values in probability distributions?"
+        },
+        {
+          "title": "How do activation functions introduce non-linearity in neural networks?"
+        },
+        {
+          "title": "What mathematical challenges arise when training very deep networks?"
+        },
+        {
+          "title": "Why does numerical stability matter when implementing softmax or log functions?"
+        },
+        {
+          "title": "How do gradient explosions or vanishing gradients arise mathematically?"
+        },
+        {
+          "title": "Why does normalization improve training stability?"
+        },
+        {
+          "title": "How does linear algebra underpin attention mechanisms used in modern LLMs?"
+        },
+        {
+          "title": "How does supervised learning differ from unsupervised learning in real-world applications?"
+        },
+        {
+          "title": "When would you choose classification instead of regression for a prediction problem?"
+        },
+        {
+          "title": "What signals indicate that a machine learning model is overfitting?"
+        },
+        {
+          "title": "How does underfitting affect model performance?"
+        },
+        {
+          "title": "Why is splitting datasets into training, validation, and testing sets important?"
+        },
+        {
+          "title": "What problems arise when training and testing datasets are not properly separated?"
+        },
+        {
+          "title": "How does data leakage impact evaluation results?"
+        },
+        {
+          "title": "Why is feature engineering important even when using advanced models?"
+        },
+        {
+          "title": "What characteristics define a good feature for machine learning models?"
+        },
+        {
+          "title": "How does feature scaling influence model training?"
+        },
+        {
+          "title": "Why might normalization improve model convergence?"
+        },
+        {
+          "title": "How does regularization reduce overfitting?"
+        },
+        {
+          "title": "What trade-offs exist between model complexity and generalization?"
+        },
+        {
+          "title": "How does bias differ from variance in machine learning models?"
+        },
+        {
+          "title": "Why do high-capacity models sometimes memorize training data?"
+        },
+        {
+          "title": "How does cross-validation improve model reliability?"
+        },
+        {
+          "title": "Why are evaluation metrics important when comparing models?"
+        },
+        {
+          "title": "When would accuracy be misleading for model evaluation?"
+        },
+        {
+          "title": "How do precision and recall capture different aspects of performance?"
+        },
+        {
+          "title": "Why is the F1 score useful for imbalanced datasets?"
+        },
+        {
+          "title": "How do ROC curves help visualize classification performance?"
+        },
+        {
+          "title": "How do hyperparameters differ from model parameters?"
+        },
+        {
+          "title": "Why is hyperparameter tuning important for model performance?"
+        },
+        {
+          "title": "How does grid search differ from random search in tuning models?"
+        },
+        {
+          "title": "Why do ensemble methods often outperform single models?"
+        },
+        {
+          "title": "How does bagging reduce model variance?"
+        },
+        {
+          "title": "How does boosting improve prediction accuracy?"
+        },
+        {
+          "title": "Why might complex models perform worse than simpler ones in some cases?"
+        },
+        {
+          "title": "How does dataset size influence model performance?"
+        },
+        {
+          "title": "What challenges arise when training models with extremely large datasets?"
+        },
+        {
+          "title": "How do concept drift and data drift affect deployed models?"
+        },
+        {
+          "title": "Why is monitoring machine learning systems in production important?"
+        },
+        {
+          "title": "How do feedback loops influence model behavior over time?"
+        },
+        {
+          "title": "When should machine learning models be retrained?"
+        },
+        {
+          "title": "How do machine learning fundamentals influence modern GenAI pipelines?"
+        },
+        {
+          "title": "How do neural networks differ from traditional machine learning models?"
+        },
+        {
+          "title": "Why are multiple layers useful in neural network architectures?"
+        },
+        {
+          "title": "How do activation functions influence model expressiveness?"
+        },
+        {
+          "title": "Why is ReLU commonly used in deep learning models?"
+        },
+        {
+          "title": "How does backpropagation update neural network weights?"
+        },
+        {
+          "title": "What challenges arise when training very deep neural networks?"
+        },
+        {
+          "title": "How do vanishing gradients affect training stability?"
+        },
+        {
+          "title": "Why do residual connections improve deep network training?"
+        },
+        {
+          "title": "How does batch normalization improve learning speed?"
+        },
+        {
+          "title": "What factors influence neural network training stability?"
+        },
+        {
+          "title": "Why do large neural networks require large datasets?"
+        },
+        {
+          "title": "How does parameter scaling affect model performance?"
+        },
+        {
+          "title": "Why do modern AI models use billions of parameters?"
+        },
+        {
+          "title": "How do GPUs accelerate deep learning training?"
+        },
+        {
+          "title": "What differences exist between CNNs, RNNs, and Transformers?"
+        },
+        {
+          "title": "Why were RNNs historically used for sequence modeling?"
+        },
+        {
+          "title": "What limitations of RNNs led to the development of attention mechanisms?"
+        },
+        {
+          "title": "How does attention improve sequence modeling?"
+        },
+        {
+          "title": "Why is attention considered the core innovation behind transformers?"
+        },
+        {
+          "title": "What challenges arise when processing long text sequences?"
+        },
+        {
+          "title": "How does tokenization convert raw text into model input?"
+        },
+        {
+          "title": "Why are tokens not always equivalent to words?"
+        },
+        {
+          "title": "How do subword tokenization methods improve language modeling?"
+        },
+        {
+          "title": "How do word embeddings represent semantic meaning?"
+        },
+        {
+          "title": "Why did Word2Vec and GloVe improve NLP performance?"
+        },
+        {
+          "title": "How do contextual embeddings differ from static embeddings?"
+        },
+        {
+          "title": "Why is context important for language understanding?"
+        },
+        {
+          "title": "What is the difference between language modeling and text classification tasks?"
+        },
+        {
+          "title": "How do sequence-to-sequence models work in NLP tasks?"
+        },
+        {
+          "title": "What role does attention play in translation systems?"
+        },
+        {
+          "title": "How do pretrained language models improve NLP tasks?"
+        },
+        {
+          "title": "What limitations existed in traditional NLP pipelines before transformers?"
+        },
+        {
+          "title": "Why did transformer architectures replace earlier sequence models?"
+        },
+        {
+          "title": "How do NLP foundations influence modern LLM architectures?"
+        },
+        {
+          "title": "Why is understanding NLP fundamentals important before learning transformers and GenAI systems?"
+        },
+        {
+          "title": "Can you explain the full transformer architecture from input embeddings to output predictions?"
+        },
+        {
+          "title": "Why does the transformer architecture rely entirely on attention instead of recurrence or convolution?"
+        },
+        {
+          "title": "How do residual connections and layer normalization stabilize transformer training, and how do Pre-LN and Post-LN architectures differ?"
+        },
+        {
+          "title": "What architectural role does the feed-forward network play inside a transformer block?"
+        },
+        {
+          "title": "Why are transformer layers stacked repeatedly, and how does depth influence model capability?"
+        },
+        {
+          "title": "How does information flow through a transformer layer during forward propagation?"
+        },
+        {
+          "title": "What structural differences exist between encoder-only and decoder-only transformer models?"
+        },
+        {
+          "title": "Why do decoder architectures use masked self-attention while encoders do not?"
+        },
+        {
+          "title": "In what scenarios are encoder-decoder architectures preferable to decoder-only models?"
+        },
+        {
+          "title": "How does cross-attention allow encoder-decoder models to incorporate source information?"
+        },
+        {
+          "title": "Why are models like BERT encoder-based while GPT models are decoder-based?"
+        },
+        {
+          "title": "How does information flow differently through encoder stacks compared to decoder stacks?"
+        },
+        {
+          "title": "How does scaled dot-product attention compute relationships between tokens?"
+        },
+        {
+          "title": "Why is the attention score scaled by the square root of the key dimension?"
+        },
+        {
+          "title": "How does multi-head attention improve the model's ability to capture different relationships?"
+        },
+        {
+          "title": "What trade-offs occur when increasing the number of attention heads in a transformer?"
+        },
+        {
+          "title": "How does attention complexity scale with sequence length, and how do techniques like FlashAttention improve efficiency?"
+        },
+        {
+          "title": "Why does attention enable better long-range dependency modeling compared to RNNs?"
+        },
+        {
+          "title": "Why do transformers require positional encoding to process sequences?"
+        },
+        {
+          "title": "What practical limitations exist with sinusoidal positional encoding in long-context transformers?"
+        },
+        {
+          "title": "How does Rotary Positional Encoding (RoPE) improve positional representation?"
+        },
+        {
+          "title": "Why has RoPE become common in modern LLM architectures?"
+        },
+        {
+          "title": "How does positional encoding influence attention scores?"
+        },
+        {
+          "title": "What architectural changes are needed to support extremely long context windows?"
+        },
+        {
+          "title": "Why do encoder-based models often require pooling mechanisms for downstream tasks?"
+        },
+        {
+          "title": "What differences exist between mean pooling, max pooling, and CLS token pooling?"
+        },
+        {
+          "title": "Why can the CLS token represent the entire sequence in BERT-style models?"
+        },
+        {
+          "title": "How would pooling strategies affect performance in semantic similarity tasks?"
+        },
+        {
+          "title": "How does causal language modeling differ from masked language modeling?"
+        },
+        {
+          "title": "Why are masked tokens used in encoder-based training objectives?"
+        },
+        {
+          "title": "What changes are required to train a transformer for causal language modeling?"
+        },
+        {
+          "title": "How do transformers learn contextual token relationships during training?"
+        },
+        {
+          "title": "What problem does the Mixture of Experts architecture attempt to solve in large transformer models?"
+        },
+        {
+          "title": "How does routing work in a Mixture of Experts transformer layer?"
+        },
+        {
+          "title": "What architectural differences exist between MoE transformers and dense transformers?"
+        },
+        {
+          "title": "Why can MoE models scale parameters without increasing computation proportionally?"
+        },
+        {
+          "title": "What challenges arise when training MoE transformer architectures?"
+        },
+        {
+          "title": "How does expert routing affect model efficiency and training stability?"
+        },
+        {
+          "title": "How do transformers handle rare or unseen tokens during training and inference?"
+        },
+        {
+          "title": "What tokenization strategies help mitigate out-of-vocabulary issues in language models?"
+        },
+        {
+          "title": "If a model generates inconsistent answers for the same prompt, how would you diagnose whether the issue is temperature, sampling strategy, prompt design, or inference nondeterminism?"
+        },
+        {
+          "title": "How do temperature, top-k, and top-p interact in token sampling during generation?"
+        },
+        {
+          "title": "In what situations would lowering temperature not improve determinism?"
+        },
+        {
+          "title": "How would you design prompts to reduce verbosity without truncating important information?"
+        },
+        {
+          "title": "How do repetition penalties influence token probability distributions?"
+        },
+        {
+          "title": "How does token probability normalization affect long-form generation?"
+        },
+        {
+          "title": "Why might deterministic decoding still produce hallucinations?"
+        },
+        {
+          "title": "How do stop sequences impact token generation internally?"
+        },
+        {
+          "title": "What trade-offs exist between beam search and nucleus sampling in real-world systems?"
+        },
+        {
+          "title": "How would you enforce structured JSON outputs reliably from an LLM?"
+        },
+        {
+          "title": "How do you estimate token cost before sending a production request?"
+        },
+        {
+          "title": "Why can two prompts with similar word counts produce very different token counts?"
+        },
+        {
+          "title": "How do system prompts influence total token usage?"
+        },
+        {
+          "title": "How do you optimize prompts to reduce token cost without hurting answer quality?"
+        },
+        {
+          "title": "How does context window size influence architecture decisions?"
+        },
+        {
+          "title": "How would you handle long documents that exceed context window limits without using RAG?"
+        },
+        {
+          "title": "How do input-output token ratios affect latency and cost?"
+        },
+        {
+          "title": "What happens internally when context length approaches maximum limit?"
+        },
+        {
+          "title": "How would you design a system that enforces strict token budgets?"
+        },
+        {
+          "title": "How do rate limits shape your request batching strategy?"
+        },
+        {
+          "title": "How do you decide between using a large model vs a smaller model for a production task?"
+        },
+        {
+          "title": "When would prompt engineering be insufficient and fine-tuning necessary?"
+        },
+        {
+          "title": "How does quantization affect latency, memory usage, and output quality?"
+        },
+        {
+          "title": "What trade-offs exist between API-based models and self-hosted models?"
+        },
+        {
+          "title": "How do you benchmark multiple LLMs before choosing one?"
+        },
+        {
+          "title": "How would you evaluate hallucination rate in non-RAG systems?"
+        },
+        {
+          "title": "How do you design fallback strategies when primary LLM fails?"
+        },
+        {
+          "title": "How would you detect degradation in LLM response quality over time?"
+        },
+        {
+          "title": "How do alignment techniques influence output style and safety?"
+        },
+        {
+          "title": "How would you design A/B testing for LLM prompt variations in production?"
+        },
+        {
+          "title": "Your LLM suddenly starts generating longer responses, increasing cost by 40%. What would you investigate first?"
+        },
+        {
+          "title": "Users report that answers are becoming more creative but less accurate. What configuration changes might have caused this?"
+        },
+        {
+          "title": "Your API costs doubled this month without traffic increase. How would you debug token usage?"
+        },
+        {
+          "title": "Your model produces valid JSON 80% of the time but fails 20% randomly. How would you make it reliable?"
+        },
+        {
+          "title": "The same prompt produces different answers across environments (staging vs production). How would you investigate?"
+        },
+        {
+          "title": "Your LLM latency increased from 5sec to 10 seconds. No code changes were made. How do you debug?"
+        },
+        {
+          "title": "Rate limit errors are increasing during peak hours. How would you redesign the request flow?"
+        },
+        {
+          "title": "A smaller model reduces cost but answer quality drops. How would you systematically evaluate the trade-off?"
+        },
+        {
+          "title": "Your LLM occasionally outputs harmful or policy-violating content. How would you mitigate this in production?"
+        },
+        {
+          "title": "After prompt updates, hallucination rate increased. How would you isolate whether prompt changes or model drift caused it?"
+        }
+      ]
+    },
+    {
       "id": "ml-1",
       "title": "Object-Oriented Programming (OOP) in Python",
       "source": "0.Python-2/pytho",
