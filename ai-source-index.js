@@ -5942,6 +5942,86 @@ const aiSourceIndex = {
           "title": "Part 2 — RAG Evaluation",
           "page": 489
         }
+      ],
+      "groups": [
+        {
+          "title": "Evaluation walkthrough",
+          "start": 0,
+          "count": 1,
+          "scope": ""
+        },
+        {
+          "title": "RAG foundations",
+          "start": 1,
+          "count": 6,
+          "scope": ""
+        },
+        {
+          "title": "Setup and document ingestion",
+          "start": 7,
+          "count": 10,
+          "scope": ""
+        },
+        {
+          "title": "Embeddings and vector stores",
+          "start": 17,
+          "count": 16,
+          "scope": ""
+        },
+        {
+          "title": "Chunking and retrieval strategies",
+          "start": 33,
+          "count": 12,
+          "scope": ""
+        },
+        {
+          "title": "Query enhancement",
+          "start": 45,
+          "count": 4,
+          "scope": ""
+        },
+        {
+          "title": "Multimodal RAG",
+          "start": 49,
+          "count": 2,
+          "scope": ""
+        },
+        {
+          "title": "Agents and LangChain",
+          "start": 51,
+          "count": 12,
+          "scope": ""
+        },
+        {
+          "title": "LangGraph workflows",
+          "start": 63,
+          "count": 17,
+          "scope": ""
+        },
+        {
+          "title": "Agentic and multi-agent RAG",
+          "start": 80,
+          "count": 15,
+          "scope": ""
+        },
+        {
+          "title": "Adaptive retrieval, memory and caching",
+          "start": 95,
+          "count": 6,
+          "scope": ""
+        },
+        {
+          "title": "Vectorless retrieval",
+          "start": 101,
+          "count": 4,
+          "scope": ""
+        },
+        {
+          "title": "Guardrails, gateways and evaluation",
+          "start": 105,
+          "count": 5,
+          "scope": ""
+        }
       ]
     },
     {

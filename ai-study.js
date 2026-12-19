@@ -10,15 +10,22 @@ function aiSourceListTitle(title) {
 }
 
 function aiStudyCollection(topic) {
-  const sources = aiSourceIndex[topic.id];
   return `${heading(plainText(topic.title), plainText(topic.summary))}
-    <h2 class="ai-study-heading">Study notes</h2>
-    <ul class="ai-study-index panel" aria-label="${plainText(topic.title)} study notes">
-      ${sources.map(source => `<li><a href="${aiSourceLink(topic, source)}">
-        <span>${plainText(aiSourceListTitle(source.title))}</span>
-        <small>${source.count} ${source.unit.toLowerCase()}${source.count === 1 ? '' : 's'}${source.excerpt ? ' · Defensive excerpts' : ''}</small>
-      </a></li>`).join('')}
-    </ul>`;
+    <label class="field backend-search"><span aria-hidden="true">⌕</span>
+      <input type="search" data-source-list-search="${topic.id}" aria-label="Search study notes" placeholder="Search study notes…"></label>
+    <div id="ai-source-list">${aiSourceGroups(topic)}</div>`;
+}
+
+function aiSourceGroups(topic, query = '') {
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return aiSourceIndex[topic.id].map((source, index) => {
+    const title = aiSourceListTitle(source.title);
+    const items = Array.from({length: source.count}, (_, i) => ({
+      title: source.unit + ' ' + (i + 1), href: aiSourceLink(topic, source, i + 1),
+    })).filter(item => terms.every(term => (title + ' ' + item.title).toLowerCase().includes(term)));
+    return studyGroup(index, title + (source.excerpt ? ' · Defensive excerpts' : ''), items.length,
+      source.unit.toLowerCase(), studyLinks(items), terms.length);
+  }).join('') || '<p class="list-status" role="status">No study notes match your search.</p>';
 }
 
 function aiStudyView(id, card, part) {
@@ -47,4 +54,10 @@ function aiStudySearch(query) {
 
 document.querySelector('#main').addEventListener('change', ({target}) => {
   if (target.matches('[data-ai-study-jump]')) visit(target.value);
+});
+
+document.querySelector('#main').addEventListener('input', ({target}) => {
+  if (!target.matches('[data-source-list-search]')) return;
+  const topic = aiStudyTopics.find(item => item.id === target.dataset.sourceListSearch);
+  document.querySelector('#ai-source-list').innerHTML = aiSourceGroups(topic, target.value);
 });

@@ -58,7 +58,7 @@ document.querySelector('#crumb').addEventListener('click', ({target}) => {
 function dsaCatalogRows(topicId = '', query = '', status = '') {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   let count = 0;
-  const groups = dsaTopics.flatMap(topic => {
+  const groups = dsaTopics.flatMap((topic, groupIndex) => {
     if (topicId && topic.id !== topicId) return [];
     const rows = topic.problems.flatMap((problem, index) => {
       const solved = dsaProgress.get(problem.id)?.solved === true;
@@ -74,11 +74,8 @@ function dsaCatalogRows(topicId = '', query = '', status = '') {
     });
     if (!rows.length) return [];
     count += rows.length;
-    return [`<section class="dsa-topic-group" aria-labelledby="dsa-group-${topic.id}">
-      <header><h2 id="dsa-group-${topic.id}">${plainText(topic.title)}</h2>
-        <span>${rows.length} ${rows.length === 1 ? 'problem' : 'problems'}</span></header>
-      <ul class="dsa-problem-list">${rows.join('')}</ul>
-    </section>`];
+    return [studyGroup(groupIndex, topic.title, rows.length, 'problem',
+      `<ul class="dsa-problem-list">${rows.join('')}</ul>`, topicId || terms.length || status)];
   });
   return `<p class="dsa-count dsa-result-count" role="status">${count} ${count === 1 ? 'problem' : 'problems'}</p>
     ${groups.length ? groups.join('') : '<p class="dsa-empty">No problems match these filters.</p>'}`;

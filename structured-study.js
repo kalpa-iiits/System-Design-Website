@@ -7,74 +7,21 @@ function structuredStudyLink(topic, mode, card) {
 function structuredStudyHome(topic) {
   const sources = aiSourceIndex[topic.id];
   const guide = sources.find(source => source.mode === 'guide');
-  const interview = sources.find(source => source.mode === 'interview');
-  if (topic.id === 'ml') return structuredStudyCollection(topic, guide, true);
-  if (!interview) return structuredStudyCollection(topic, guide, true);
-  return `${heading(plainText(topic.title), plainText(topic.summary))}
-    <div class="topic-grid revision-grid structured-study-library">
-      <article class="topic-card tone-${topic.tone}">
-        <h2><a class="card-link" href="${structuredStudyLink(topic, 'guide')}">Study topics</a></h2>
-        <div class="card-foot">${guide.count} topic cards<span class="arrow" aria-hidden="true">↗</span></div>
-      </article>
-      <article class="topic-card tone-blue">
-        <h2><a class="card-link" href="${structuredStudyLink(topic, 'interview')}">Interview questions</a></h2>
-        <div class="card-foot">${interview.count} questions across ${interview.groups.length} topics<span class="arrow" aria-hidden="true">↗</span></div>
-      </article>
-    </div>`;
+  return structuredStudyCollection(topic, guide, true);
 }
 
 function structuredStudyEntries(topic, source, query = '') {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const matches = value => terms.every(term => value.toLowerCase().includes(term));
-  if (source.mode === 'guide') {
-    const rows = cards => `<ul class="ai-study-index panel" aria-label="${plainText(topic.nav)} study topics">
-      ${cards.map(card => `<li><a href="${structuredStudyLink(topic, source.mode, card.index)}"><span>${plainText(card.title)}</span><span aria-hidden="true">→</span></a></li>`).join('')}
-    </ul>`;
-    const cards = source.cards.map((card, index) => ({...card, index}));
-    if (source.groups) {
-      const sections = source.groups.map((group, index) => {
-        const visible = cards.slice(group.start, group.start + group.count).filter(card => matches(group.title + ' ' + card.title));
-        if (!visible.length) return '';
-        if (topic.id === 'ml' || topic.id === 'agentic-ai') {
-          const number = String(index + 1).padStart(2, '0');
-          const title = group.title.replace(/^\d+\.\s+/, '');
-          const count = visible.length;
-          return `<details class="ml-topic-group panel"${terms.length ? ' open' : ''}>
-            <summary><span class="ml-topic-number">${number}</span>
-              <span class="ml-topic-title">${plainText(title)}</span>
-              <small>${count} ${count === 1 ? 'lesson' : 'lessons'}</small><span class="ml-chevron" aria-hidden="true"></span>
-            </summary>${rows(visible)}</details>`;
-        }
-        return `<section><h2 class="ai-study-heading">${plainText(group.title)}</h2>${rows(visible)}</section>`;
-      }).join('');
-      return sections || '<p class="list-status" role="status">No study topics match your search.</p>';
-    }
-    const visible = cards.filter(card => matches(card.title));
-    return visible.length ? rows(visible) : '<p class="list-status" role="status">No study topics match your search.</p>';
-  }
-  const groups = source.groups.map(group => ({
-    ...group,
-    matchingQuestions: source.cards.slice(group.start, group.start + group.count)
-      .map((card, offset) => ({...card, index: group.start + offset}))
-      .filter(card => matches(group.title + ' ' + group.scope + ' ' + card.title)),
-  })).filter(group => group.matchingQuestions.length);
-  if (!groups.length) return '<p class="list-status" role="status">No interview questions match your search.</p>';
-  if (terms.length) {
-    return `<ul class="ai-study-index panel" aria-label="Matching ${plainText(topic.nav)} interview questions">
-      ${groups.flatMap(group => group.matchingQuestions.map(card =>
-        `<li><a href="${structuredStudyLink(topic, source.mode, card.index)}"><span>${plainText(card.title)}</span><small>${plainText(group.title)}</small></a></li>`)).join('')}
-    </ul>`;
-  }
-  const scopes = [...new Set(groups.map(group => group.scope))];
-  return scopes.map(scope => `<section class="structured-interview-group">
-    <h2 class="ai-study-heading">${plainText(scope || 'Interview topics')}</h2>
-    <div class="topic-grid revision-grid backend-grid">
-      ${groups.filter(group => group.scope === scope).map(group => `<article class="topic-card tone-blue">
-        <h2><a class="card-link" href="${structuredStudyLink(topic, source.mode, group.start)}">${plainText(group.title)}</a></h2>
-        <div class="card-foot"><span>${group.count} questions</span><span class="arrow" aria-hidden="true">↗</span></div>
-      </article>`).join('')}
-    </div>
-  </section>`).join('');
+  const groups = source.groups || [{title: source.title, start: 0, count: source.count}];
+  const interview = source.mode === 'interview';
+  const sections = groups.map((group, index) => {
+    const items = source.cards.slice(group.start, group.start + group.count)
+      .map((card, offset) => ({title: card.title, href: structuredStudyLink(topic, source.mode, group.start + offset)}))
+      .filter(card => matches([group.scope, group.title, card.title].join(' ')));
+    return studyGroup(index, group.title, items.length, interview ? 'question' : 'lesson', studyLinks(items), terms.length);
+  }).join('');
+  return sections || '<p class="list-status" role="status">No matches found.</p>';
 }
 
 function structuredStudyCollection(topic, source, home = false) {
@@ -82,11 +29,11 @@ function structuredStudyCollection(topic, source, home = false) {
   const title = plainText(topic.nav) + (interview ? ' interview questions' : ' study topics');
   const description = interview
     ? `${source.count} ${source.practice ? 'practice ' : ''}questions with answers.` : `${source.count} topic cards.`;
-  const ml = topic.id === 'ml';
-  const tabs = ml ? `<nav class="topic-view-tabs" aria-label="Machine Learning views">
-    <a href="#ml" ${interview ? '' : 'aria-current="page"'}>Study topics</a>
-    <a href="#ml/interview" ${interview ? 'aria-current="page"' : ''}>Interview questions</a></nav>` : '';
-  return `${heading(ml ? topic.title : title, ml && !interview ? '20 study topics' : description, ml || home ? '' : `<a class="back" href="#${topic.id}">← ${plainText(topic.nav)}</a>`)}
+  const hasInterview = aiSourceIndex[topic.id].some(item => item.mode === 'interview');
+  const tabs = hasInterview ? `<nav class="topic-view-tabs" aria-label="${plainText(topic.title)} views">
+    <a href="#${topic.id}" ${interview ? '' : 'aria-current="page"'}>Study topics</a>
+    <a href="#${topic.id}/interview" ${interview ? 'aria-current="page"' : ''}>Interview questions</a></nav>` : '';
+  return `${heading(hasInterview ? topic.title : title, !interview && source.groups ? source.groups.length + ' study topics' : description, hasInterview || home ? '' : `<a class="back" href="#${topic.id}">← ${plainText(topic.nav)}</a>`)}
     ${tabs}
     <label class="field backend-search">
       <span aria-hidden="true">⌕</span>

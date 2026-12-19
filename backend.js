@@ -16,13 +16,14 @@ function backendLibrary() {
   <div id="backend-results">${backendChapterGrid()}</div>`;
 }
 
-function backendChapterGrid() {
-  return `<div class="topic-grid revision-grid backend-grid">
-    ${backendChapters.map(chapter => `<article class="topic-card tone-blue">
-      <h2><a class="card-link" href="${backendLink(chapter)}">${plainText(chapter.title)}</a></h2>
-      <div class="card-foot"><span>${chapter.questions.length} questions</span><span class="arrow" aria-hidden="true">↗</span></div>
-    </article>`).join('')}
-  </div>`;
+function backendChapterGrid(query = '') {
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const matched = terms.length ? new Set(backendSearch(query).map(item => item.href)) : null;
+  return backendChapters.map((chapter, index) => {
+    const items = chapter.questions.map(([title], i) => ({title, href: backendLink(chapter, i)}))
+      .filter(item => !matched || matched.has(item.href));
+    return studyGroup(index, chapter.title, items.length, 'question', studyLinks(items), terms.length);
+  }).join('') || '<p class="list-status" role="status">No matching backend questions.</p>';
 }
 
 // Work with semantic blocks from the textbook instead of guessing a whole
@@ -205,17 +206,9 @@ function backendSearch(query) {
   })).sort((a, b) => b.score - a.score);
 }
 
-function backendSearchResults(query) {
-  if (!query.trim()) return backendChapterGrid();
-  const matches = backendSearch(query);
-  if (!matches.length) return '<p class="list-status" role="status">No matching backend questions.</p>';
-  return `<div class="search-results">${matches.map(({title, subtitle, href}) =>
-    `<a href="${href}"><span>${plainText(title)}</span><small>${plainText(subtitle)}</small></a>`).join('')}</div>`;
-}
-
 document.querySelector('#main').addEventListener('input', event => {
   if (event.target.id === 'backend-search') {
-    document.querySelector('#backend-results').innerHTML = backendSearchResults(event.target.value);
+    document.querySelector('#backend-results').innerHTML = backendChapterGrid(event.target.value);
   }
 });
 

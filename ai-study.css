@@ -146,3 +146,7 @@ main:has(> .ai-study-index) > .page-heading h1{font-weight:var(--weight-label)}
   border-top: 1px solid var(--border);
   box-shadow: none;
 }
+
+.system-topic-links li { display: flex; align-items: center; gap: 12px; }
+.system-topic-links a { flex: 1; min-width: 0; }
+.system-topic-links .bookmark { position: static; flex: none; }

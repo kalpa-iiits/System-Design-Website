@@ -237,7 +237,14 @@ function pagedTopics(items, offset) {
 }
 
 function filteredLibrary() {
-  return topicGrid(topicMatches(listQuery, activeGroup).map(result => result.topic), true);
+  const matches = topicMatches(listQuery, activeGroup).map(result => result.topic);
+  if (!matches.length) return topicGrid([], true);
+  return Object.entries(groups).map(([key, group], index) => {
+    const items = matches.filter(topic => topic.group === key);
+    const content = `<ul class="ai-study-index panel system-topic-links">${items.map(topic =>
+      `<li><a href="#topic/${topic.id}"><span>${plainText(topic.title)}</span><small>${progress.reviewed.includes(topic.id) ? '✓ Reviewed · ' : ''}${plainText(topic.pattern)}</small></a>${bookmark(topic)}</li>`).join('')}</ul>`;
+    return studyGroup(index, group.name, items.length, 'topic', content, listQuery.trim() || activeGroup !== 'all');
+  }).join('');
 }
 
 function library() {
@@ -489,7 +496,7 @@ main.addEventListener('click', event => {
     case 'bookmark': {
       const enabled = !progress.saved.includes(id);
       setFlag('saved', id, enabled);
-      if (currentPage === 'topic') {
+      if (currentPage === 'topic' || currentPage === 'topics') {
         control.setAttribute('aria-pressed', String(enabled));
         control.textContent = enabled ? '★' : '☆';
         control.title = enabled ? 'Remove from saved topics' : 'Save topic';

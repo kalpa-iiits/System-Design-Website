@@ -227,6 +227,31 @@ def study_sources(topic, directory):
     return [(path, None, None, None) for path in paths]
 
 
+def rag_guide_groups(cards):
+    starts = {
+        "Running Evaluations for a Chatbot with LangSmith": "Evaluation walkthrough",
+        "Introduction to Retrieval Augmented Generation": "RAG foundations",
+        "RAG Practical Implementation": "Setup and document ingestion",
+        "Module: Retrieval-Augmented Generation": "Embeddings and vector stores",
+        "Advanced Chunking: Semantic Chunking": "Chunking and retrieval strategies",
+        "Query Enhancement #1: Query Expansion": "Query enhancement",
+        "Introduction to Multimodal RAG": "Multimodal RAG",
+        "AI Agents vs. Agentic AI": "Agents and LangChain",
+        "Introduction to LangGraph": "LangGraph workflows",
+        "Chapter: Agentic RAG — Concept": "Agentic and multi-agent RAG",
+        "Chapter: Corrective RAG": "Adaptive retrieval, memory and caching",
+        "Chapter: Vectorless RAG": "Vectorless retrieval",
+        "Chapter: Guardrails With LangChain": "Guardrails, gateways and evaluation",
+    }
+    groups = []
+    for i, card in enumerate(cards):
+        title = next((label for prefix, label in starts.items() if card["title"].startswith(prefix)), None)
+        if title or not groups:
+            groups.append({"title": title or "RAG foundations", "start": i, "count": 0, "scope": ""})
+        groups[-1]["count"] += 1
+    return groups
+
+
 def restore_rag_notebooks(sections, directory, mode):
     from rag_notebooks import build_notebook_cards
     notebooks = (sorted((directory / "Updated").glob("*.ipynb")) if mode == "guide"
@@ -269,6 +294,8 @@ def main(input_root):
                 else:
                     sections, groups = rag_study_cards(path, mode, redact)
                     restore_rag_notebooks(sections, directory, mode)
+                    if mode == "guide":
+                        groups = rag_guide_groups(sections)
                 unit = "Topic" if mode == "guide" else "Question"
             elif topic == "ml" and path.suffix == ".pdf":
                 from ml_study import ml_pdf
