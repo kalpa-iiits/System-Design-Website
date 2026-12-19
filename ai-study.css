@@ -46,3 +46,8 @@ main:has(> .ai-study-index) > .page-heading h1{font-weight:var(--weight-label)}
 
 .mcp-original-figure{margin:0;width:fit-content;max-width:100%;overflow:hidden}
 .mcp-original-figure img{display:block;max-width:100%;height:auto}
+
+.mcp-original-figure img,request-walkthrough[data-figure] .diagram-image img{
+  filter:url("mcp-diagram-palette.svg#dark");
+  mix-blend-mode:normal
+}
