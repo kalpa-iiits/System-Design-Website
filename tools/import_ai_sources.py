@@ -243,7 +243,7 @@ def main(input_root):
             if mode:
                 if topic == "mcp":
                     if path:
-                        sections, groups = mcp_study_cards(path, redact, ROOT / "mcp-figures")
+                        sections, groups = mcp_study_cards(path, redact)
                         guide_groups = groups
                     else:
                         sections, groups = mcp_interview_cards(guide_groups)

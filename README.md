@@ -15,7 +15,7 @@ System Atlas is a system design interview revision site built with HTML, CSS, an
 - **DSA** adds 385 Python practice problems across 13 topics, with 613 built-in tests. The editor supports syntax highlighting, autocomplete, method argument hints, and custom tests. Press Right Arrow to accept the selected suggestion.
 - **AI Security, Agentic AI, ML, RAG, and MCP** each have a dedicated tab with searchable study notes and diagram transcripts.
 - **RAG** organizes its two cumulative sources into topic cards and grouped interview questions with revealable answers.
-- **MCP** organizes the guide into searchable topic cards across eight chapters, with original diagrams, interactive request walkthroughs, and separate interview practice with revealable answers.
+- **MCP** organizes the guide into searchable topic cards across eight chapters, with interactive diagram walkthroughs, and separate interview practice with revealable answers.
 
 ## Run locally
 

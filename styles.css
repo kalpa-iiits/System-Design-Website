@@ -234,7 +234,7 @@ request-walkthrough{display:block;min-width:0}
   padding:8px;scroll-padding:8px;
   scrollbar-color:#60749a #192337
 }
-.diagram-viewport,.mcp-original-figure{
+.diagram-viewport{
   isolation:isolate;border:1px solid #3b4b6b;border-radius:13px;
   background:
     radial-gradient(circle,#94acda33 1px,transparent 1.5px) 11px 11px/23px 23px,
@@ -248,7 +248,7 @@ request-walkthrough{display:block;min-width:0}
 .diagram-image img{
   display:block;width:100%;height:auto
 }
-.diagram-image img,.mcp-original-figure img{
+.diagram-image img{
   filter:grayscale(1) invert(1) contrast(1.52) brightness(1.08) sepia(.13) hue-rotate(174deg) saturate(1.28);
   mix-blend-mode:screen
 }

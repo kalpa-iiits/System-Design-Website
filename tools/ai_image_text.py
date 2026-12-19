@@ -179,9 +179,9 @@ def read_image_text(data):
     return digest, result
 
 
-def pdf_image_blocks(path, figure_directory=None, positions=None):
+def pdf_image_blocks(path, positions=None):
     listing = subprocess.check_output(["pdfimages", "-list", str(path)], text=True)
-    images, masks = {}, {}
+    images = {}
     for line in listing.splitlines()[2:]:
         fields = line.split()
         if len(fields) < 5:
@@ -189,12 +189,8 @@ def pdf_image_blocks(path, figure_directory=None, positions=None):
         page, index, width, height = (int(fields[i]) for i in (0, 1, 3, 4))
         if fields[2] == "image" and width >= 32 and height >= 20:
             images[index] = (page, width, height)
-        elif fields[2] in ("smask", "mask") and images.get(index - 1) == (page, width, height):
-            masks[index - 1] = index
     if not images:
         return {}
-    if figure_directory is not None:
-        figure_directory.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as directory:
         prefix = str(Path(directory) / "image")
         subprocess.run(["pdfimages", "-png", str(path), prefix], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -211,16 +207,9 @@ def pdf_image_blocks(path, figure_directory=None, positions=None):
                 continue
             # Smaller images are usually icons or branding.
             figure_size = (width >= 360 and height >= 75) or (width >= 230 and height >= 375)
-            is_figure = figure_directory is not None and figure_size
+            is_figure = positions is not None and figure_size
             if is_figure:
                 filename = f"figure-{index:03d}.webp"
-                with Image.open(file) as image:
-                    drawing = image.convert("RGB")
-                    if index in masks:
-                        with Image.open(files[masks[index]]) as mask:
-                            # PDF backgrounds are white in the source guide.
-                            drawing = Image.composite(drawing, Image.new("RGB", image.size, "white"), mask.convert("L"))
-                    drawing.save(figure_directory / filename, lossless=True)
                 pages.setdefault(page, []).append(("diagram", filename, y))
             if text:
                 kind = "verified-image-text" if digest in MCP_DIAGRAM_TEXT else "image-text"

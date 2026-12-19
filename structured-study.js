@@ -110,12 +110,7 @@ function structuredStudyBody(card, source) {
       if (Object.hasOwn(mcpDiagrams, value)) {
         return `<request-walkthrough data-figure="${value}" data-level="3"></request-walkthrough>`;
       }
-      const source = `mcp-figures/${value}`;
-      return `<figure class="mcp-original-figure">
-        <a href="${source}" target="_blank" rel="noopener" aria-label="Open original diagram for ${plainText(card.title)}">
-          <img src="${source}" alt="Diagram for ${plainText(card.title)}" loading="lazy" decoding="async">
-        </a>
-      </figure>`;
+      return '';
     }
     if (kind === 'table') return backendTable(value);
     if (kind === 'image-text' || kind === 'verified-image-text') return aiNoteTranscript(value, kind === 'verified-image-text');

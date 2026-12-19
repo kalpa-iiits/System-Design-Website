@@ -67,7 +67,6 @@ class RequestWalkthrough extends HTMLElement {
       this.diagram = this.alternatives ? this.alternatives[this.variant] : definition;
       if (!this.diagram) return;
       file = this.dataset.figure;
-      source = `mcp-figures/${file}`;
       title = this.diagram.title;
       alt = title;
     } else {
@@ -108,7 +107,7 @@ class RequestWalkthrough extends HTMLElement {
           <button type="button" class="filter" data-walk-zoom="fit" aria-pressed="false">Fit</button>
           <button type="button" class="filter" data-walk-zoom="read" aria-pressed="true">Readable</button>
         </div>
-        <a class="text-link" href="${source}" target="_blank" rel="noopener">Original image ↗</a>
+        ${source ? `<a class="text-link" href="${source}" target="_blank" rel="noopener">Original image ↗</a>` : ''}
       </div>
       <div class="diagram-viewport" data-diagram-view="read" role="group" tabindex="0" aria-label="Scrollable architecture diagram">
         <div class="diagram-image${canvas ? ' walkthrough-canvas' : ''}" style="--diagram-fit:${width < height ? '420px' : '100%'};--diagram-read-width:${this.readableWidth}px;${canvas ? `aspect-ratio:${width}/${height}` : ''}">

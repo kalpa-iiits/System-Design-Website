@@ -44,14 +44,6 @@ main:has(> .ai-study-index) > .page-heading h1{font-weight:var(--weight-label)}
   .nav a{padding-inline:8px}
 }
 
-.mcp-original-figure{margin:0;width:fit-content;max-width:100%;overflow:hidden}
-.mcp-original-figure img{display:block;max-width:100%;height:auto}
-
-.mcp-original-figure img,request-walkthrough[data-figure] .diagram-image img{
-  filter:url("mcp-diagram-palette.svg#dark");
-  mix-blend-mode:normal
-}
-
 .walkthrough-canvas{container-type:inline-size}
 .walkthrough-connections{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .walkthrough-connections polyline{fill:none;stroke-width:1.65;opacity:.64}

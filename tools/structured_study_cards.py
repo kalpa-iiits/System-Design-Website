@@ -150,7 +150,7 @@ def mcp_code_rows(page):
     return result
 
 
-def pdf_lines(path: Path, *, mcp=False, figure_directory=None):
+def pdf_lines(path: Path, *, mcp=False):
     tree = ElementTree.fromstring(subprocess.check_output(
         ["pdftohtml", "-q", "-xml", "-i", "-stdout", str(path)]
     ))
@@ -163,12 +163,11 @@ def pdf_lines(path: Path, *, mcp=False, figure_directory=None):
         for i, page in enumerate(doc, 1):
             try:
                 regions[i] = pdf_table_rows(page)
-                if figure_directory is not None:
+                if mcp:
                     for image in page.get_objects(filter=(raw.FPDF_PAGEOBJ_IMAGE,)):
                         width, height = image.get_px_size()
                         top = round((page.get_height() - image.get_bounds()[3]) * 1.5)
                         positions[i, width, height].append(top)
-                if mcp:
                     code_rows[i] = mcp_code_rows(page)
                     for xs, ys, _ in table_grids(page):
                         edges = [round(x * 1.5) for x in xs]
@@ -179,7 +178,7 @@ def pdf_lines(path: Path, *, mcp=False, figure_directory=None):
                             regions[i].append(rows)
             finally:
                 page.close()
-    images = pdf_image_blocks(path, figure_directory, positions)
+    images = pdf_image_blocks(path, positions if mcp else None)
     for page in tree.findall("page"):
         number = int(page.get("number"))
         fragments = []
@@ -450,8 +449,8 @@ MCP_CHAPTERS = (
 )
 
 
-def mcp_study_cards(path, redact, figure_directory=None):
-    lines = pdf_lines(path, mcp=True, figure_directory=figure_directory)
+def mcp_study_cards(path, redact):
+    lines = pdf_lines(path, mcp=True)
     marks = [i for i, row in enumerate(lines)
              if row.size == 37 and re.fullmatch(r"Chapter [1-8]", row.text)]
     if len(marks) != len(MCP_CHAPTERS):
