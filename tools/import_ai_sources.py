@@ -270,6 +270,13 @@ def main(input_root):
                     sections, groups = rag_study_cards(path, mode, redact)
                     restore_rag_notebooks(sections, directory, mode)
                 unit = "Topic" if mode == "guide" else "Question"
+            elif topic == "ml" and path.suffix == ".pdf":
+                from ml_study import ml_pdf
+                blocks, sections, unit = [], ml_pdf(path, ROOT / "ml-outputs", redact), "Page"
+            elif topic == "ml" and path.suffix == ".ipynb":
+                from ml_study import ml_notebook
+                sections = ml_notebook(path, ROOT / "ml-outputs", markdown, redact)
+                blocks, unit = [block for part in sections for block in part], "Section"
             else:
                 blocks, sections, unit = read_document(path)
             if not sections:
@@ -305,11 +312,20 @@ def main(input_root):
             and not any(part.startswith(".") for part in path.relative_to(directory).parts)
         ]
         if image_paths:
-            sections = notebook_sections(encode(transcribe_blocks([
-                block for path in image_paths for block in (
-                    ("markdown", "## " + path.stem), ("image", path.read_bytes())
-                )
-            ])))
+            if topic == "ml":
+                from ml_study import chart
+                sections = notebook_sections([
+                    block for path in image_paths for block in (
+                        ["markdown", markdown.render("## " + path.parent.name + " · " + path.stem.upper())],
+                        ["ml-figure", chart(path.read_bytes(), ROOT / "ml-outputs")],
+                    )
+                ])
+            else:
+                sections = notebook_sections(encode(transcribe_blocks([
+                    block for path in image_paths for block in (
+                        ("markdown", "## " + path.stem), ("image", path.read_bytes())
+                    )
+                ])))
             if sections:
                 doc_id = f"{topic}-images"
                 docs.append({

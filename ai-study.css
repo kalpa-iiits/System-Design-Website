@@ -65,3 +65,19 @@ main:has(> .ai-study-index) > .page-heading h1{font-weight:var(--weight-label)}
 .rag-chart-stage{display:grid;place-items:center;padding:clamp(6px,1.6vw,16px);background:#192338}
 .rag-chart img{display:block;width:100%;object-fit:contain;min-width:0;max-width:100%;max-height:540px;height:auto}
 .rag-output-status{color:var(--muted)}
+
+.ml-flow pre {
+  margin: 0;
+  padding: 1rem;
+  max-width: 100%;
+  overflow-x: auto;
+  background: #192338;
+  color: #c7e6ed;
+  font: 0.9rem/1.5 var(--mono, monospace);
+  white-space: pre;
+}
+
+.ml-table { overflow: auto; max-height: 24rem; }
+.ml-table table { border-collapse: collapse; font-size: .9rem; width: 100%; }
+.ml-table :is(th, td) { text-align: start; padding: .4rem .65rem; border-bottom: 1px solid #334159; }
+.ml-table th { background: #202e43; color: #c7e6ed; position: sticky; top: 0; }

@@ -19,7 +19,7 @@ function loadAiSource(source) {
       };
       script.onload = () => finish(aiSourceContent.get(source.id));
       script.onerror = () => finish();
-      const version = source.id === 'mcp-1' ? '6' : source.id.startsWith('rag-') ? '8' : source.id === 'agentic-ai-guide' ? '4' : source.mode ? '3' : '2';
+      const version = source.id.startsWith('ml-') ? '3' : source.id === 'mcp-1' ? '6' : source.id.startsWith('rag-') ? '8' : source.id === 'agentic-ai-guide' ? '4' : source.mode ? '3' : '2';
       script.src = 'ai-notes/' + source.id + '.js?v=' + version;
       document.head.append(script);
     }).finally(() => aiSourceLoads.delete(source.id));
@@ -88,6 +88,21 @@ function aiNoteTranscript(text, verified) {
 function aiSourceBlocks(blocks) {
   if (!blocks.length) return '<p>No extractable text on this page.</p>';
   return blocks.map(([kind, text]) => {
+    if (kind === 'ml-table') {
+      const [header, ...rows] = JSON.parse(text);
+      const cells = (row, tag) => row.map(value => `<${tag}>${plainText(value)}</${tag}>`).join('');
+      return `<div class="backend-example"><div class="backend-example-top"><span class="backend-code-language">Output</span></div><div class="ml-table" tabindex="0"><table><thead><tr>${cells(header, 'th')}</tr></thead><tbody>${rows.map(row => `<tr>${cells(row, 'td')}</tr>`).join('')}</tbody></table></div></div>`;
+    }
+    if (kind === 'ml-flow') return `<figure class="backend-example rag-chart ml-flow"><pre tabindex="0" aria-label="Diagram">${plainText(text)}</pre></figure>`;
+    if (['ml-chart', 'ml-demo-chart', 'ml-figure'].includes(kind) && /^[a-f0-9]{24}\.webp$/.test(text)) {
+      const label = kind === 'ml-figure' ? 'Diagram' : kind === 'ml-demo-chart' ? 'Demo plot' : 'Output plot';
+      const url = 'ml-outputs/' + text;
+      return `<figure class="backend-example rag-chart"><figcaption class="backend-example-top"><span>${label}</span><a class="text-link" href="${url}" target="_blank" rel="noopener">Enlarge ↗</a></figcaption><div class="rag-chart-stage"><img src="${url}" alt="${label} for the preceding ML example" loading="lazy"></div></figure>`;
+    }
+    if (['ml-output', 'ml-demo', 'ml-error'].includes(kind)) {
+      const label = kind === 'ml-demo' ? 'Demo output · sample data' : kind === 'ml-error' ? 'Notebook error' : 'Output';
+      return `<div class="backend-example"><div class="backend-example-top"><span class="backend-code-language">${label}</span></div><pre class="backend-code" tabindex="0">${plainText(text)}</pre></div>`;
+    }
     if (kind === 'markdown') return aiNoteMarkdown(text);
     if (kind === 'code') return aiNoteCode(text);
     if (kind === 'image-text' || kind === 'verified-image-text') return aiNoteTranscript(text, kind === 'verified-image-text');

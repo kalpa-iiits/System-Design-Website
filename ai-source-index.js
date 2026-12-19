@@ -1175,7 +1175,7 @@ const aiSourceIndex = {
       "id": "ml-1",
       "title": "Object-Oriented Programming (OOP) in Python",
       "source": "0.Python-2/pytho",
-      "count": 17,
+      "count": 24,
       "unit": "Section"
     },
     {
@@ -1210,7 +1210,7 @@ const aiSourceIndex = {
       "id": "ml-6",
       "title": "Inferential Statistics",
       "source": "3.Inferential Statistics/1.Statistics Inferential Statistics Complete Expert Notes Enhanced",
-      "count": 12,
+      "count": 11,
       "unit": "Section"
     },
     {
@@ -1224,7 +1224,7 @@ const aiSourceIndex = {
       "id": "ml-8",
       "title": "Feature Engineering: Beginner-Friendly Practical Notes",
       "source": "4.Feature Engineering/Feature Engineering Complete Expert Notes Enhanced",
-      "count": 3,
+      "count": 4,
       "unit": "Section"
     },
     {
@@ -1238,7 +1238,7 @@ const aiSourceIndex = {
       "id": "ml-10",
       "title": "Cross-Validation in Machine Learning",
       "source": "6.Intro to ML + Linear Regression/Cross Validation Complete Expert Notes Enhanced",
-      "count": 5,
+      "count": 6,
       "unit": "Section"
     },
     {
@@ -1252,14 +1252,14 @@ const aiSourceIndex = {
       "id": "ml-12",
       "title": "Machine Learning Expert Notes",
       "source": "6.Intro to ML + Linear Regression/Machine Learning Expert Notes Correct Order With Interview Answers",
-      "count": 14,
+      "count": 12,
       "unit": "Section"
     },
     {
       "id": "ml-13",
       "title": "Algerian Forest Fires Dataset",
       "source": "6.Intro to ML + Linear Regression/Project 1/Data cleanup and EDA",
-      "count": 1,
+      "count": 2,
       "unit": "Section"
     },
     {
@@ -1273,7 +1273,7 @@ const aiSourceIndex = {
       "id": "ml-15",
       "title": "Algerian Forest Fires Dataset",
       "source": "6.Intro to ML + Linear Regression/Project 2/3.0-Model+Training (1)/2.0-EDA And FE Algerian Forest Fires",
-      "count": 1,
+      "count": 2,
       "unit": "Section"
     },
     {
@@ -1308,7 +1308,7 @@ const aiSourceIndex = {
       "id": "ml-20",
       "title": "Support Vector Machine (SVM): Complete Introduction",
       "source": "7.SVM/svm",
-      "count": 20,
+      "count": 19,
       "unit": "Section"
     },
     {
@@ -1322,7 +1322,7 @@ const aiSourceIndex = {
       "id": "ml-22",
       "title": "Decision Tree Classifier — Complete Expert Notes",
       "source": "9.Decision Tree/decision tree",
-      "count": 25,
+      "count": 24,
       "unit": "Section"
     },
     {
@@ -1336,14 +1336,14 @@ const aiSourceIndex = {
       "id": "ml-24",
       "title": "🚀 Ensemble Techniques in Machine Learning",
       "source": "11.Random Forest/random forest",
-      "count": 3,
+      "count": 7,
       "unit": "Section"
     },
     {
       "id": "ml-25",
       "title": "Ensemble Techniques: Random Forest & AdaBoost — Complete Detailed Notes",
       "source": "12.Adaboost/adaboost",
-      "count": 9,
+      "count": 13,
       "unit": "Section"
     },
     {
@@ -1357,7 +1357,7 @@ const aiSourceIndex = {
       "id": "ml-27",
       "title": "Gradient Boosting Machine Learning Algorithm",
       "source": "13.Gradient Boosting/gradient",
-      "count": 4,
+      "count": 8,
       "unit": "Section"
     },
     {
@@ -1378,7 +1378,7 @@ const aiSourceIndex = {
       "id": "ml-30",
       "title": "Introduction to Natural Language Processing (NLP) & Roadmap",
       "source": "16.NLP/nlp",
-      "count": 12,
+      "count": 16,
       "unit": "Section"
     },
     {
@@ -1476,7 +1476,7 @@ const aiSourceIndex = {
       "id": "ml-44",
       "title": "Introduction to Deep Learning & Its Ecosystem",
       "source": "17.Deep Learning/deep",
-      "count": 31,
+      "count": 32,
       "unit": "Section"
     },
     {
