@@ -27,12 +27,6 @@ function structuredStudyEntries(topic, source, query = '') {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const matches = value => terms.every(term => value.toLowerCase().includes(term));
   if (source.mode === 'guide') {
-    if (topic.id === 'ml' && !terms.length) {
-      return `<div class="topic-grid revision-grid backend-grid">${source.groups.map((group, i) => `<article class="topic-card tone-blue">
-        <h2><a class="card-link" href="#ml/topic/${i + 1}">${plainText(group.title)}</a></h2>
-        <div class="card-foot">${group.count} lessons<span class="arrow" aria-hidden="true">↗</span></div>
-      </article>`).join('')}</div>`;
-    }
     const rows = cards => `<ul class="ai-study-index panel" aria-label="${plainText(topic.nav)} study topics">
       ${cards.map(card => `<li><a href="${structuredStudyLink(topic, source.mode, card.index)}"><span>${plainText(card.title)}</span><span aria-hidden="true">→</span></a></li>`).join('')}
     </ul>`;
@@ -203,7 +197,7 @@ function structuredStudyCard(topic, source, index) {
       </div>
     </section>
     <footer class="revision-footer">
-      <a class="btn" href="${source.id === 'ml-guide' ? '#ml/topic/' + (source.groups.indexOf(group) + 1) : structuredStudyLink(topic, source.mode)}">${source.id === 'ml-guide' ? 'Topic lessons' : interview ? 'All interview topics' : 'All study topics'}</a>
+      <a class="btn" href="${structuredStudyLink(topic, source.mode)}">${interview ? 'All interview topics' : 'All study topics'}</a>
       <nav class="revision-adjacent" aria-label="Adjacent ${unit}s">${step(-1, 'Previous ' + unit, '←')}${step(1, 'Next ' + unit, '→')}</nav>
     </footer>
   </article>`;
