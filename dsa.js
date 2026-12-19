@@ -116,7 +116,26 @@ function dsaParagraph(text) {
 
 const dsaPythonKeywords = new Set('and as assert async await break case class continue def del elif else except finally for from global if import in is lambda match nonlocal not or pass raise return try while with yield'.split(' '));
 const dsaPythonBuiltins = new Set('abs all any bool chr dict enumerate filter float frozenset getattr hasattr input int isinstance iter len list map max min next ord pow print range reversed round set sorted str sum super tuple type zip'.split(' '));
+const dsaBracketPairs = new Map([['(', ')'], ['[', ']'], ['{', '}']]);
+const dsaClosingBrackets = new Set(dsaBracketPairs.values());
 const dsaPythonTokens = /(?<comment>#[^\n]*)|(?<string>(?:\b(?:br|rb|fr|rf|[burf]))?(?:"""(?:\\[\s\S]|(?!""")[\s\S])*(?:"""|$)|'''(?:\\[\s\S]|(?!''')[\s\S])*(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?))|(?<number>\b0(?:x[\da-f_]+|b[01_]+|o[0-7_]+)\b|(?:\b\d[\d_]*(?:\.[\d_]*)?|\.\d[\d_]*)(?:e[+-]?[\d_]+)?j?)|(?<name>[A-Z_]\w*)|(?<operator>[+\-*/%@&|^~=<>:]+)/gi;
+
+function dsaInsideLiteral(source, caret) {
+  for (const {0: token, index, groups: {comment, string}} of source.matchAll(dsaPythonTokens)) {
+    if (index >= caret) break;
+    const end = index + token.length;
+    if (end < caret) continue;
+    if (comment) return true;
+    if (!string) continue;
+    if (end > caret) return true;
+    const [opening, quote] = string.match(/^[a-z]*("""|'''|["'])/i);
+    const body = string.slice(opening.length);
+    if (!body.endsWith(quote)) return true;
+    const escapes = body.slice(0, -quote.length).match(/\\+$/)?.[0].length ?? 0;
+    return escapes % 2 !== 0;
+  }
+  return false;
+}
 
 function dsaHighlightPython(source) {
   let position = 0;
@@ -311,10 +330,28 @@ dsaRoot.addEventListener('input', ({target}) => {
 dsaRoot.addEventListener('beforeinput', event => {
   const editor = event.target;
   if ((editor.id !== 'dsa-editor' && editor.id !== 'dsa-tests') || event.isComposing
-    || !event.cancelable || !['insertLineBreak', 'insertParagraph'].includes(event.inputType)) return;
+    || !event.cancelable) return;
+
+  const {value, selectionStart: start, selectionEnd: end} = editor;
+  if (event.inputType === 'insertLineBreak' || event.inputType === 'insertParagraph') {
+    event.preventDefault();
+    dsaReplaceSelection(editor, '\n' + dsaNextIndent(value, start));
+    return;
+  }
+  if (event.inputType !== 'insertText') return;
+
+  const typed = event.data;
+  const closing = dsaBracketPairs.get(typed);
+  const skipClosing = start === end && dsaClosingBrackets.has(typed) && value[start] === typed;
+  if ((!closing && !skipClosing) || dsaInsideLiteral(value, start)) return;
 
   event.preventDefault();
-  dsaReplaceSelection(editor, '\n' + dsaNextIndent(editor.value, editor.selectionStart));
+  if (skipClosing) {
+    editor.setSelectionRange(start + 1, start + 1);
+  } else {
+    dsaReplaceSelection(editor, typed + value.slice(start, end) + closing);
+    editor.setSelectionRange(start + 1, end + 1);
+  }
 });
 dsaRoot.addEventListener('keydown', event => {
   const editor = event.target;

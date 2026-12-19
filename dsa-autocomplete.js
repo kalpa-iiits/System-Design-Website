@@ -70,9 +70,7 @@ function dsaCompletionContext(source, cursor, manual) {
   if (!prefix && !receiver && !manual) return null;
   const start = cursor - prefix.length;
   const end = cursor + (prefix || member ? source.slice(cursor).match(/^\w*/)[0].length : 0);
-  const tokens = Array.from(source.matchAll(dsaPythonTokens));
-  if (tokens.some(token => (token.groups.string || token.groups.comment)
-    && token.index < cursor && token.index + token[0].length >= cursor)) return null;
+  if (dsaInsideLiteral(source, cursor)) return null;
   const precedingCode = dsaMaskedCode(before.slice(0, member?.index ?? start), true);
   const lineBeforePrefix = before.slice(before.lastIndexOf('\n') + 1, start);
   return {prefix, receiver, start, end, precedingCode, lineBeforePrefix};
@@ -388,7 +386,13 @@ dsaRoot.addEventListener('compositionend', ({target}) => {
   if (isDsaCompletionEditor(target)) showDsaCompletions(target);
 });
 dsaRoot.addEventListener('selectionchange', ({target}) => {
-  if (isDsaCompletionEditor(target) && target === document.activeElement) showDsaSignature(target);
+  if (!isDsaCompletionEditor(target) || target !== document.activeElement) return;
+  if (dsaCompletion?.editor === target) {
+    const {start, prefix} = dsaCompletion.context;
+    const caret = start + prefix.length;
+    if (target.selectionStart !== caret || target.selectionEnd !== caret) closeDsaCompletion();
+  }
+  showDsaSignature(target);
 });
 dsaRoot.addEventListener('keydown', event => {
   if (!isDsaCompletionEditor(event.target) || event.isComposing) return;
