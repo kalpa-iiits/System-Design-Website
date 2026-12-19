@@ -232,6 +232,8 @@ def pdf_lines(path: Path, *, mcp=False, figure_directory=None):
                                    text, compact, code=code, prompt=prompt))
         deferred_images = []
         for kind, text, y in images.get(number, []):
+            if mcp and kind == "image-text":
+                continue
             line = Line(number, y or 0, 0, 0, 0, False, text, (), image_kind=kind)
             (deferred_images if y is None else page_lines).append(line)
         result.extend(sorted([*page_lines, *tables], key=lambda line: line.y))

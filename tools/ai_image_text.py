@@ -21,6 +21,25 @@ OCR = ThreadPoolExecutor(max_workers=min(7, os.cpu_count() or 1))
 
 # Visually checked labels, with tabs separating labels that share a diagram element.
 MCP_DIAGRAM_TEXT = {
+    "50c9442298804a993abdb28b1a96d3e614b715694265b9df640d33f9af554733": "\n".join((
+        "Parallel Task Execution",
+        "Sequential (Without MCP)\tGitHub Task\tSlack Task",
+        "Parallel (With MCP)\tGitHub Task\tSlack Task",
+    )),
+    "bd5a9e05464fcd0bda2c13d5330a3dde30f9405736ff245bc926adf0017a4b9b": "\n".join((
+        "The Vital Role of the MCP Client Layer in Architecture: Protocol Abstraction and Data Conversion",
+        "Host Logic (Application Orchestration)\tLLM (Large Language Model)\tMCP Client (Protocol Bridge)\tMCP Server (External Tool/Data Source)",
+        "User Prompt + Context",
+        "Need Tool: 'DataFetch'",
+        "Execute 'DataFetch' Request (High-Level)",
+        "Why Client?\tLanguage Translation & Protocol Handling\tConverts high-level Host/LLM requests into standardized JSON-RPC 2.0 format for the Server. Manages transport details (e.g., stdio, SSE).",
+        "JSON-RPC Request: 'tools/call' {name: 'DataFetch'}...",
+        "JSON-RPC Response: {result: {...data...}}",
+        "Tool Result: {...data...} (Structured Object)",
+        "Why Client?\tRequest/Response Conversion\tTranslates standardized JSON-RPC responses from the Server into structured data objects for the Host/LLM to use as context.",
+        "Context with Tool Result",
+        "Final Response",
+    )),
     "73044248912a8079fdca06779a3b8563b1bfab801d7b2b29acb89f11bba686f5": "\n".join((
         "AI Model (e.g., Claude)",
         "Context & Tool Requests",
@@ -190,9 +209,9 @@ def pdf_image_blocks(path, figure_directory=None, positions=None):
             digest, text = job.result()
             if digest in seen:
                 continue
-            # Smaller images are usually icons. These two large images are tables.
+            # Smaller images are usually icons or branding.
             figure_size = (width >= 360 and height >= 75) or (width >= 230 and height >= 375)
-            is_figure = figure_directory is not None and figure_size and index not in (221, 497)
+            is_figure = figure_directory is not None and figure_size
             if is_figure:
                 filename = f"figure-{index:03d}.webp"
                 with Image.open(file) as image:
