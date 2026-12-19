@@ -69,11 +69,11 @@ function dsaCompletionContext(source, cursor, manual) {
   const prefix = (member ? member[2] : before.match(/\b[A-Za-z_]\w*$/)?.[0]) ?? '';
   if (!prefix && !receiver && !manual) return null;
   const start = cursor - prefix.length;
-  const end = cursor + (prefix ? source.slice(cursor).match(/^\w*/)[0].length : 0);
+  const end = cursor + (prefix || member ? source.slice(cursor).match(/^\w*/)[0].length : 0);
   const tokens = Array.from(source.matchAll(dsaPythonTokens));
   if (tokens.some(token => (token.groups.string || token.groups.comment)
     && token.index < cursor && token.index + token[0].length >= cursor)) return null;
-  const precedingCode = dsaMaskedCode(before.slice(0, start), true);
+  const precedingCode = dsaMaskedCode(before.slice(0, member?.index ?? start), true);
   const lineBeforePrefix = before.slice(before.lastIndexOf('\n') + 1, start);
   return {prefix, receiver, start, end, precedingCode, lineBeforePrefix};
 }
@@ -108,6 +108,15 @@ function dsaMethodType(name) {
 }
 
 function dsaValueType(value, types) {
+  const methodCall = value.match(/^(""|[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)[ \t]*\.([A-Za-z_]\w*)[ \t]*\(/);
+  if (methodCall) {
+    const [, receiver, method] = methodCall;
+    const type = receiver === '""' ? 'str' : types.get(receiver);
+    if (type === 'str' && ['split', 'rsplit', 'splitlines'].includes(method)) return 'list';
+    if (type === 'str' && ['strip', 'lstrip', 'rstrip', 'lower', 'upper', 'replace', 'join'].includes(method)) return 'str';
+    if (method === 'copy' && Object.hasOwn(dsaPythonMethods.get(type) ?? {}, method)) return type;
+    if (type === 'str') return undefined;
+  }
   if (value.startsWith('[')) return 'list';
   if (value.startsWith('""')) return 'str';
   if (value.startsWith('{')) {
@@ -124,7 +133,13 @@ function dsaValueType(value, types) {
   }
   if (/^-?(?:\d|\.\d)|^(?:True|False|None)\b/.test(value)) return 'scalar';
   const constructor = value.match(/^([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)\s*\(/)?.[1];
-  if (constructor) return dsaMethodType(constructor);
+  if (constructor) {
+    if (constructor === 'sorted') return 'list';
+    if (constructor === 'input') return 'str';
+    if (['bool', 'int', 'float', 'complex', 'len'].includes(constructor)) return 'scalar';
+    const type = dsaMethodType(constructor);
+    return dsaPythonMethods.has(type) ? type : undefined;
+  }
   const alias = value.match(/^([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)$/)?.[1];
   return types.get(alias);
 }
@@ -140,7 +155,7 @@ function dsaReceiverType(source, receiver) {
       for (const [, parameter, hint] of parameters.matchAll(/(?:^|,)\s*\**([A-Za-z_]\w*)\s*(?::\s*([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*))?/g)) {
         types.set(parameter, dsaMethodType(hint));
       }
-    } else if (annotation || value !== undefined) {
+    } else if (annotation || value?.trim()) {
       types.set(name, dsaMethodType(annotation) ?? dsaValueType(value, types));
     }
   }
@@ -364,7 +379,8 @@ function showDsaSignature(editor) {
 dsaRoot.addEventListener('input', ({target, isComposing, inputType}) => {
   if (!isDsaCompletionEditor(target) || dsaApplyingCompletion || isComposing) return;
   dsaDismissedSignature = undefined;
-  if (inputType === 'insertText' || inputType?.startsWith('delete')) showDsaCompletions(target);
+  if (!inputType || ['insertText', 'insertReplacementText', 'insertFromComposition'].includes(inputType)
+    || inputType.startsWith('delete')) showDsaCompletions(target);
   else closeDsaCompletion();
   showDsaSignature(target);
 });
@@ -397,7 +413,7 @@ dsaRoot.addEventListener('keydown', event => {
 }, true);
 dsaRoot.addEventListener('pointerdown', event => {
   if (event.target.closest('[data-dsa-option]')) event.preventDefault();
-  else closeDsaCompletion();
+  else if (!event.target.closest('.dsa-suggestions')) closeDsaCompletion();
 });
 dsaRoot.addEventListener('click', ({target}) => {
   const option = target.closest('[data-dsa-option]');
