@@ -142,6 +142,11 @@ function renderNavigation() {
   const navPage = ['topic','reader'].includes(currentPage) ? 'topics' : currentPage;
   const label = supportingViews[currentPage] ?? navigation.find(([id]) => id === navPage)[1];
   document.querySelector('#crumb').innerHTML = `${navPage === 'dsa' ? dsaSidebarToggle() : ''}<span>Workspace</span><b aria-hidden="true">/</b>${label}`;
+  const sectionMenu = document.querySelector('#mobile-section');
+  const atSectionHome = location.hash === '#' + navPage || (!location.hash && navPage === 'overview');
+  sectionMenu.innerHTML = (atSectionHome ? '' : `<option selected disabled>${plainText(label)}</option>`) +
+    navigation.map(([id, name]) => `<option value="${id}" ${atSectionHome && navPage === id ? 'selected' : ''}>${plainText(name)}</option>`).join('');
+  sectionMenu.onchange = () => { location.hash = sectionMenu.value; };
   document.title = `${currentTopic?.title ?? label} · System Atlas`;
   nav.innerHTML = navigation.map(([id, name, icon]) => `<a href="#${id}" aria-label="${name}" ${navPage === id ? 'aria-current="page"' : ''}><span class="nav-icon" aria-hidden="true">${icon}</span><span class="nav-label">${name}</span></a>`).join('');
 }
