@@ -223,7 +223,7 @@ function closeDsaCompletion() {
 
 function positionDsaPopup(editor, popup, preferAbove = false, companion) {
   const wrapper = editor.parentElement;
-  const layer = editor.previousElementSibling.firstElementChild;
+  const layer = dsaEditorHighlightLayer(editor);
   const walker = document.createTreeWalker(layer, NodeFilter.SHOW_TEXT);
   let offset = editor.selectionStart;
   let node = walker.nextNode();
@@ -272,7 +272,7 @@ function showDsaCompletions(editor, manual = false) {
   const context = dsaCompletionContext(editor.value, editor.selectionStart, manual);
   const options = context ? dsaSuggestionsFor(context) : [];
   if (!options.length) return closeDsaCompletion();
-  const popup = editor.nextElementSibling;
+  const popup = document.getElementById(editor.getAttribute('aria-controls'));
   dsaCompletion = {editor, popup, options, context, index: 0};
   popup.innerHTML = options.map((item, index) =>
     `<li role="option" id="${popup.id}-${index}" data-dsa-option="${index}"><code>${plainText(item.name)}</code><small>${plainText(item.kind)}</small></li>`).join('');

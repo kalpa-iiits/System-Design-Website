@@ -138,8 +138,12 @@ function dsaHighlightPython(source) {
   return markup + plainText(source.slice(position));
 }
 
+function dsaEditorHighlightLayer(editor) {
+  return editor.parentElement.querySelector('.dsa-code-highlight code');
+}
+
 function dsaEditorHighlight(editor, redraw = false) {
-  const layer = editor.previousElementSibling.firstElementChild;
+  const layer = dsaEditorHighlightLayer(editor);
   if (redraw) layer.innerHTML = dsaHighlightPython(editor.value) + '\n';
   layer.style.transform = 'translate(' + -editor.scrollLeft + 'px,' + -editor.scrollTop + 'px)';
 }
