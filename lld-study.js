@@ -160,7 +160,8 @@ print(checkout.pay(1200), checkout.pay(6000))`, 'approved declined'],
       const start = cards.length;
       for (const [name, ...parts] of entries) {
         const prompt = mode === 'interview' ? parts.shift() : undefined;
-        cards.push({title:name, prompt, blocks:format(parts, name)});
+        const content = format(parts, name);
+        cards.push(mode === 'interview' ? {title:name, prompt, sections:content} : {title:name, blocks:content});
       }
       return {title, start, count:entries.length};
     });

@@ -259,13 +259,14 @@ function lldInterviewWalkthrough(title, [objects, flow, tests]) {
   const example = lldPythonExamples[title];
   const steps = [...example.code.matchAll(/^# Step \d+: (.+)$/gm)].map(match => match[1]);
   return [
-    ['heading','Requirements'], ['paragraph',example.intro], ['paragraph',scope], ['lld-reading-help'],
-    ['heading','Estimates'], ['paragraph',example.estimate],
-    ['heading','API & data contract'], ['paragraph',contract],
-    ['heading','Architecture'], ['paragraph',objects], ['paragraph',boundary], ['lld-class-diagram',title],
-    ['heading','Deep dives'], ['paragraph',flow], ['numbered',trace], ['paragraph',tradeoff],
-    ['code-label','Python implementation'], ['paragraph',example.scope], ['numbered',steps], ['code',example.code], ['output',example.output],
-    ['heading','Failure handling'], ['paragraph',failure], ['paragraph',tests],
-    ['code-label','Extension'], ['paragraph',extension],
+    {title:'Requirements', blocks:[['paragraph',example.intro], ['lld-reading-help'], ['paragraph',scope]]},
+    {title:'Estimates', blocks:[['paragraph',example.estimate]]},
+    {title:'API & data contract', blocks:[['paragraph',contract]]},
+    {title:'Architecture', blocks:[['paragraph',objects], ['paragraph',boundary], ['lld-class-diagram',title]]},
+    {title:'Deep dives', blocks:[
+      ['paragraph',flow], ['numbered',trace], ['paragraph',tradeoff],
+      ['code-label','Python implementation'], ['paragraph',example.scope], ['numbered',steps], ['code',example.code], ['output',example.output],
+    ]},
+    {title:'Failure handling', blocks:[['paragraph',failure], ['paragraph',tests], ['code-label','Extension'], ['paragraph',extension]]},
   ];
 }

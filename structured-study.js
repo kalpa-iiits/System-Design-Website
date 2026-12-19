@@ -131,6 +131,7 @@ function structuredStudyBody(card, source) {
 }
 
 function structuredStudyCard(topic, source, index) {
+  if (source.id === 'lld-interview') return lldQuestionView(topic, source, index);
   const card = source.cards[index];
   const interview = source.mode === 'interview';
   const group = source.groups?.find(entry => index >= entry.start && index < entry.start + entry.count);

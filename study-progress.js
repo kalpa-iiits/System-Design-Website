@@ -33,12 +33,15 @@ function updateStudyReview(control) {
   control.textContent = studyReviewed.has(control.dataset.studyReview) ? '✓ Reviewed' : 'Reading';
 }
 
-function recordLessonRead(control) {
-  const key = control.dataset.studyReview;
+function saveReadKey(key) {
   studyReviewed.add(key);
   syncField("lesson:"+key,true);
   try { localStorage.setItem(reviewPrefix + key, '1'); }
   catch { document.querySelector('.local-status').lastChild.textContent = ' Progress available this session'; }
+}
+
+function recordLessonRead(control) {
+  saveReadKey(control.dataset.studyReview);
   updateStudyReview(control);
 }
 
@@ -75,6 +78,10 @@ function checkReadingProgress() {
   if (!region) return;
   const lesson = region.querySelector('[data-read-lesson]');
   const status = document.querySelector('[data-study-review]');
+  if (region.dataset.lldSectionKey && lesson && status) {
+    updateLldReading(region, lesson, status);
+    return;
+  }
   if (lesson && status && !studyReviewed.has(status.dataset.studyReview) &&
       !lesson.closest('details:not([open])') && hasReadContent(lesson, region)) recordLessonRead(status);
   const card = region.querySelector('[data-read-chapter]');

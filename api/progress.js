@@ -15,7 +15,7 @@ function validField(key, value) {
       /^(readInterview|chapter):\d+\/\d+$/.test(key) ||
       /^lesson:#[a-z0-9/-]+$/.test(key)) return value === true || value === null;
   if (/^interview:\d+\/\d+$/.test(key)) return ['correct','incorrect','unanswered',null].includes(value);
-  if (/^(stat:(last|best)|card:\d+)$/.test(key)) return Number.isSafeInteger(value) && value >= 0;
+  if (/^(stat:(last|best)|card:(?:lld\/)?\d+)$/.test(key)) return Number.isSafeInteger(value) && value >= 0;
   if (/^dsa:[a-z0-9-]+\/solved$/.test(key)) return typeof value === 'boolean';
   if (/^dsa:[a-z0-9-]+\/(code|tests)$/.test(key)) return typeof value === 'string' && value.length <= 500000;
   if (!/^position:#[a-z0-9/-]+$/.test(key) || !value || typeof value !== 'object') return false;

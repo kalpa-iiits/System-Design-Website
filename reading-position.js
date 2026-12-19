@@ -39,7 +39,7 @@ function startReadingPosition(explicit = false) {
   if (!root) return;
   const key = 'position:' + (currentPage === 'reader' ? '#reader/' + currentTopic.id :
     currentPage === 'topic' && !showInterviewQuestions ? '#topic/' + currentTopic.id + '/' + chapterCardIndex :
-    main.querySelector('[data-study-review]')?.dataset.studyReview || location.hash);
+    region?.dataset.lldSectionKey || main.querySelector('[data-study-review]')?.dataset.studyReview || location.hash);
   const view = {key, root, scroller: region || document.scrollingElement, dirty:false, waiting:false};
   activeReading = view;
   const saved = readingPositions.get(key);
