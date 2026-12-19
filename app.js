@@ -8,7 +8,7 @@ const results = document.querySelector('#search-results');
 const storageKey = 'system-atlas.progress.v1';
 const number = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
 const navigation = [
-  ['overview','Overview','▦'], ['topics','Topic home','▤'], ['backend','Backend','⌘'],
+  ['overview','Overview','▦'], ['topics','Topic home','▤'], ['backend','Backend','⌘'], ['dsa','DSA','◇'],
 ];
 const supportingViews = {reader:'Chapter reader', flashcards:'Flashcards', quiz:'Quiz mode', lab:'Architecture lab', saved:'Saved topics'};
 const questionsPerTopic = interviewQuestionGroups(topics[0]).reduce((count, [, questions]) => count + questions.length, 0);
@@ -120,7 +120,7 @@ function route() {
 function renderNavigation() {
   const navPage = ['topic','reader'].includes(currentPage) ? 'topics' : currentPage;
   const label = supportingViews[currentPage] ?? navigation.find(([id]) => id === navPage)[1];
-  document.querySelector('#crumb').innerHTML = `<span>Workspace</span><b aria-hidden="true">/</b>${label}`;
+  document.querySelector('#crumb').innerHTML = `${navPage === 'dsa' ? dsaSidebarToggle() : ''}<span>Workspace</span><b aria-hidden="true">/</b>${label}`;
   document.title = `${currentTopic?.title ?? label} · System Atlas`;
   nav.innerHTML = navigation.map(([id, name, icon]) => `<a href="#${id}" aria-label="${name}" ${navPage === id ? 'aria-current="page"' : ''}><span class="nav-icon" aria-hidden="true">${icon}</span><span class="nav-label">${name}</span></a>`).join('');
 }
@@ -128,7 +128,8 @@ function renderNavigation() {
 function render(id, page) {
   main.dataset.view = currentPage;
   renderNavigation();
-  const views = { overview, topics: library, topic: detail, backend: () => backendView(id, page), reader: () => readerView(currentTopic), saved, flashcards, quiz: quizPage, lab };
+  const views = { overview, topics: library, topic: detail, backend: () => backendView(id, page), dsa: () => dsaView(id, page),
+    reader: () => readerView(currentTopic), saved, flashcards, quiz: quizPage, lab };
   main.innerHTML = views[currentPage]();
   if (currentPage === 'lab') renderLabReadout();
   if (currentPage === 'topics') document.querySelector('#library-search').value = listQuery;

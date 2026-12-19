@@ -84,6 +84,8 @@ def main():
     xml = subprocess.check_output(["pdftohtml", "-xml", "-zoom", "1", "-i", "-stdout", str(PDF)])
     xml_pages = ET.fromstring(xml).findall("page")
     chapters = [extract_chapter(spec, pages, xml_pages) for spec in CHAPTERS]
+    from format_backend import formatted_chapters
+    chapters = formatted_chapters(chapters, CHAPTERS, xml_pages)
     data = json.dumps(chapters, ensure_ascii=False, indent=2)
     (ROOT / "backend-data.js").write_text(
         "// Generated from the Backend textbook by tools/import_backend.py.\n"

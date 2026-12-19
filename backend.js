@@ -14,7 +14,7 @@ function backendLibrary() {
   </header>
   <label class="field backend-search">
     <span aria-hidden="true">⌕</span>
-    <input id="backend-search" type="search" placeholder="Search backend questions…" aria-label="Search backend questions" aria-controls="backend-results">
+    <input id="backend-search" type="search" placeholder="Search questions, answers, or code…" aria-label="Search backend questions, answers, or code" aria-controls="backend-results">
   </label>
   <div id="backend-results">${backendChapterGrid()}</div>`;
 }
@@ -28,19 +28,130 @@ function backendChapterGrid() {
   </div>`;
 }
 
-function backendAnswer(body) {
-  return body.split(/\n[ \t]*\n/).map(block => {
-    const lines = block.split('\n').filter(line => line.trim());
-    if (!lines.length) return '';
-    const python = /^(?:from \S+ import |import \S|@\w|(?:async )?(?:def|class) \w|\w[\w.]*\s*=\s*\S|(?:with|for) .+:$)/;
-    return lines.some(line => python.test(line.trim()))
-      ? chapterCodeBlock(lines)
-      : chapterTextBlock(lines);
+// Work with semantic blocks from the textbook instead of guessing a whole
+// paragraph's type from its first Python-looking line.
+function backendInline(text) {
+  const inline = /(?:[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+|[A-Za-z_]\w*\([^()]*\)|__[a-z_]+__|\b(?:[A-Z][A-Z0-9_]{1,}|QuerySet|ModelSerializer|APIView|ViewSet|asyncio|select_related|prefetch_related)\b)/g;
+  let end = 0;
+  const result = [...text.matchAll(inline)].map(match => {
+    const before = plainText(text.slice(end, match.index));
+    end = match.index + match[0].length;
+    return before + '<code class="backend-inline-code">' + plainText(match[0]) + '</code>';
   }).join('');
+  return result + plainText(text.slice(end));
+}
+
+function backendPoint(text) {
+  const label = text.match(/^([^:]{1,48}):\s+(.+)$/);
+  return label ? '<strong>' + backendInline(label[1]) + ':</strong> ' + backendInline(label[2]) : backendInline(text);
+}
+
+function backendCodeLanguage(code) {
+  if (/^(?:SELECT|CREATE|UPDATE|ALTER|INSERT|DELETE FROM)\b/.test(code)) return 'SQL';
+  if (/^(?:GET |POST |PATCH |PUT |DELETE |HTTP\/|Authorization:|\/api\/)/.test(code)) return 'HTTP';
+  if (/^\s*\{/.test(code)) return 'JSON';
+  if (/^python manage\.py/.test(code)) return 'Terminal';
+  if (/^db\.users/.test(code)) return 'MongoDB';
+  if (/^(?:https?:\/\/|PENDING\b|Order Service|Server 1|4 CPU)/.test(code)) return 'Example';
+  return 'Python';
+}
+
+function backendHighlight(code, language) {
+  if (language === 'Example') return plainText(code);
+  const tokens = /#[^\n]*|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|@[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*|\b\d[\d_]*(?:\.[\d_]+)?\b|\b[A-Za-z_]\w*\b/g;
+  const pythonKeywords = new Set('and as assert async await break class continue def del elif else except False finally for from global if import in is lambda None nonlocal not or pass raise return True try while with yield'.split(' '));
+  const otherKeywords = new Set('SELECT FROM WHERE ORDER BY CREATE INDEX CONCURRENTLY TABLE INSERT UPDATE DELETE SET VALUES JOIN LEFT INNER ON AND OR NOT NULL LIMIT INCLUDE PARTITION RANGE FOR PRIMARY KEY BIGINT DATE TIMESTAMP VARCHAR DESC ASC ALTER ADD GET POST PATCH PUT HTTP Authorization Content Type Bearer true false null'.split(' '));
+  let end = 0;
+  const rendered = [...code.matchAll(tokens)].map(match => {
+    const token = match[0];
+    const before = plainText(code.slice(end, match.index));
+    end = match.index + token.length;
+    const kind = token.startsWith('#') ? 'comment'
+      : /^["']/.test(token) ? (/^\s*:/.test(code.slice(end)) ? 'key' : 'string')
+      : /^\d/.test(token) ? 'number'
+      : token.startsWith('@') ? 'decorator'
+      : (language === 'Python' ? pythonKeywords : otherKeywords).has(token) ? 'keyword'
+      : /^\s*\(/.test(code.slice(end)) ? 'function'
+      : /^[A-Z][a-zA-Z_]/.test(token) ? 'type' : '';
+    return before + (kind ? '<span class="backend-token-' + kind + '">' + plainText(token) + '</span>' : plainText(token));
+  }).join('');
+  return rendered + plainText(code.slice(end));
+}
+
+function backendExample(code, introduction, explanation) {
+  const language = backendCodeLanguage(code);
+  return `<div class="backend-example">
+    <div class="backend-example-top">${introduction ? `<div class="backend-example-caption">${backendPoint(introduction)}</div>` : ''}<span class="backend-code-language">${language}</span></div>
+    <pre class="backend-code" tabindex="0" aria-label="${language} example"><code>${backendHighlight(code, language)}</code></pre>
+    ${explanation ? `<div class="backend-example-explanation">${backendPoint(explanation)}</div>` : ''}
+  </div>`;
+}
+
+function backendTable(rows) {
+  const row = (cells, header) => '<tr>' + cells.map((cell, i) => {
+    const tag = header || i === 0 ? 'th' : 'td';
+    const scope = header ? ' scope="col"' : i === 0 ? ' scope="row"' : '';
+    return '<' + tag + scope + '>' + backendInline(cell) + '</' + tag + '>';
+  }).join('') + '</tr>';
+  return `<div class="chapter-table-wrap backend-comparison" tabindex="0" role="region" aria-label="Comparison table"><table class="chapter-table"><thead>${row(rows[0], true)}</thead><tbody>${rows.slice(1).map(cells => row(cells, false)).join('')}</tbody></table></div>`;
+}
+
+function backendAnswer(blocks) {
+  const content = [];
+  let points = [];
+  const flushPoints = () => {
+    if (!points.length) return;
+    const numbered = points.every(point => /^\d+\.\s/.test(point));
+    const tag = numbered ? 'ol' : 'ul';
+    const start = numbered ? ' start="' + Number(points[0].match(/^\d+/)[0]) + '"' : '';
+    content.push('<' + tag + ' class="backend-points"' + start + '>' + points.map(point => {
+      const number = numbered ? ' value="' + Number(point.match(/^\d+/)[0]) + '"' : '';
+      return '<li' + number + '>' + backendPoint(point.replace(/^(?:[•●▪]\s*|\d+\.\s+)/, '')) + '</li>';
+    }).join('') + '</' + tag + '>');
+    points = [];
+  };
+  const heading = text => /:$/.test(text) && text.length < 120 || /^Phase \d+ [—–-]/.test(text);
+  const callout = text => /^(?:Interview (?:tip|trap|takeaway|detail)|Important(?: distinction| edge case)?|Critical detail|Never|Warning|Avoid|Do not)\b/i.test(text);
+  for (let i = 0; i < blocks.length; i++) {
+    const [kind, value] = blocks[i];
+    if (kind === 'code') {
+      let intro = '';
+      if (points.length && !/^(?:[•●▪]|\d+\.)/.test(points.at(-1)) && !callout(points.at(-1))) intro = points.pop();
+      flushPoints();
+      let explanation = '';
+      const next = blocks[i + 1];
+      if (next?.[0] === 'text' && !heading(next[1]) && !/^(?:[•●▪]|\d+\.)/.test(next[1]) && !callout(next[1]) && blocks[i + 2]?.[0] !== 'code') {
+        explanation = next[1];
+        i++;
+      }
+      content.push(backendExample(value, intro, explanation));
+    } else if (kind === 'table') {
+      flushPoints();
+      content.push(backendTable(value));
+    } else if (kind === 'flow') {
+      flushPoints();
+      content.push(`<div class="backend-flow">${value.split(' → ').map(step => '<span>' + backendInline(step) + '</span>').join('<b aria-hidden="true">→</b>')}</div>`);
+    } else if (kind === 'text') {
+      if (callout(value)) {
+        flushPoints();
+        content.push(`<aside class="backend-callout">${backendPoint(value)}</aside>`);
+      } else if (heading(value)) {
+        if (blocks[i+1]?.[0] === 'code') { flushPoints(); points.push(value); }
+        else { flushPoints(); content.push(`<h3 class="backend-section-label">${backendInline(value.replace(/:$/, ''))}</h3>`); }
+      } else if (!i && blocks[i+1]?.[0] !== 'code' && !/^(?:[•●▪]|\d+\.)/.test(value)) {
+        content.push(`<p class="backend-answer-lead">${backendPoint(value)}</p>`);
+      } else {
+        if (points.length && /^\d+\.\s/.test(points.at(-1)) !== /^\d+\.\s/.test(value)) flushPoints();
+        points.push(value);
+      }
+    }
+  }
+  flushPoints();
+  return content.join('');
 }
 
 function backendQuestion(chapter, index) {
-  const [title, page, answer] = chapter.questions[index];
+  const [title, page, , blocks] = chapter.questions[index];
   const previous = index > 0 ? backendLink(chapter, index - 1) : null;
   const next = index + 1 < chapter.questions.length ? backendLink(chapter, index + 1) : null;
   const questionArrow = (label, arrow, href) => href
@@ -64,7 +175,7 @@ function backendQuestion(chapter, index) {
         <h2 id="backend-question-title">${plainText(title)}</h2>
         <details class="backend-answer">
           <summary>Reveal answer</summary>
-          <div>${backendAnswer(answer)}</div>
+          <div class="backend-answer-content">${backendAnswer(blocks)}</div>
         </details>
       </div>
     </section>
@@ -89,12 +200,15 @@ function backendView(chapterId, questionNumber) {
 function backendSearch(query) {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (!terms.length) return [];
-  return backendChapters.flatMap(chapter => chapter.questions.flatMap(([question], index) => {
-    const searchable = `${chapter.title} ${question}`.toLowerCase();
+  return backendChapters.flatMap(chapter => chapter.questions.flatMap(([question, , , blocks], index) => {
+    const title = `${chapter.title} ${question}`.toLowerCase();
+    const searchable = title + ' ' + blocks.map(([, value]) =>
+      (Array.isArray(value) ? value.flat().join(' ') : value)).join(' ').toLowerCase();
     return terms.every(term => searchable.includes(term))
-      ? [{title: question, subtitle: `Backend · ${chapter.title}`, href: backendLink(chapter, index)}]
+      ? [{title: question, subtitle: `Backend · ${chapter.title}`, href: backendLink(chapter, index),
+          score: terms.filter(term => title.includes(term)).length}]
       : [];
-  }));
+  })).sort((a, b) => b.score - a.score);
 }
 
 function backendSearchResults(query) {

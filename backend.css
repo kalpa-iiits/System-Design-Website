@@ -28,3 +28,79 @@ main[data-view="backend"]:has(.backend-question-header){
 @media(max-width:580px){
   main[data-view="backend"]{--workspace-top:98px}
 }
+
+/* Study cards: use color as a hierarchy, not as decoration. Keep code and its
+   nearby explanation together, and keep the answer's lists easy to scan. */
+.backend-answer-content{
+  max-width:900px;min-width:0;padding:3px 0 16px;
+  display:flex;flex-direction:column;gap:13px;
+}
+.backend-answer-content :is(p,ul,ol,h3,pre){margin:0}
+.backend-answer-content .backend-answer-lead{
+  color:var(--text);font-weight:500;max-width:78ch;
+  padding:0 0 3px;line-height:1.7
+}
+.backend-answer-content .backend-points{
+  color:var(--study-ink);padding-inline-start:1.65em;max-width:84ch;
+  line-height:1.65;display:flex;flex-direction:column;gap:7px
+}
+.backend-points li{padding-inline-start:.25em;overflow-wrap:anywhere}
+.backend-points li::marker{color:var(--mint);font-weight:650}
+.backend-answer-content strong{color:var(--blue);font-weight:650}
+.backend-answer-content .backend-section-label{
+  color:var(--mint);font-size:var(--type-subheading);font-weight:650;
+  margin-top:5px;line-height:1.4
+}
+.backend-inline-code{
+  color:#a9d3ff;background:#223247;border:1px solid #31435a;
+  padding:0 .24em;border-radius:4px;font-size:.9em;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  overflow-wrap:anywhere;box-decoration-break:clone;-webkit-box-decoration-break:clone
+}
+.backend-example{
+  background:#171f30;border:1px solid #354762;border-radius:10px;
+  overflow:hidden;min-width:0;max-width:100%
+}
+.backend-example-top{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:10px 13px;background:#202e43
+}
+.backend-example-caption{color:#dfebff;line-height:1.55;overflow-wrap:anywhere;min-width:0}
+.backend-code-language{
+  margin-inline-start:auto;color:#aed0ff;font-size:var(--type-caption);
+  font-weight:650;white-space:nowrap
+}
+.backend-answer-content .backend-code{
+  padding:13px 15px;background:#101724;color:#e6edf7;
+  font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;
+  tab-size:4;white-space:pre;overflow:auto;max-width:100%;
+  border-block:1px solid #2c3b51
+}
+.backend-code:focus-visible{outline:2px solid var(--mint);outline-offset:-3px}
+.backend-code code{font:inherit}
+.backend-token-keyword{color:#c8acff;font-weight:600}
+.backend-token-string{color:#a8e9b6}
+.backend-token-key{color:#a2d7ff}
+.backend-token-number{color:#ffd098}
+.backend-token-comment{color:#a0b1c5;font-style:italic}
+.backend-token-decorator{color:#f1b2dc}
+.backend-token-function{color:#89d8ff}
+.backend-token-type{color:#f4d68c}
+.backend-example-explanation{
+  padding:10px 13px;color:var(--study-ink);line-height:1.65;overflow-wrap:anywhere
+}
+.backend-callout{
+  color:#ffe0b0;background:#332b25;border:1px solid #564631;
+  border-inline-start:3px solid #f2bd75;border-radius:7px;
+  padding:10px 13px;max-width:82ch;line-height:1.6;overflow-wrap:anywhere
+}
+.backend-answer-content .backend-callout strong{color:#ffcf91}
+.backend-answer-content .backend-comparison{margin:0;max-width:100%}
+.backend-flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;color:var(--mint)}
+.backend-flow span{padding:6px 10px;background:#1c3038;border:1px solid #36565d;border-radius:6px;color:var(--text);overflow-wrap:anywhere}
+.backend-flow b{font-weight:600}
+@media(max-width:580px){
+  .backend-answer-content{gap:10px}
+  .backend-answer-content .backend-code{padding:10px 11px;font-size:12px}
+  .backend-example-top,.backend-example-explanation{padding:9px 10px}
+}
