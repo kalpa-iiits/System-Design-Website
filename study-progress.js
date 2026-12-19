@@ -1,7 +1,7 @@
 'use strict';
 
 // Independent keys let two open lessons save progress without replacing each other.
-const reviewPrefix = 'system-atlas.review.v1:';
+const reviewPrefix = accountKey('system-atlas.review.v1:');
 const studyReviewed = new Set();
 try {
   for (let i = 0; i < localStorage.length; i++) {

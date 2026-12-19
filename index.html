@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10131c">
   <title>System Atlas · System Design Revision</title>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=accounts-1">
   <link rel="stylesheet" href="backend.css">
   <link rel="stylesheet" href="dsa.css">
   <link rel="stylesheet" href="ai-study.css?v=23">
@@ -23,7 +23,8 @@
   <script src="walkthrough.js?v=7" defer></script>
   <script src="chapter-cards.js" defer></script>
   <script src="interview-questions.js?v=sync-1" defer></script>
-  <script src="study-progress.js?v=sync-1" defer></script>
+  <script src="account-storage.js" defer></script>
+  <script src="study-progress.js?v=accounts-1" defer></script>
   <script src="study-groups.js?v=2" defer></script>
   <script src="backend-data.js" defer></script>
   <script src="backend.js?v=sync-1" defer></script>
@@ -31,7 +32,7 @@
   <script src="dsa-practice.js" defer></script>
   <script src="dsa-edge-tests.js" defer></script>
   <script src="dsa-runner.js" defer></script>
-  <script src="dsa.js?v=9" defer></script>
+  <script src="dsa.js?v=accounts-1" defer></script>
   <script src="dsa-autocomplete.js?v=5" defer></script>
   <script src="ai-study-data.js?v=lld-1" defer></script>
   <script src="ai-source-index.js?v=10" defer></script>
@@ -40,9 +41,9 @@
   <script src="lld-study.js?v=4" defer></script>
   <script src="structured-study.js?v=patterns-2" defer></script>
   <script src="ai-study.js?v=10" defer></script>
-  <script src="reading-position.js" defer></script>
-  <script src="cloud-progress.js" defer></script>
-  <script src="app.js?v=lld-1" defer></script>
+  <script src="reading-position.js?v=accounts-1" defer></script>
+  <script src="cloud-progress.js?v=accounts-1" defer></script>
+  <script src="app.js?v=accounts-1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -51,27 +52,43 @@
     <span class="sidebar-label">WORKSPACE</span>
     <nav id="nav" class="nav" aria-label="Main navigation"></nav>
     <div class="sidebar-foot">
-      <span class="local-status"><i></i> Progress saved on this device</span>
+      <span class="local-status"><i></i> Guest · progress saved on this device</span>
     </div>
   </aside>
   <div class="shell">
     <header class="topbar">
       <div id="crumb" class="crumb"><span>Workspace</span><b>/</b> Overview</div>
-      <button class="btn" type="button" id="sync-open">Sync progress</button>
+      <button class="btn" type="button" id="sync-open">Sign in</button>
       <button type="button" class="search-trigger" id="search-trigger"><span class="search-icon" aria-hidden="true">⌕</span><span>Search topics</span><kbd id="shortcut">Ctrl K</kbd></button>
     </header>
     <main id="main" tabindex="-1"></main>
   </div>
   <dialog id="sync-dialog" aria-labelledby="sync-title">
     <div class="sync-panel">
-      <header><h2 id="sync-title">Sync progress</h2><button class="close-button" id="sync-close" aria-label="Close">×</button></header>
-      <div id="sync-setup"><p>Create a private sync code on your first device, then enter it on your other devices.</p>
-        <button class="btn primary" id="sync-create">Create sync code</button>
-        <label>Existing sync code <input type="password" autocomplete="off" spellcheck="false"></label>
-        <button class="btn" id="sync-connect">Connect this device</button></div>
-      <div id="sync-device" hidden><label>Your private sync code <input id="profile-code" readonly type="password"></label>
-        <button class="btn" id="sync-copy">Copy code</button> <button class="btn" id="sync-retry">Sync now</button></div>
-      <p id="sync-status" role="status">Progress saved on this device</p>
+      <header><h2 id="sync-title">Welcome back</h2><button class="close-button" id="sync-close" aria-label="Close">×</button></header>
+      <div id="sync-setup">
+        <p>Sign in to sync your study progress across devices. You can also continue studying as a guest.</p>
+        <div class="auth-tabs" aria-label="Account action">
+          <button class="btn" type="button" id="auth-login" aria-pressed="true">Sign in</button>
+          <button class="btn" type="button" id="auth-register" aria-pressed="false">Register</button>
+        </div>
+        <form id="auth-form">
+          <label for="auth-email">Email address</label>
+          <input id="auth-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+          <label for="auth-password">Password</label>
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+          <small id="auth-password-hint" hidden>Use at least 12 characters.</small>
+          <label class="auth-check" id="auth-import" hidden><input type="checkbox" name="importGuest" checked> Include my existing guest progress from this device</label>
+          <p id="auth-error" role="alert"></p>
+          <button class="btn primary" id="auth-submit" type="submit">Sign in</button>
+        </form>
+      </div>
+      <div id="sync-device" hidden>
+        <p class="account-identity"><span>Signed in as</span><strong id="account-email"></strong></p>
+        <p>Progress syncs automatically while you are signed in.</p>
+        <div class="actions"><button class="btn primary" id="sync-retry" type="button">Sync now</button><button class="btn" id="auth-logout" type="button">Sign out</button></div>
+      </div>
+      <p id="sync-status" role="status">Guest · progress saved on this device</p>
     </div>
   </dialog>
   <dialog id="search-dialog" aria-label="Search case studies">

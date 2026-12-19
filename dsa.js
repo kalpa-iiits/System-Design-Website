@@ -8,7 +8,7 @@ let dsaSidebarCollapsed = false;
 let dsaMoveFocus = false;
 const dsaIndentWidth = 4;
 try {
-  const entries = JSON.parse(localStorage.getItem(dsaProgressKey) ?? '[]');
+  const entries = JSON.parse(accountStorage.getItem(dsaProgressKey) ?? '[]');
   for (const [id, state] of entries) {
     if (state && typeof state === 'object') dsaProgress.set(id, state);
   }
@@ -20,7 +20,7 @@ function saveDsaProgress(id, update) {
   dsaProgress.set(id, {...dsaProgress.get(id), ...update});
   for (const [field,value] of Object.entries(update)) syncField("dsa:"+id+"/"+field,value);
   try {
-    localStorage.setItem(dsaProgressKey, JSON.stringify([...dsaProgress]));
+    accountStorage.setItem(dsaProgressKey, JSON.stringify([...dsaProgress]));
     return true;
   } catch {
     return false;

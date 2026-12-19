@@ -1,23 +1,24 @@
 'use strict';
 
-const cloud = {code:'', timer:0, busy:false, again:false, pending:new Map(), snapshot:new Map()};
+const cloud = {user:null, timer:0, busy:false, again:false, pending:new Map(), snapshot:new Map(), checking:false, signingOut:false};
 try {
-  cloud.code = localStorage.getItem('atlas.syncCode') || '';
-  cloud.pending = new Map(JSON.parse(localStorage.getItem('atlas.outbox') || '[]'));
+  if (accountId) cloud.pending = new Map(JSON.parse(accountStorage.getItem('atlas.outbox') || '[]'));
 } catch {}
 function syncMessage(message) {
   document.querySelector('#sync-status').textContent = message;
   document.querySelector('.local-status').lastChild.textContent = ' ' + message;
 }
 function persistOutbox() {
-  localStorage.setItem('atlas.outbox', JSON.stringify([...cloud.pending]));
+  accountStorage.setItem('atlas.outbox', JSON.stringify([...cloud.pending]));
 }
 function syncField(key,value) {
-  if (!cloud.code) return;
+  if (!accountId) return;
   cloud.pending.set(key,[Date.now(), value]);
   try { persistOutbox(); } catch { syncMessage('Device storage full · keep this tab open'); }
-  clearTimeout(cloud.timer);
-  cloud.timer = setTimeout(() => synchronize(false), 850);
+  if (cloud.user && !cloud.signingOut) {
+    clearTimeout(cloud.timer);
+    cloud.timer = setTimeout(() => synchronize(false), 850);
+  }
 }
 function studyFields() {
   const fields = new Map();
@@ -64,28 +65,33 @@ function applyCloudField(key,value) {
     if (['code','tests','solved'].includes(attr)) dsaProgress.set(problem,{...dsaProgress.get(problem),[attr]:value});
   }
 }
-async function cloudRequest(code, payload) {
+async function accountRequest(path, payload) {
   const headers = {'Content-Type':'application/json'};
-  if (code) headers.Authorization = 'Bearer ' + code;
-  const response = await fetch('/api/progress', {method: payload ? 'POST':'GET', headers, cache:'no-store',
-    body:payload ? JSON.stringify(payload):undefined});
+  if (path === 'progress') headers['X-Atlas-Account'] = accountId;
+  const response = await fetch('/api/'+path, {method:payload ? 'POST':'GET', headers, cache:'no-store',
+    credentials:'same-origin', body:payload ? JSON.stringify(payload):undefined});
   const result = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(result.error || 'Cloud sync unavailable');
+  if (!response.ok || (path === 'auth' && !Object.hasOwn(result,'user'))) {
+    const error = new Error(result.error || 'Account service unavailable');
+    error.status = response.status;
+    throw error;
+  }
   return result;
 }
 async function synchronize(pull = true) {
-  if (!cloud.code) return;
+  if (!cloud.user || cloud.user.id !== accountId || cloud.signingOut) return;
   if (cloud.busy) { cloud.again = true; return; }
   cloud.busy = true;
   try {
-    while (cloud.pending.size) {
+    while (cloud.pending.size && cloud.user && !cloud.signingOut) {
       const batch = [...cloud.pending].slice(0,30);
-      await cloudRequest(cloud.code,{rows:batch.map(([key,row]) => [key,...row])});
+      await accountRequest('progress',{rows:batch.map(([key,row]) => [key,...row])});
       for (const [key,row] of batch) if (cloud.pending.get(key) === row) cloud.pending.delete(key);
       persistOutbox();
     }
-    if (pull) {
-      const {rows} = await cloudRequest(cloud.code);
+    if (pull && cloud.user && !cloud.signingOut) {
+      const {rows} = await accountRequest('progress');
+      if (cloud.signingOut || !cloud.user) return;
       const existing = allFields();
       let changed = false;
       for (const [key,,value] of rows) {
@@ -94,9 +100,9 @@ async function synchronize(pull = true) {
       }
       if (changed) {
         cloud.snapshot = studyFields();
-        localStorage.setItem(storageKey,JSON.stringify(progress));
-        localStorage.setItem(dsaProgressKey,JSON.stringify([...dsaProgress]));
-        localStorage.setItem('atlas.positions',JSON.stringify([...readingPositions]));
+        accountStorage.setItem(storageKey,JSON.stringify(progress));
+        accountStorage.setItem(dsaProgressKey,JSON.stringify([...dsaProgress]));
+        accountStorage.setItem('atlas.positions',JSON.stringify([...readingPositions]));
         if (!document.activeElement?.matches('textarea,input,select') && !activeReading?.dirty) {
           if (currentPage === 'topic' && !showInterviewQuestions) chapterCardIndex = savedChapterCard();
           render(...location.hash.slice(1).split('/').slice(1,3));
@@ -104,11 +110,19 @@ async function synchronize(pull = true) {
         }
       }
     }
-    syncMessage('Progress synced');
+    if (cloud.user && !cloud.signingOut) syncMessage('Progress synced');
   } catch (error) {
-    syncMessage(error.message + ' · retry sync');
-    clearTimeout(cloud.timer);
-    cloud.timer = setTimeout(() => synchronize(),30000);
+    if (cloud.signingOut) return;
+    if (error.status === 401) {
+      cloud.user = null;
+      updateAccountControls();
+      if (!cloud.checking) await verifyAccount();
+      else syncMessage('Session expired · sign in to sync');
+    } else {
+      syncMessage(error.message + ' · retry sync');
+      clearTimeout(cloud.timer);
+      cloud.timer = setTimeout(() => synchronize(),30000);
+    }
   } finally {
     cloud.busy = false;
     if (cloud.again) { cloud.again = false; synchronize(); }
@@ -118,44 +132,99 @@ function savedChapterCard() {
   const index = readingPositions.get('card:'+currentTopic.id);
   return Number.isInteger(index) && chapterCards[index] ? index : 0;
 }
+let authMode = 'login';
+function updateAccountControls() {
+  const signedIn = !!cloud.user;
+  document.querySelector('#sync-open').textContent = signedIn ? 'My account' : 'Sign in';
+  document.querySelector('#sync-setup').hidden = signedIn;
+  document.querySelector('#sync-device').hidden = !signedIn;
+  document.querySelector('#sync-title').textContent = signedIn ? 'My account' : authMode === 'register' ? 'Create account' : 'Welcome back';
+  document.querySelector('#account-email').textContent = cloud.user?.email || '';
+}
+async function verifyAccount() {
+  if (cloud.checking || cloud.signingOut) return;
+  cloud.checking = true;
+  try {
+    const {user} = await accountRequest('auth');
+    if (cloud.signingOut) return;
+    if (switchAccount(user)) return;
+    cloud.user = user;
+    updateAccountControls();
+    if (user) {
+      // Only registration's explicit opt-in seeds guest progress. Existing remote fields win.
+      if (accountStorage.getItem('atlas.importGuest')) {
+        for (const [key,value] of allFields()) if (!cloud.pending.has(key)) cloud.pending.set(key,[0,value]);
+        persistOutbox();
+        accountStorage.removeItem('atlas.importGuest');
+      }
+      await synchronize();
+    } else syncMessage('Guest · progress saved on this device');
+  } catch {
+    cloud.user = null;
+    updateAccountControls();
+    syncMessage(accountId ? 'Offline · account progress saved locally' : 'Guest · progress saved locally');
+  } finally {cloud.checking = false;}
+}
+function setAuthMode(mode) {
+  authMode = mode;
+  const register = mode === 'register';
+  document.querySelector('#auth-login').setAttribute('aria-pressed',String(!register));
+  document.querySelector('#auth-register').setAttribute('aria-pressed',String(register));
+  document.querySelector('#auth-submit').textContent = register ? 'Create account' : 'Sign in';
+  const password = document.querySelector('#auth-password');
+  password.autocomplete = register ? 'new-password' : 'current-password';
+  password.minLength = register ? 12 : 1;
+  password.value = '';
+  document.querySelector('#auth-import').hidden = !register;
+  document.querySelector('#auth-password-hint').hidden = !register;
+  document.querySelector('#auth-error').textContent = '';
+  updateAccountControls();
+}
 function setupCloud() {
   cloud.snapshot = studyFields();
   const dialog = document.querySelector('#sync-dialog');
-  const codeInput = dialog.querySelector('input');
-  function updateControls() {
-    dialog.querySelector('#sync-setup').hidden = !!cloud.code;
-    dialog.querySelector('#sync-device').hidden = !cloud.code;
-    if (cloud.code) dialog.querySelector('#profile-code').value = cloud.code;
-  }
-  document.querySelector('#sync-open').onclick = () => {updateControls();dialog.showModal();};
+  const form = document.querySelector('#auth-form');
+  const error = document.querySelector('#auth-error');
+  document.querySelector('#sync-open').onclick = () => {updateAccountControls();dialog.showModal();};
   document.querySelector('#sync-close').onclick = () => dialog.close();
   document.querySelector('#sync-retry').onclick = () => synchronize();
-  async function connect(create) {
-    const buttons = [...dialog.querySelectorAll('#sync-setup button')];
-    buttons.forEach(btn => btn.disabled = true);
+  document.querySelector('#auth-login').onclick = () => setAuthMode('login');
+  document.querySelector('#auth-register').onclick = () => setAuthMode('register');
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (cloud.checking || cloud.signingOut) {error.textContent = 'Checking your session. Try again in a moment.';return;}
+    const controls = [...form.elements, document.querySelector('#auth-login'), document.querySelector('#auth-register')];
+    controls.forEach(control => control.disabled = true);
+    error.textContent = '';
     try {
-      const code = create ? (await cloudRequest('',{create:true})).code : codeInput.value.trim();
-      const {rows} = await cloudRequest(code);
-      const remote = new Set(rows.map(row => row[0]));
-      cloud.code = code;
-      localStorage.setItem('atlas.syncCode',code);
-      for (const [key,v] of allFields()) if (!remote.has(key)) cloud.pending.set(key,[0,v]);
-      persistOutbox();
-      codeInput.value = '';
-      updateControls();
+      rememberReading();
+      const {user} = await accountRequest('auth',{action:authMode,email:form.email.value,password:form.password.value});
+      if (switchAccount(user,authMode === 'register' && form.importGuest.checked)) return;
+      cloud.user = user;
+      form.reset();
+      updateAccountControls();
       await synchronize();
-    } catch (err) {syncMessage(err.message);}
-    finally {buttons.forEach(btn => btn.disabled = false);}
-  }
-  document.querySelector('#sync-create').onclick = () => connect(true);
-  document.querySelector('#sync-connect').onclick = () => connect(false);
-  document.querySelector('#sync-copy').onclick = async () => {
-    try { await navigator.clipboard.writeText(cloud.code); dialog.querySelector('#sync-status').textContent = 'Sync code copied'; }
-    catch { const input = dialog.querySelector('#profile-code'); input.type = 'text'; input.select(); }
+    } catch (err) {error.textContent = err.message;}
+    finally {controls.forEach(control => control.disabled = false);}
   };
-  dialog.addEventListener('close', () => { dialog.querySelector('#profile-code').type = 'password'; });
-  updateControls();
-  window.addEventListener('online',() => synchronize());
-  window.addEventListener('focus',() => synchronize());
-  if (cloud.code) synchronize();
+  document.querySelector('#auth-logout').onclick = async () => {
+    rememberReading();
+    cloud.signingOut = true;
+    clearTimeout(cloud.timer);
+    const button = document.querySelector('#auth-logout');
+    button.disabled = true;
+    try {
+      await accountRequest('auth',{action:'logout'});
+      cloud.user = null;
+      switchAccount(null);
+    } catch (err) {syncMessage(err.message + ' · could not sign out');}
+    finally {cloud.signingOut = false;button.disabled = false;}
+  };
+  dialog.addEventListener('close', () => {document.querySelector('#auth-password').value = '';error.textContent = '';});
+  setAuthMode('login');
+  syncMessage(accountId ? 'Checking account…' : 'Guest · progress saved on this device');
+  window.addEventListener('online',verifyAccount);
+  window.addEventListener('focus',verifyAccount);
+  // No progress request is made until the server confirms the session.
+  verifyAccount();
 }

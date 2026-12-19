@@ -1,6 +1,4 @@
-const { createHash, randomBytes } = require('node:crypto');
-
-const digest = value => createHash('sha256').update(value).digest('hex');
+const {database,sessionUser,sameOrigin,profileKey} = require('../server/accounts');
 const update = `
 if redis.call('HEXISTS',KEYS[1],'created') == 0 then return 0 end
 for i=1,#ARGV,2 do
@@ -30,31 +28,17 @@ function validField(key, value) {
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'private, no-store');
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) return res.status(503).json({error: 'Cloud database setup is pending.'});
-  async function redis(...command) {
-    const reply = await fetch(url, {method: 'POST', headers: {Authorization: 'Bearer ' + token, 'Content-Type': 'application/json'}, body: JSON.stringify(command)});
-    const data = await reply.json();
-    if (!reply.ok || data.error) throw new Error('Database unavailable');
-    return data.result;
-  }
+  if (!['GET','POST'].includes(req.method)) return res.status(405).end();
+  if (req.method === 'POST' && !sameOrigin(req)) return res.status(403).json({error:'Request not allowed.'});
   try {
-    if (req.method === 'POST' && req.body?.create === true) {
-      const ip = req.headers['x-vercel-forwarded-for'] || req.socket.remoteAddress || '';
-      const limit = 'atlas:create:' + digest(String(ip)) + ':' + Math.floor(Date.now()/3600000);
-      if (await redis('INCR', limit) === 1) await redis('EXPIRE', limit, 7200);
-      else if (Number(await redis('GET', limit)) > 10) return res.status(429).json({error:'Try again later.'});
-      const code = randomBytes(24).toString('base64url');
-      await redis('HSET', 'atlas:' + digest(code), 'created', Date.now());
-      return res.status(201).json({code});
-    }
-    const code = /^Bearer ([A-Za-z0-9_-]{32})$/.exec(req.headers.authorization || '')?.[1];
-    if (!code) return res.status(401).json({error:'Enter a valid sync code.'});
-    const profile = 'atlas:' + digest(code);
+    const redis = database();
+    const user = await sessionUser(req,redis);
+    if (!user || req.headers['x-atlas-account'] !== user.id)
+      return res.status(401).json({error:'Sign in to sync progress.'});
+    const profile = profileKey(user.id);
     if (req.method === 'GET') {
       const pairs = await redis('HGETALL', profile);
-      if (!pairs.length) return res.status(404).json({error:'Sync code was not found.'});
+      if (!pairs.length) return res.status(404).json({error:'Account progress was not found.'});
       const rows = [];
       for (let i=0; i<pairs.length; i+=2) {
         if (pairs[i] !== 'created') rows.push([pairs[i], ...JSON.parse(pairs[i+1])]);
@@ -67,7 +51,7 @@ module.exports = async function handler(req, res) {
       !Array.isArray(row) || row.length !== 3 || !validField(row[0],row[2]) ||
       !Number.isSafeInteger(row[1]) || row[1] < 0 || row[1] > Date.now()+300000)) return res.status(400).json({error:'Invalid progress update.'});
     const ok = await redis('EVAL',update,1,profile,...rows.flatMap(([key,time,value]) => [key,JSON.stringify([time,value])]));
-    return ok ? res.json({saved:true}) : res.status(404).json({error:'Sync code was not found.'});
+    return ok ? res.json({saved:true}) : res.status(404).json({error:'Account progress was not found.'});
   } catch {
     return res.status(503).json({error:'Cloud sync is temporarily unavailable.'});
   }

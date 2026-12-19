@@ -16,7 +16,7 @@ const questionsPerTopic = interviewQuestionGroups(topics[0]).reduce((count, [, q
 
 const progress = { reviewed: [], saved: [], revisit: [], best: null, last: null, interview: {}, readInterview: {}, chapterReviews: {} };
 try {
-  const cached = JSON.parse(localStorage.getItem(storageKey));
+  const cached = JSON.parse(accountStorage.getItem(storageKey));
   if (cached) {
     for (const field of ['reviewed', 'saved', 'revisit']) {
       if (Array.isArray(cached[field])) progress[field] = topics.filter(t => cached[field].includes(t.id)).map(t => t.id);
@@ -28,6 +28,10 @@ try {
     }
     if (Number.isFinite(cached.best)) progress.best = cached.best;
     if (topics.some(t => t.id === cached.last)) progress.last = cached.last;
+    for (const [key, read] of Object.entries(cached.readInterview ?? {})) {
+      const match = /^(\d+)\/(\d+)$/.exec(key);
+      if (read && match && topics[Number(match[1])-1] && Number(match[2]) >= 1 && Number(match[2]) <= questionsPerTopic) progress.readInterview[key] = true;
+    }
     for (const [key, result] of Object.entries(cached.interview ?? {})) {
       const match = /^(\d+)\/(\d+)$/.exec(key);
       if (match && topics[Number(match[1]) - 1] && Number(match[2]) >= 1 && Number(match[2]) <= questionsPerTopic
@@ -61,7 +65,7 @@ let labValues = {};
 function saveProgress() {
   queueStudyChanges();
   try {
-    localStorage.setItem(storageKey, JSON.stringify(progress));
+    accountStorage.setItem(storageKey, JSON.stringify(progress));
   } catch {
     document.querySelector('.local-status').lastChild.textContent = ' Progress available this session';
   }

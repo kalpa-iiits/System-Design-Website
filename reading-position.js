@@ -2,14 +2,14 @@
 
 const readingPositions = new Map();
 try {
-  for (const [key, value] of JSON.parse(localStorage.getItem('atlas.positions') || '[]')) readingPositions.set(key, value);
+  for (const [key, value] of JSON.parse(accountStorage.getItem('atlas.positions') || '[]')) readingPositions.set(key, value);
 } catch { /* Fresh session. */ }
 let activeReading = null;
 let positionTimer;
 let positionObserver;
 function storePosition(key, value) {
   readingPositions.set(key, value);
-  try { localStorage.setItem('atlas.positions', JSON.stringify([...readingPositions])); } catch {}
+  try { accountStorage.setItem('atlas.positions', JSON.stringify([...readingPositions])); } catch {}
   syncField(key, value);
 }
 

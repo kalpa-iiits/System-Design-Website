@@ -29,9 +29,11 @@ python3 -m http.server 8000
 
 Open [http://localhost:8000](http://localhost:8000). The diagram images and generated study content are included. The study pages run without a build step. You can also open `index.html` directly in a browser.
 
-Lessons remember your chapter card, reading position, and expanded answers. To share progress across devices, choose **Sync progress → Create sync code** on the device with your study history. Copy that private code and use **Connect this device** on your other devices. Anyone with the code can read and update your study profile. Keep a copy for recovery.
+Lessons remember your chapter card, reading position, and expanded answers. You can study without signing in; guest progress remains on that browser. Choose **Sign in → Register** to create an email/password account and optionally include your guest progress. Sign in to the same account on other devices to sync your progress automatically. Sign out to return to a separate guest workspace. The former sync-code cloud profiles are no longer accessible through the app; create your account on the device containing your existing progress to import its local copy.
 
-The hosted sync API stores reading positions, reviews, bookmarks, interview results and DSA drafts in Redis. Your browser keeps an offline copy and queues pending changes. A standalone static server supports device-local progress. For cloud sync, deploy the included `api/progress.js` function on Vercel and connect an Upstash Redis database with `KV_REST_API_URL` and `KV_REST_API_TOKEN` set on the server.
+The hosted account and sync APIs store password hashes, sessions, reading positions, reviews, bookmarks, interview results and DSA drafts in Redis. Passwords use scrypt with a random salt, and sessions use secure HTTP-only cookies (30-day expiry). The browser keeps separate offline copies and queues pending account changes. A standalone static server supports guest progress only. For authentication and cloud sync, deploy the included `api/auth.js` and `api/progress.js` functions on Vercel with an Upstash Redis database and `KV_REST_API_URL` and `KV_REST_API_TOKEN` set on the server. Email verification and password recovery are not yet implemented.
+
+Run account API and storage tests with `node --test tests/accounts.test.js`.
 
 The DSA editor downloads its Python runtime the first time you run tests. That download requires an internet connection.
 
