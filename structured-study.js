@@ -110,7 +110,9 @@ function structuredStudyBody(card, source) {
     return '<p>' + backendInline(value) + '</p>';
   }).join('');
   const reference = card.reference ? `<p><a class="text-link" href="${plainText(card.reference)}" target="_blank" rel="noopener">MCP specification ↗</a></p>` : '';
-  return body + reference;
+  const classDiagram = source.id === 'lld-interview'
+    ? `<request-walkthrough data-lld="${plainText(card.title)}" data-level="3"></request-walkthrough>` : '';
+  return body + reference + classDiagram;
 }
 
 function structuredStudyCard(topic, source, index) {

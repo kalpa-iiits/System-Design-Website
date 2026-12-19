@@ -60,7 +60,11 @@ class RequestWalkthrough extends HTMLElement {
   connectedCallback() {
     if (this.diagram) return;
     let file, source, title, alt;
-    if (this.dataset.figure) {
+    if (this.dataset.lld) {
+      this.diagram = lldClassDiagram(this.dataset.lld);
+      file = 'lld-' + this.dataset.lld.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      title = this.diagram.title;
+    } else if (this.dataset.figure) {
       const definition = mcpDiagrams[this.dataset.figure];
       this.alternatives = definition?.alternatives;
       this.variant = Number(this.dataset.variant ?? 0);
@@ -92,7 +96,7 @@ class RequestWalkthrough extends HTMLElement {
     this.innerHTML = `<section class="walkthrough" aria-label="${plainText(this.topic ? this.topic.title + ' architecture diagram' : title)}">
       <div class="walkthrough-heading">
         <${headingTag}>${plainText(title)}</${headingTag}>
-        <p>${this.diagram.reference ? 'Click an entry or use Next to review each one.' : 'Click a component or use Next to follow the selected path.'}</p>
+        <p>${this.dataset.lld ? 'Click a class to inspect its role, or use Next to trace the request.' : this.diagram.reference ? 'Click an entry or use Next to review each one.' : 'Click a component or use Next to follow the selected path.'}</p>
       </div>
       ${this.alternatives?.length > 1 ? `<div class="walkthrough-scenarios" role="group" aria-label="Diagram paths">
         ${this.alternatives.map(({name},i) => `<button type="button" class="filter" data-variant="${i}" aria-pressed="${i === this.variant}">${plainText(name)}</button>`).join('')}
@@ -109,7 +113,7 @@ class RequestWalkthrough extends HTMLElement {
         </div>
         ${source ? `<a class="text-link" href="${source}" target="_blank" rel="noopener">Original image ↗</a>` : ''}
       </div>
-      <div class="diagram-viewport" data-diagram-view="read" role="group" tabindex="0" aria-label="Scrollable architecture diagram">
+      <div class="diagram-viewport" data-diagram-view="read" role="group" tabindex="0" aria-label="${this.dataset.lld ? 'Scrollable class diagram' : 'Scrollable architecture diagram'}">
         <div class="diagram-image${canvas ? ' walkthrough-canvas' : ''}" style="--diagram-fit:${width < height ? '420px' : '100%'};--diagram-read-width:${this.readableWidth}px;${canvas ? `aspect-ratio:${width}/${height}` : ''}">
           ${canvas ? walkthroughCanvas(canvas,width,height,file.replace('.webp','')) :
             `<img src="${source}" alt="${plainText(alt)}" width="${width}" height="${height}" loading="lazy" decoding="async">`}
