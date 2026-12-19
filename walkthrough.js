@@ -34,6 +34,28 @@ function diagramAccent(name) {
   return 'blue';
 }
 
+function walkthroughBox([x,y,w,h], width, height) {
+  return `left:${x/width*100}%;top:${y/height*100}%;width:${w/width*100}%;height:${h/height*100}%`;
+}
+
+function walkthroughCanvas(canvas, width, height, id) {
+  const {edges, group, footer} = canvas;
+  const accents = [...new Set(edges.map(edge => edge.accent))];
+  return `<svg class="walkthrough-connections" viewBox="0 0 ${width} ${height}" aria-hidden="true">
+      <defs>${accents.map(accent => `<marker id="${id}-${accent}" viewBox="0 0 8 8" refX="7" refY="4"
+        markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M0 0 8 4 0 8Z" fill="var(--${accent})"/>
+      </marker>`).join('')}</defs>
+      ${edges.map(({from,to,points,accent,both}) => `<polyline data-walk-edge="${from} ${to}" points="${points}"
+        stroke="var(--${accent})" marker-end="url(#${id}-${accent})"
+        ${both ? `marker-start="url(#${id}-${accent})"` : ''}/>`).join('')}
+    </svg>
+    ${group ? `<div class="walkthrough-node-group" style="${walkthroughBox(group.box,width,height)}">${plainText(group.label)}</div>` : ''}
+    ${edges.filter(edge => edge.label).map(({label,labelAt:[x,y]}) => `<span class="walkthrough-transport"
+      style="left:${x/width*100}%;top:${y/height*100}%">${plainText(label)}</span>`).join('')}
+    ${footer ? `<p class="walkthrough-protocol">${plainText(footer)}</p>` : ''}`;
+}
+
 class RequestWalkthrough extends HTMLElement {
   connectedCallback() {
     if (this.diagram) return;
@@ -56,7 +78,7 @@ class RequestWalkthrough extends HTMLElement {
       title = 'Architecture diagram';
       alt = `${this.topic.title} architecture diagram from PDF page ${page}`;
     }
-    const {size:[width,height], components, routes} = this.diagram;
+    const {size:[width,height], components, routes, canvas} = this.diagram;
     this.routes = routes;
     this.pathIndex = 0;
     this.stepIndex = 0;
@@ -83,11 +105,15 @@ class RequestWalkthrough extends HTMLElement {
         <a class="text-link" href="${source}" target="_blank" rel="noopener">Original image ↗</a>
       </div>
       <div class="diagram-viewport" data-diagram-view="read" role="group" tabindex="0" aria-label="Scrollable architecture diagram">
-        <div class="diagram-image" style="--diagram-fit:${width < height ? '420px' : '100%'};--diagram-read-width:${this.readableWidth}px">
-          <img src="${source}" alt="${plainText(alt)}" width="${width}" height="${height}" loading="lazy" decoding="async">
-          ${components.map(([x,y,w,h,name],index) => `<button type="button" class="diagram-hotspot" data-walk-step="${index}" data-accent="${diagramAccent(name)}"
-            style="left:${x/width*100}%;top:${y/height*100}%;width:${w/width*100}%;height:${h/height*100}%"
-            aria-label="${plainText(name)}" title="${plainText(name)}"></button>`).join('')}
+        <div class="diagram-image${canvas ? ' walkthrough-canvas' : ''}" style="--diagram-fit:${width < height ? '420px' : '100%'};--diagram-read-width:${this.readableWidth}px;${canvas ? `aspect-ratio:${width}/${height}` : ''}">
+          ${canvas ? walkthroughCanvas(canvas,width,height,file.replace('.webp','')) :
+            `<img src="${source}" alt="${plainText(alt)}" width="${width}" height="${height}" loading="lazy" decoding="async">`}
+          ${components.map(([x,y,w,h,name],index) => {
+            const node = canvas?.nodes[index];
+            return `<button type="button" class="diagram-hotspot${node ? ' walkthrough-node' : ''}" data-walk-step="${index}" data-accent="${node?.accent ?? diagramAccent(name)}"
+              style="${walkthroughBox([x,y,w,h],width,height)}" aria-label="${plainText(name)}" title="${plainText(name)}">${node ?
+                `<span>${plainText(name)}</span>${node.detail ? `<small>${plainText(node.detail)}</small>` : ''}` : ''}</button>`;
+          }).join('')}
         </div>
       </div>
       <div class="walkthrough-inspector">
@@ -111,6 +137,7 @@ class RequestWalkthrough extends HTMLElement {
     this.fitControl = this.querySelector('[data-walk-zoom="fit"]');
     this.readControl = this.querySelector('[data-walk-zoom="read"]');
     this.nodes = [...this.querySelectorAll('[data-walk-step]')];
+    this.edges = [...this.querySelectorAll('[data-walk-edge]')];
     this.pathButtons = [...this.querySelectorAll('[data-walk-path]')];
     this.previous = this.querySelector('[data-walk-control="previous"]');
     this.next = this.querySelector('[data-walk-control="next"]');
@@ -170,7 +197,12 @@ class RequestWalkthrough extends HTMLElement {
     this.component.textContent = name;
     this.explanation.hidden = !explanation;
     this.explanation.textContent = explanation;
-    const nextComponent = inPath ? this.diagram.components[this.steps[this.stepIndex + 1]] : undefined;
+    const nextIndex = inPath ? this.steps[this.stepIndex + 1] : undefined;
+    this.edges.forEach(edge => {
+      const [from, to] = edge.dataset.walkEdge.split(' ').map(Number);
+      edge.toggleAttribute('data-next', (from === index && to === nextIndex) || (to === index && from === nextIndex));
+    });
+    const nextComponent = this.diagram.components[nextIndex];
     this.handoff.hidden = !nextComponent;
     this.handoff.textContent = nextComponent ? `Next → ${nextComponent[4]}` : '';
     this.previous.setAttribute('aria-disabled', String(inPath && this.stepIndex === 0));

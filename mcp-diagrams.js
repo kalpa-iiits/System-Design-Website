@@ -134,3 +134,76 @@ const mcpDiagrams = {
     ['Local animation server', [0, 1, 2, 5, 2, 1, 0]]
   ])
 };
+
+// These layouts use live labels and nodes while the original image stays available.
+function mcpSiteDiagram(file, size, nodes, edges, decoration = {}) {
+  const diagram = mcpDiagrams[file];
+  const labels = nodes.map((node, i) => node.label ?? diagram.components[i].slice(4));
+  mcpDiagrams[file] = {
+    ...diagram,
+    title: decoration.title ?? diagram.title,
+    routes: decoration.routes ?? diagram.routes,
+    size,
+    components: nodes.map((node, i) => [...node.box, ...labels[i]]),
+    canvas: {nodes, edges, ...decoration}
+  };
+}
+
+mcpSiteDiagram('figure-038.webp', [800, 320], [
+  {box:[34,128,150,64], accent:'blue'},
+  {box:[262,128,222,64], accent:'violet', detail:'Universal adapter'},
+  {box:[602,28,162,64], accent:'mint', detail:'Code repositories'},
+  {box:[602,128,162,64], accent:'blue', detail:'Email'},
+  {box:[602,228,162,64], accent:'violet', detail:'Current information'}
+], [
+  {from:0,to:1,points:'184,160 262,160',accent:'blue',both:true},
+  {from:1,to:2,points:'484,160 546,160 546,60 602,60',accent:'mint',both:true},
+  {from:1,to:3,points:'484,160 602,160',accent:'blue',both:true},
+  {from:1,to:4,points:'484,160 546,160 546,260 602,260',accent:'violet',both:true}
+]);
+
+mcpSiteDiagram('figure-201.webp', [800, 310], [
+  {box:[26,126,126,58], accent:'blue'},
+  {box:[272,49,242,55], accent:'violet', detail:'Application and permissions'},
+  {box:[273,130,240,55], accent:'blue', detail:'Interprets the request'},
+  {box:[273,212,240,55], accent:'violet', detail:'Sends protocol messages'},
+  {box:[620,209,154,61], accent:'mint', detail:'Runs the tool'}
+], [
+  {from:0,to:1,points:'152,155 212,155 212,77 272,77',accent:'blue',both:true},
+  {from:1,to:2,points:'393,104 393,130',accent:'violet',both:true},
+  {from:2,to:3,points:'393,185 393,212',accent:'violet',both:true},
+  {from:3,to:4,points:'513,240 620,240',accent:'mint',both:true}
+], {group:{box:[244,25,298,264],label:''}});
+
+mcpSiteDiagram('figure-226.webp', [800, 236], [
+  {box:[312,20,176,60], accent:'blue'},
+  {box:[48,150,180,62], accent:'mint', detail:'Perform an action'},
+  {box:[310,150,180,62], accent:'blue', detail:'Read structured data'},
+  {box:[572,150,180,62], accent:'violet', detail:'Use a prompt template'}
+], [
+  {from:0,to:1,points:'400,80 400,114 138,114 138,150',accent:'mint'},
+  {from:0,to:2,points:'400,80 400,150',accent:'blue'},
+  {from:0,to:3,points:'400,80 400,114 662,114 662,150',accent:'violet'}
+]);
+
+mcpSiteDiagram('figure-280.webp', [840, 390], [
+  {box:[65,72,154,56],accent:'blue',label:['Client 1','The host uses a dedicated MCP client to communicate with the local server.']},
+  {box:[343,72,154,56],accent:'violet',label:['Client 2','The host uses a separate client for this remote server.']},
+  {box:[621,72,154,56],accent:'violet',label:['Client 3','The host uses another dedicated client for the second remote server.']},
+  {box:[30,231,224,104],accent:'mint',label:['Server 1 (Local)','The local server exposes tools, resources, and prompts over stdio.'],detail:'Tools · Resource · Prompts'},
+  {box:[308,231,224,104],accent:'blue',label:['Server 2 (Remote)','The first remote server exposes tools, resources, and prompts over HTTP + SSE in the source diagram.'],detail:'Tools · Resource · Prompts'},
+  {box:[586,231,224,104],accent:'violet',label:['Server 3 (Remote)','The second remote server exposes its own tools, resources, and prompts over HTTP + SSE in the source diagram.'],detail:'Tools · Resource · Prompts'}
+], [
+  {from:0,to:3,points:'142,128 142,231',accent:'mint',both:true,label:'STDIO',labelAt:[152,180]},
+  {from:1,to:4,points:'420,128 420,231',accent:'blue',both:true,label:'HTTP + SSE',labelAt:[430,180]},
+  {from:2,to:5,points:'698,128 698,231',accent:'violet',both:true,label:'HTTP + SSE',labelAt:[708,180]}
+], {
+  title:'MCP architecture',
+  group:{box:[24,18,792,130],label:'Host (AI Chatbot)'},
+  footer:'All using JSON-RPC 2.0 data format',
+  routes:[
+    ['Local server', [0,3,0]],
+    ['Remote server 2', [1,4,1]],
+    ['Remote server 3', [2,5,2]]
+  ]
+});
