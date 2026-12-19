@@ -156,8 +156,16 @@ function render(id, page) {
   if (!id && resetSections.includes(currentPage)) {
     const label = navigation.find(([key]) => key === currentPage)[1];
     const title = main.querySelector('h1');
-    title.insertAdjacentHTML('afterend', '<button type="button" class="btn reset-section">Reset ' + plainText(label) + ' progress</button>');
-    title.nextElementSibling.onclick = () => {
+    const header = title.closest('.dsa-catalog-header,.topic-list-heading,.backend-page-heading') || title.closest('.page-heading') || title.parentElement;
+    header.classList.add('section-with-reset');
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = 'reset-section';
+    control.title = 'Reset ' + label + ' progress';
+    control.setAttribute('aria-label', control.title);
+    control.innerHTML = '<span aria-hidden="true">↺</span>';
+    header.append(control);
+    control.onclick = () => {
       const kept = currentPage === 'dsa' ? ' Your code and custom tests will be kept.' : currentPage === 'topics' ? ' Your bookmarks will be kept.' : '';
       if (!window.confirm('Reset all ' + label + ' progress and reading positions?' + kept + ' This cannot be undone.')) return;
       resetSectionProgress(currentPage);
