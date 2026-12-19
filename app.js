@@ -260,15 +260,17 @@ function chapterDeck(topic) {
   const card = chapterCards[chapterCardIndex];
   return `<div class="chapter-card-heading">
       <h2 id="chapter-card-title">${plainText(card.title)}</h2>
-      <div class="chapter-heading-tools"><label class="chapter-jump"><select id="chapter-jump" aria-label="Jump to section">
-        <option value="" selected disabled>Jump to section</option>${chapterJumpOptions(chapterCards)}
-      </select></label></div>
+      <div class="chapter-heading-tools">
+        <label class="chapter-jump"><select id="chapter-jump" aria-label="Jump to section">
+          <option value="" selected disabled>Jump to section</option>${chapterJumpOptions(chapterCards)}
+        </select></label>
+        <nav class="chapter-card-nav" aria-label="Read chapter in order">
+          <button type="button" class="btn" data-action="chapter-step" data-value="-1" aria-label="Previous card" aria-disabled="${chapterCardIndex === 0}" title="Previous card">←</button>
+          <span role="status">Card ${chapterCardIndex + 1} of ${chapterCards.length}</span>
+          <button type="button" class="btn primary" data-action="chapter-step" data-value="1" aria-label="Next card" aria-disabled="${chapterCardIndex === chapterCards.length - 1}" title="Next card">→</button>
+        </nav>
+      </div>
     </div>
-    <nav class="chapter-card-nav" aria-label="Read chapter in order">
-      <button type="button" class="btn" data-action="chapter-step" data-value="-1" aria-disabled="${chapterCardIndex === 0}">← Previous card</button>
-      <span role="status">Card ${chapterCardIndex + 1} of ${chapterCards.length}</span>
-      <button type="button" class="btn primary" data-action="chapter-step" data-value="1" aria-disabled="${chapterCardIndex === chapterCards.length - 1}">Next card →</button>
-    </nav>
     <div class="chapter-fragment" role="region" aria-labelledby="chapter-card-title" tabindex="0">${chapterCardPanel(topic,card)}</div>`;
 }
 
@@ -293,12 +295,12 @@ function detail() {
       <div class="revision-title">
         <span class="icon-tile" aria-hidden="true">${t.icon}</span>
         <div><h1>${t.title}</h1><p>${t.pattern} · Topic ${t.id} of ${topics.length}</p></div>
-        ${bookmark(t)}
       </div>
       <nav class="topic-view-tabs" aria-label="Topic views">
         <a href="#topic/${t.id}" ${showInterviewQuestions ? '' : 'aria-current="page"'}>Chapter cards</a>
         <a href="#topic/${t.id}/questions" ${showInterviewQuestions ? 'aria-current="page"' : ''}>Interview questions</a>
       </nav>
+      ${bookmark(t)}
     </header>
     ${showInterviewQuestions ? interviewQuestionsView(t)
       : `<section class="revision-panel-cards" id="revision-panel-cards" aria-label="Chapter cards" tabindex="0">${chapterDeck(t)}</section>`}
