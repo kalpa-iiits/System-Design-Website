@@ -70,7 +70,7 @@ class FakeGateway:
 checkout = Checkout(FakeGateway())
 print(checkout.pay(1200), checkout.pay(6000))`, 'approved declined'],
   ].flatMap(([title, explanation, code, output]) => [
-    ['heading', title], ['paragraph', explanation], ['code', code], ['output', output],
+    ['heading', title], ['paragraph', explanation], ['code', code], ['output', output], ['pattern-diagram', title],
   ]);
 
   const lessons = [

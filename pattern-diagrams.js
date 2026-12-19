@@ -3,6 +3,43 @@
 // Nodes describe the objects and callables in the snippet. A trace can revisit
 // a node with a different explanation as the example's state changes.
 const patternDiagrams = {
+  'S · Single Responsibility': [
+    [['print','print(receipt(...))'],['total_cents','total_cents(items)',0,'evaluates'],['receipt','receipt(total)',0,'evaluates']],
+    [[1,'Evaluate the innermost call first. The two units at 250 cents contribute 500; the one unit at 100 contributes 100.'],
+     [1,'sum returns 600. Pricing returns a number without formatting the receipt.'],
+     [2,'Receive 600 and format the string “Amount due: 600 cents”. This function owns the wording.'],
+     [0,'Print the formatted receipt: Amount due: 600 cents.']]],
+  'O · Open/Closed': [
+    [['amount_due','amount_due(subtotal, pricing_rule)'],['regular','regular(cents)',0,'calls'],['member','member(cents)',0,'calls']],
+    [[0,'Evaluate the first argument to print by passing 2000 and regular into amount_due.'],
+     [1,'regular returns all 2000 cents. amount_due passes that result back.'],
+     [0,'Evaluate the second argument using the same amount_due function and subtotal, this time with member.'],
+     [2,'member computes 2000 × 90 // 100 = 1800 cents.'],
+     [0,'Return the second result. The outer print displays 2000 1800.']]],
+  'L · Liskov Substitution': [
+    [['check_contract','check_contract(policy)'],['FullPrice','quote(cents)',0,'tests'],['Coupon','quote(cents)',1,'subclass']],
+    [[0,'The first loop iteration passes a FullPrice instance into the shared contract check.'],
+     [1,'For inputs 0, 300 and 1000, quote returns 0, 300 and 1000. All are within the allowed range.'],
+     [1,'After the assertions pass, the outer loop calls quote(300) again and prints 300.'],
+     [0,'The second iteration supplies Coupon to the very same assertions.'],
+     [2,'Its override subtracts 500 with a floor of zero. The three results are 0, 0 and 500. Each satisfies the contract.'],
+     [2,'The final quote(300) returns 0, producing the second output line.']]],
+  'I · Interface Segregation': [
+    [['receipt_status','receipt_status(reader, payment_id)'],['StatusReader','status(payment_id)',0,'requires'],['ReceiptArchive','status(payment_id)',1,'satisfies']],
+    [[2,'Construct the archive with the record p42 → paid.'],
+     [0,'Pass that archive and p42 to receipt_status.'],
+     [1,'The reader annotation describes the one required operation: status. Python does not call the protocol stub.'],
+     [2,'reader.status dispatches to ReceiptArchive.status, which looks up p42 and returns paid.'],
+     [0,'Return the lookup result to print. The screen displays paid.']]],
+  'D · Dependency Inversion': [
+    [['Checkout','pay(cents)'],['PaymentPort','authorize(cents)',0,'requires'],['FakeGateway','authorize(cents)',1,'satisfies']],
+    [[2,'Create the fake gateway and pass it into Checkout.'],
+     [0,'Checkout stores the supplied object. The first pay call receives 1200 cents.'],
+     [1,'pay calls the authorize operation defined by its port. The annotation describes the contract; the concrete gateway executes it.'],
+     [2,'1200 is at or below the fake’s 5000-cent limit, so authorize returns approved.'],
+     [0,'The second pay call delegates 6000 cents to the same gateway.'],
+     [2,'6000 exceeds the limit, so authorize returns declined. The outer print displays approved declined.']]],
+
   'Factory Method': [
     [['Exporter','export(cells)'],['CsvExporter','make_writer()',0,'subclass'],['CsvWriter','render(cells)',1,'creates']],
     [[1,'Construct CsvExporter and call its inherited export method with two cells.'],[0,'export calls self.make_writer(). Python resolves that method on the concrete exporter.'],[1,'make_writer returns a new CsvWriter.'],[2,'render passes the cells to csv.writer. The comma inside the second value makes the writer quote it.'],[0,'Return the rendered row to print: tea,"hot, black".']]],
