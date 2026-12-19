@@ -103,6 +103,7 @@ print(checkout.pay(1200), checkout.pay(6000))`, 'approved declined'],
       return [name, when, example, check, [['code', code], ['output', output], ['pattern-diagram', name]]];
     })]);
   }
+  lessons.push(['LLD foundations in practice', lldFoundationLessons]);
   function patternLinks(names) {
     return [['study-links', names.map(name => ({title:name, href:patternRoutes.get(name)}))]];
   }
