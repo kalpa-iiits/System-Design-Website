@@ -335,12 +335,17 @@ main[data-view="topics"]>.filters .filter{flex:none}
 .revision-title .icon-tile{width:32px;height:32px;font-size:var(--type-subheading)}
 .revision-title h1{margin:0;font-size:var(--type-section);overflow-wrap:anywhere}
 .revision-title p{margin:1px 0 0;color:var(--muted);font-size:var(--type-caption);line-height:var(--leading-control)}
-.revision-header .bookmark{grid-column:-2;grid-row:1;padding:4px 7px;border:1px solid var(--border)}
+.revision-header-tools{grid-column:-2;grid-row:1;display:flex;align-items:center;gap:5px}
+.revision-header-tools :is(.btn,.bookmark){
+  display:grid;place-items:center;min-width:30px;min-height:30px;padding:0 4px;border:1px solid var(--border)
+}
 .revision-footer{
   display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--border);
-  padding:8px clamp(11px,2.4vw,24px)
+  padding:3px clamp(11px,2vw,18px)
 }
-.revision-footer .btn{white-space:nowrap;padding:6px 10px;min-height:34px}
+.revision-adjacent{display:flex;gap:5px}
+.revision-footer .btn{white-space:nowrap;padding:2px 8px;min-height:30px}
+.revision-adjacent .btn{min-width:34px;justify-content:center}
 .revision-footer [data-action="review"][aria-pressed=true]{background:#1d3836;color:var(--mint);border-color:#41645b}
 
 @media(max-width:580px){
@@ -348,12 +353,6 @@ main[data-view="topics"]>.filters .filter{flex:none}
   .topic-list-heading .field{width:53%;padding:5px 7px}
   .revision-grid .topic-card{min-height:116px;padding:8px}
   .revision-grid .card-top .icon-tile{width:24px;height:24px;font-size:15px}
-  .revision-footer .actions{gap:4px}
-  .revision-footer{flex-wrap:wrap}
-  .revision-footer .btn{min-height:30px;padding:4px 6px}
-}
-@media(max-height:575px){
-  .revision-footer{padding-block:6px}
 }
 
 .revision-panel-cards{
@@ -421,10 +420,6 @@ main[data-view="topics"]>.filters .filter{flex:none}
 .chapter-card-nav [aria-disabled=true]{opacity:.45;cursor:default}
 .chapter-card-nav [role=status]{font-size:var(--type-caption);line-height:var(--leading-control);font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
 .chapter-card-nav .btn{min-width:34px;min-height:30px;padding:3px 7px}
-@media(max-width:580px){
-  .revision-footer .btn{padding-inline:4px}
-}
-
 .topic-view-tabs{
   display:flex;align-items:center;flex-wrap:wrap;gap:5px
 }

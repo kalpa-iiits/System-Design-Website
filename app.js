@@ -300,19 +300,21 @@ function detail() {
         <a href="#topic/${t.id}" ${showInterviewQuestions ? '' : 'aria-current="page"'}>Chapter cards</a>
         <a href="#topic/${t.id}/questions" ${showInterviewQuestions ? 'aria-current="page"' : ''}>Interview questions</a>
       </nav>
-      ${bookmark(t)}
+      <div class="revision-header-tools">
+        <a class="btn" href="${readerLink(t)}" aria-label="Read chapter" title="Read chapter">↗</a>
+        ${bookmark(t)}
+      </div>
     </header>
     ${showInterviewQuestions ? interviewQuestionsView(t)
       : `<section class="revision-panel-cards" id="revision-panel-cards" aria-label="Chapter cards" tabindex="0">${chapterDeck(t)}</section>`}
     <footer class="revision-footer">
-      <nav class="actions revision-adjacent" aria-label="Adjacent topics">
-        ${t.id > 1 ? action('← Prev topic',`#topic/${t.id-1}${questionsPath}`) : '<button class="btn" type="button" disabled>← Prev topic</button>'}
-        ${t.id < topics.length ? action('Next topic →',`#topic/${t.id+1}${questionsPath}`) : '<button class="btn" type="button" disabled>Next topic →</button>'}
+      <nav class="revision-adjacent" aria-label="Adjacent topics">
+        ${t.id > 1 ? `<a class="btn" href="#topic/${t.id-1}${questionsPath}" aria-label="Previous topic" title="Previous topic">←</a>`
+          : '<button class="btn" type="button" aria-label="Previous topic" disabled>←</button>'}
+        ${t.id < topics.length ? `<a class="btn" href="#topic/${t.id+1}${questionsPath}" aria-label="Next topic" title="Next topic">→</a>`
+          : '<button class="btn" type="button" aria-label="Next topic" disabled>→</button>'}
       </nav>
-      <div class="actions revision-tools">
-        ${action('Read chapter ↗',readerLink(t))}
-        <button type="button" class="btn primary" data-action="review" data-value="${t.id}" aria-pressed="${reviewed}">${reviewed ? '✓ Reviewed' : 'Mark reviewed'}</button>
-      </div>
+      <button type="button" class="btn primary" data-action="review" data-value="${t.id}" aria-pressed="${reviewed}">${reviewed ? '✓ Reviewed' : 'Mark reviewed'}</button>
     </footer>
   </article>`;
 }
