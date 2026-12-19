@@ -19,7 +19,7 @@ function structuredStudyEntries(topic, source, query = '') {
     const items = source.cards.slice(group.start, group.start + group.count)
       .map((card, offset) => ({title: card.title, href: structuredStudyLink(topic, source.mode, group.start + offset)}))
       .filter(card => matches([group.scope, group.title, card.title].join(' ')));
-    return studyGroup(index, group.title, items.length, interview ? 'question' : 'lesson', studyLinks(items), terms.length > 0 || (topic.id === 'lld' && interview),
+    return studyGroup(index, group.title, items.length, interview ? 'question' : 'lesson', studyLinks(items), terms.length > 0,
       studyTally(source.cards.slice(group.start, group.start + group.count), (_, i) =>
         studyReviewed.has(structuredStudyLink(topic, source.mode, group.start + i))));
   }).join('');
