@@ -19,11 +19,42 @@ CACHE.mkdir(exist_ok=True)
 SVG_TEXT = {"text", "title", "desc"}
 OCR = ThreadPoolExecutor(max_workers=min(7, os.cpu_count() or 1))
 
-# Visually checked labels for the LangGraph diagram used in the RAG PDF and notebook exports.
+# Visually checked labels, with tabs separating labels that share a diagram element.
+MCP_DIAGRAM_TEXT = {
+    "73044248912a8079fdca06779a3b8563b1bfab801d7b2b29acb89f11bba686f5": "\n".join((
+        "AI Model (e.g., Claude)",
+        "Context & Tool Requests",
+        "Data & Results",
+        "Model Context Protocol (MCP)\tUniversal Adapter / Standardized Interface",
+        "External Tools / APIs",
+        "GitHub\tCode Repositories & Workflows",
+        "Gmail\tEmail & Communication",
+        "Web Search\tReal-time Information",
+    )),
+    "da039db3dff47f37277d1524f8dae7a81ae6a9e75868db916064757cdcaa252a": "\n".join((
+        "USER INTERFACE\tClaude Desktop App",
+        "Interacts with",
+        "MCP LAYER\tMCP HOST\tMCP Client",
+        "Discovers & Calls",
+        "MCP SERVERS",
+        "GitHub Server\tTools & Resources\tAccesses API/Data\tGitHub",
+        "Google Drive Server\tTools & Resources\tAccesses API/Data\tGoogle Drive",
+        "Gmail Server\tTools & Resources\tAccesses API/Data\tGmail",
+        "Database Server\tTools & Resources\tAccesses API/Data\tDatabase (e.g., PostgreSQL)",
+        "Weather API Server\tTools & Resources\tAccesses API/Data\tWeather Service",
+        "EXTERNAL SERVICES",
+    )),
+    "d5c22afd290e4b9d0e8d3d49964387277b03997dbffed814894e18b477ac8725": "\n".join((
+        "Video 1: The Why\tFocus on the problem MCP solves: AI isolation, fragmented integrations, lack of context.\tConceptual Foundation",
+        "Video 2: The What\tExplains MCP as a universal open standard and its client-server architecture.\tArchitectural Understanding",
+        "Video 3: The How\tDemonstrates building and connecting MCP servers to AI hosts like Claude Desktop, using SDKs.\tPractical Implementation",
+    )),
+}
 RAG_TOOL_GRAPH = "__start__\ntool_calling_llm\ntools\n__end__"
 VERIFIED_IMAGE_TEXT = {
     "d806b6a4328f885092cc4719a35a57abe2edd0fc02977b22b579f0214180391e": RAG_TOOL_GRAPH,
     "74ac04ec7ba1a64784213d13df92d9848c124304addc62eb126173ee9390bd5f": RAG_TOOL_GRAPH,
+    **MCP_DIAGRAM_TEXT,
 }
 
 
@@ -148,7 +179,8 @@ def pdf_image_blocks(path):
         for page, job in jobs:
             digest, text = job.result()
             if text and digest not in seen:
-                pages.setdefault(page, []).append(("image-text", text))
+                kind = "verified-image-text" if digest in MCP_DIAGRAM_TEXT else "image-text"
+                pages.setdefault(page, []).append((kind, text))
                 seen.add(digest)
         return pages
 

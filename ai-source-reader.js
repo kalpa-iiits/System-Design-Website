@@ -19,7 +19,8 @@ function loadAiSource(source) {
       };
       script.onload = () => finish(aiSourceContent.get(source.id));
       script.onerror = () => finish();
-      script.src = 'ai-notes/' + source.id + '.js?v=' + (source.mode ? '3' : '2');
+      const version = source.id === 'mcp-1' ? '4' : source.mode ? '3' : '2';
+      script.src = 'ai-notes/' + source.id + '.js?v=' + version;
       document.head.append(script);
     }).finally(() => aiSourceLoads.delete(source.id));
     aiSourceLoads.set(source.id, load);
@@ -67,14 +68,29 @@ function aiNotePage(text) {
   return parts.join('');
 }
 
+function aiNoteTranscript(text, verified) {
+  if (!verified) {
+    const compact = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean).join('\n');
+    return `<details class="ai-note-transcript">
+      <summary>Image and diagram text <small>(automatically extracted)</small></summary>
+      <p class="ai-note-ocr">${plainText(compact)}</p>
+    </details>`;
+  }
+  const rows = text.split('\n').map(line => {
+    const [label, ...details] = line.split('\t');
+    return `<li><span>${plainText(label)}</span>${details.map(detail => `<span>${plainText(detail)}</span>`).join('')}</li>`;
+  }).join('');
+  return `<section class="ai-note-transcript">
+    <h3>Diagram labels</h3><ul class="ai-note-labels">${rows}</ul>
+  </section>`;
+}
+
 function aiSourceBlocks(blocks) {
   if (!blocks.length) return '<p>No extractable text on this page.</p>';
   return blocks.map(([kind, text]) => {
     if (kind === 'markdown') return aiNoteMarkdown(text);
     if (kind === 'code') return aiNoteCode(text);
-    if (kind === 'image-text') return `<section class="ai-note-transcript">
-      <h3>Image and diagram text</h3>${aiNotePlainText(text, 'transcription')}
-    </section>`;
+    if (kind === 'image-text' || kind === 'verified-image-text') return aiNoteTranscript(text, kind === 'verified-image-text');
     if (kind === 'text') return aiNotePage(text);
     return aiNotePlainText(text, 'output');
   }).join('');

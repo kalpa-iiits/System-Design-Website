@@ -82,7 +82,7 @@ function structuredStudyBody(card) {
     if (kind === 'code-label') return '<p class="structured-code-label">' + plainText(value) + '</p>';
     if (kind === 'code') return aiNoteCode(value);
     if (kind === 'table') return backendTable(value);
-    if (kind === 'image-text') return `<section class="ai-note-transcript"><h3>Image and diagram text</h3>${aiNotePlainText(value, 'transcription')}</section>`;
+    if (kind === 'image-text' || kind === 'verified-image-text') return aiNoteTranscript(value, kind === 'verified-image-text');
     if (kind === 'list' || kind === 'numbered') {
       const tag = kind === 'numbered' ? 'ol' : 'ul';
       return `<${tag} class="backend-points">${value.map(text => {

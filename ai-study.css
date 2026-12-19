@@ -23,7 +23,12 @@ main:has(> .ai-study-index) > .page-heading h1{font-weight:var(--weight-label)}
 .ai-note-markdown :not(pre) > code{color:var(--blue);font-family:var(--mono)}
 .ai-note-transcript{margin:12px 0;padding:9px 12px;border:1px solid var(--study-border);border-radius:8px}
 .ai-note-transcript h3{margin:0 0 6px;font-size:var(--type-control)}
-.ai-note-fragment .ai-note-transcription{margin:0;padding:0;background:none;border:0}
+.ai-note-transcript summary{cursor:pointer;color:var(--mint);font-size:var(--type-control);font-weight:var(--weight-label)}
+.ai-note-transcript summary small{color:var(--muted);font-weight:400}
+.ai-note-transcript .ai-note-ocr{margin:7px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-note-transcript .ai-note-labels{margin:0;padding:0;list-style:none}
+.ai-note-labels li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:3px 0}
+.ai-note-labels li span + span{color:var(--muted)}
 .ai-study-points{
   max-width:76ch;margin:4px 0 18px;padding-inline-start:1.4em;
   color:var(--study-ink);line-height:var(--leading-body)

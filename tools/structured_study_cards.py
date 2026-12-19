@@ -29,7 +29,7 @@ class Line:
     mono: bool
     text: str
     columns: tuple
-    image: bool = False
+    image_kind: str = ""
     table: list | None = None
     code: str = ""
     prompt: str = ""
@@ -225,8 +225,8 @@ def pdf_lines(path: Path, *, mcp=False):
             page_lines.append(Line(number, row[0][0], left, max(part[2] for part in row), size, mono,
                                    text, compact, code=code, prompt=prompt))
         result.extend(sorted([*page_lines, *tables], key=lambda line: line.y))
-        for _, text in images.get(number, []):
-            result.append(Line(number, 0, 0, 0, 0, False, text, (), True))
+        for kind, text in images.get(number, []):
+            result.append(Line(number, 0, 0, 0, 0, False, text, (), image_kind=kind))
     return result
 
 
@@ -275,9 +275,9 @@ def structured_blocks(lines, redact, heading_size=27):
         if row.table is not None:
             flush()
             blocks.append(["table", [[redact(value) for value in cells] for cells in row.table]])
-        elif row.image:
+        elif row.image_kind:
             flush()
-            blocks.append(["image-text", redact(row.text)])
+            blocks.append([row.image_kind, redact(row.text)])
         elif row.mono:
             flush()
             code = [row]
