@@ -53,7 +53,7 @@ function overviewSections() {
       topic.problems.map((problem, i) => {
         const state = dsaProgress.get(problem.id);
         return {title:problem.title, href:dsaLink(topic,i), verb:'Solved', total:1,
-          done:Number(!!state?.solved), inProgress:!!(state?.code || state?.tests)};
+          done:Number(!!state?.solved), inProgress:readingPositions.has('position:' + dsaLink(topic,i)), hasDraft:!!(state?.code || state?.tests)};
       })));
     else if (id === 'backend') children = backendChapters.map(chapter => progressBranch(chapter.title,
       chapter.questions.map(([question], i) => overviewLesson(question, backendLink(chapter,i)))));
@@ -72,6 +72,7 @@ function overviewNode(node, path, expanded) {
     let status = progressMeter(node, node.title);
     if (node.verb) {
       status = node.verb === 'Solved' ? 'Unsolved' : 'Not reviewed';
+      if (node.hasDraft) status = 'Draft saved';
       if (node.inProgress) status = 'In progress';
       if (node.done) status = '✓ ' + node.verb;
     }

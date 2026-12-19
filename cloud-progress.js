@@ -59,13 +59,37 @@ function applyCloudField(key,value) {
   else if (field === 'lesson') {
     const lesson = canonicalStudyLink(id);
     if (value) {studyReviewed.add(lesson); localStorage.setItem(reviewPrefix+lesson,'1');}
-    else {studyReviewed.delete(lesson); localStorage.removeItem(reviewPrefix+lesson);}
-  } else if (field === 'position' || field === 'card' || key === 'study:last') readingPositions.set(key,value);
+    else {studyReviewed.delete(lesson); localStorage.removeItem(reviewPrefix+lesson);
+      if (id !== lesson) localStorage.removeItem(reviewPrefix+id);
+      if (/^#lld\/interview\/(3[4-9]|4[0-6])$/.test(lesson)) localStorage.removeItem(reviewPrefix+'#lld/mock/'+(Number(lesson.split('/').pop())-33));}
+  } else if (field === 'position' || field === 'card' || key === 'study:last') {
+    if (value === null) readingPositions.delete(key); else readingPositions.set(key,value);
+  }
   else if (field === 'dsa') {
     const cut = id.lastIndexOf('/'), problem = id.slice(0,cut), attr = id.slice(cut+1);
-    if (['code','tests','solved'].includes(attr)) dsaProgress.set(problem,{...dsaProgress.get(problem),[attr]:value});
+    if (['code','tests','solved'].includes(attr)) {
+      const state = {...dsaProgress.get(problem)};
+      if (value === null) delete state[attr]; else state[attr] = value;
+      if (Object.keys(state).length) dsaProgress.set(problem,state); else dsaProgress.delete(problem);
+    }
   }
 }
+function persistStudyState() {
+  cloud.snapshot = studyFields();
+  accountStorage.setItem(storageKey,JSON.stringify(progress));
+  accountStorage.setItem(dsaProgressKey,JSON.stringify([...dsaProgress]));
+  accountStorage.setItem('atlas.positions',JSON.stringify([...readingPositions]));
+}
+
+function resetSectionProgress(section) {
+  for (const [key,value] of allFields()) {
+    if (progressSection(key,value) === section) applyCloudField(key,null);
+  }
+  if (section === 'topics') { quiz = null; cardDeck = []; }
+  persistStudyState();
+  syncField('reset:' + section,true);
+}
+
 async function accountRequest(path, payload) {
   const headers = {'Content-Type':'application/json'};
   if (path === 'progress') headers['X-Atlas-Account'] = accountId;
@@ -95,15 +119,14 @@ async function synchronize(pull = true) {
       if (cloud.signingOut || !cloud.user) return;
       const existing = allFields();
       let changed = false;
-      for (const [key,,value] of rows) {
+      for (const [key,time,value] of rows) {
+        const pendingReset = cloud.pending.get('reset:' + progressSection(key,value ?? existing.get(key)));
+        if (pendingReset && time <= pendingReset[0]) continue;
         if (cloud.pending.has(key) || JSON.stringify(existing.get(key) ?? null) === JSON.stringify(value)) continue;
         applyCloudField(key,value); changed = true;
       }
       if (changed) {
-        cloud.snapshot = studyFields();
-        accountStorage.setItem(storageKey,JSON.stringify(progress));
-        accountStorage.setItem(dsaProgressKey,JSON.stringify([...dsaProgress]));
-        accountStorage.setItem('atlas.positions',JSON.stringify([...readingPositions]));
+        persistStudyState();
         if (!document.activeElement?.matches('textarea,input,select') && !activeReading?.dirty) {
           if (currentPage === 'topic' && !showInterviewQuestions) chapterCardIndex = savedChapterCard();
           render(...location.hash.slice(1).split('/').slice(1,3));

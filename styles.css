@@ -537,3 +537,6 @@ main[data-view="overview"] .metrics { grid-template-columns:repeat(auto-fit,minm
 .study-pick .back { align-self:flex-start; color:var(--accent); padding-top:.8rem; margin-top:auto; }
 .overview-progress > summary { font-weight:var(--weight-label); cursor:pointer; }
 @media(max-width:740px) { .pick-grid { grid-template-columns:1fr; } }
+
+.btn.reset-section { font-size:var(--type-caption); padding:.28rem .6rem; color:var(--muted); }
+.reset-feedback { font-size:var(--type-caption); color:var(--mint); margin-inline:.5rem; }

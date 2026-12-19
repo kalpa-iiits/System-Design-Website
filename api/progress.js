@@ -1,4 +1,5 @@
 const {database,sessionUser,sameOrigin,profileKey} = require('../server/accounts');
+const {resetSections, progressSection} = require('../section-progress');
 const update = `
 if redis.call('HEXISTS',KEYS[1],'created') == 0 then return 0 end
 for i=1,#ARGV,2 do
@@ -11,6 +12,7 @@ return 1`;
 
 function validField(key, value) {
   if (typeof key !== 'string' || key.length > 200) return false;
+  if (key.startsWith('reset:')) return resetSections.includes(key.slice(6)) && value === true;
   if (key === 'study:last') return typeof value?.href === 'string' && /^#[a-z0-9/-]{1,199}$/.test(value.href) &&
     typeof value.title === 'string' && value.title.length > 0 && value.title.length <= 2000;
   if (/^(saved|reviewed|revisit):[1-9]\d*$/.test(key) ||
@@ -46,7 +48,11 @@ module.exports = async function handler(req, res) {
       for (let i=0; i<pairs.length; i+=2) {
         if (pairs[i] !== 'created') rows.push([pairs[i], ...JSON.parse(pairs[i+1])]);
       }
-      return res.json({rows});
+      const resets = new Map(rows.filter(([key]) => key.startsWith('reset:')).map(([key,time]) => [key.slice(6),time]));
+      return res.json({rows:rows.filter(([key]) => !key.startsWith('reset:')).map(([key,time,value]) => {
+        const reset = resets.get(progressSection(key,value));
+        return reset !== undefined && time <= reset ? [key,reset,null] : [key,time,value];
+      })});
     }
     if (req.method !== 'POST') return res.status(405).end();
     const rows = req.body?.rows;

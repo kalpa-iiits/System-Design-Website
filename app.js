@@ -153,6 +153,20 @@ function render(id, page) {
   const views = { overview, topics: () => id === 'guide' ? structuredStudyView(hldStudyTopic, id, page) : library(), topic: detail, backend: () => backendView(id, page), dsa: () => dsaView(id, page),
     reader: () => readerView(currentTopic), saved, flashcards, quiz: quizPage, lab };
   main.innerHTML = Object.hasOwn(views, currentPage) ? views[currentPage]() : aiStudyView(currentPage, id, page);
+  if (!id && resetSections.includes(currentPage)) {
+    const label = navigation.find(([key]) => key === currentPage)[1];
+    const title = main.querySelector('h1');
+    title.insertAdjacentHTML('afterend', '<button type="button" class="btn reset-section">Reset ' + plainText(label) + ' progress</button>');
+    title.nextElementSibling.onclick = () => {
+      const kept = currentPage === 'dsa' ? ' Your code and custom tests will be kept.' : currentPage === 'topics' ? ' Your bookmarks will be kept.' : '';
+      if (!window.confirm('Reset all ' + label + ' progress and reading positions?' + kept + ' This cannot be undone.')) return;
+      resetSectionProgress(currentPage);
+      render();
+      const reset = main.querySelector('.reset-section');
+      reset.insertAdjacentHTML('afterend','<span class="reset-feedback" role="status">Progress reset</span>');
+      reset.focus({preventScroll:true});
+    };
+  }
   if (currentPage === 'lab') renderLabReadout();
   if (currentPage === 'topics' && id !== 'guide') document.querySelector('#library-search').value = listQuery;
 }

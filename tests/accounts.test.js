@@ -76,6 +76,21 @@ test('authenticated progress lifecycle and isolation', async t => {
   assert.equal(again.code,200);
   assert.equal(again.body.user.id,id);
   assert.deepEqual((await call(progress,'GET',undefined,again.headers['Set-Cookie'].split(';')[0],id)).body.rows,rows);
+  const secondDevice = again.headers['Set-Cookie'].split(';')[0];
+  const resetAt = Date.now();
+  assert.equal((await call(progress,'POST',{rows:[['reset:dsa',resetAt,true]]},secondDevice,id)).code,200);
+  // An offline draft is retained and a solve queued before reset remains cleared.
+  const lateRows = [['dsa:arrays-1/code',time,'return arr'],['dsa:arrays-1/solved',time,true]];
+  assert.equal((await call(progress,'POST',{rows:lateRows},secondDevice,id)).code,200);
+  const fields = async () => Object.fromEntries((await call(progress,'GET',undefined,secondDevice,id)).body.rows.map(([key,,value])=>[key,value]));
+  const cleared = await fields();
+  assert.equal(cleared['reviewed:1'],true);
+  assert.equal(cleared['study:last'],null);
+  assert.equal(cleared['position:#dsa/arrays/1'],null);
+  assert.equal(cleared['dsa:arrays-1/solved'],null);
+  assert.equal(cleared['dsa:arrays-1/code'],'return arr');
+  assert.equal((await call(progress,'POST',{rows:[['dsa:arrays-1/solved',resetAt+1,true]]},secondDevice,id)).code,200);
+  assert.equal((await fields())['dsa:arrays-1/solved'],true);
   assert.ok(!JSON.stringify([...values]).includes(password),'password must not be stored in plaintext');
 });
 
