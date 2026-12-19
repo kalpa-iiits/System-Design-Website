@@ -6,8 +6,8 @@ function structuredStudyLink(topic, mode, card) {
 
 function structuredStudyHome(topic) {
   const sources = aiSourceIndex[topic.id];
-  const guide = sources.find(source => source.mode === 'guide');
-  return structuredStudyCollection(topic, guide, true);
+  const homeMode = topic.id === 'lld' ? 'interview' : 'guide';
+  return structuredStudyCollection(topic, sources.find(source => source.mode === homeMode), true);
 }
 
 function structuredStudyEntries(topic, source, query = '') {
@@ -19,7 +19,7 @@ function structuredStudyEntries(topic, source, query = '') {
     const items = source.cards.slice(group.start, group.start + group.count)
       .map((card, offset) => ({title: card.title, href: structuredStudyLink(topic, source.mode, group.start + offset)}))
       .filter(card => matches([group.scope, group.title, card.title].join(' ')));
-    return studyGroup(index, group.title, items.length, interview ? 'question' : 'lesson', studyLinks(items), terms.length,
+    return studyGroup(index, group.title, items.length, interview ? 'question' : 'lesson', studyLinks(items), terms.length > 0 || (topic.id === 'lld' && interview),
       studyTally(source.cards.slice(group.start, group.start + group.count), (_, i) =>
         studyReviewed.has(structuredStudyLink(topic, source.mode, group.start + i))));
   }).join('');
@@ -32,9 +32,11 @@ function structuredStudyCollection(topic, source, home = false) {
   const description = interview
     ? `${source.count} ${source.practice ? 'practice ' : ''}questions with answers.` : `${source.count} topic cards.`;
   const hasInterview = aiSourceIndex[topic.id].some(item => item.mode === 'interview');
+  const questionFirst = topic.id === 'lld';
+  const questionTab = `<a href="#${topic.id}${questionFirst ? '' : '/interview'}" ${interview ? 'aria-current="page"' : ''}>${questionFirst ? 'Design questions' : 'Interview questions'}</a>`;
+  const guideTab = `<a href="#${topic.id}${questionFirst ? '/guide' : ''}" ${interview ? '' : 'aria-current="page"'}>Study topics</a>`;
   const tabs = hasInterview ? `<nav class="topic-view-tabs" aria-label="${plainText(topic.title)} views">
-    <a href="#${topic.id}" ${interview ? '' : 'aria-current="page"'}>Study topics</a>
-    <a href="#${topic.id}/interview" ${interview ? 'aria-current="page"' : ''}>Interview questions</a></nav>` : '';
+    ${questionFirst ? questionTab + guideTab : guideTab + questionTab}</nav>` : '';
   return `${heading(hasInterview ? topic.title : title, !interview && source.groups ? source.groups.length + ' study topics' : description, hasInterview || home ? '' : `<a class="back" href="#${topic.id}">← ${plainText(topic.nav)}</a>`)}
     ${tabs}
     ${progressMeter(sourceProgress(topic, source), title + ' progress')}
@@ -179,7 +181,7 @@ function structuredStudyCard(topic, source, index) {
       </div>
     </section>
     <footer class="revision-footer">
-      <a class="btn" href="${structuredStudyLink(topic, source.mode)}">${interview ? 'All interview topics' : 'All study topics'}</a>
+      <a class="btn" href="${topic.id === 'lld' && interview ? '#lld' : structuredStudyLink(topic, source.mode)}">${interview ? 'All interview topics' : 'All study topics'}</a>
       ${reviewStatus(structuredStudyLink(topic, source.mode, index))}
       <nav class="revision-adjacent" aria-label="Adjacent ${unit}s">${step(-1, 'Previous ' + unit, '←')}${step(1, 'Next ' + unit, '→')}</nav>
     </footer>
