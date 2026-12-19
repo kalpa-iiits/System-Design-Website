@@ -95,6 +95,28 @@ print(checkout.pay(1200), checkout.pay(6000))`, 'approved declined'],
       ['Walking through an LLD interview', 'Clarify actors and scope, write two use cases, name the invariants, sketch objects and interfaces, then trace one request. Reserve time for failure cases and extension points.', 'For a vending machine, trace insertion of money, a valid selection, and a jam. This exposes inventory, credit, and dispensing responsibilities more clearly than listing classes alone.', 'Add one new requirement, such as cashless payment. Explain what changes and which contracts survive.'],
     ]],
   ];
+  const patternRoutes = new Map();
+  let nextCard = lessons.reduce((total, [,cards]) => total + cards.length, 0) + 1;
+  for (const [group, patterns] of lldPatternGroups) {
+    lessons.push([group, patterns.map(([name, when, example, code, output, check]) => {
+      patternRoutes.set(name, '#lld/guide/' + nextCard++);
+      return [name, when, example, check, [['code', code], ['output', output]]];
+    })]);
+  }
+  function patternLinks(names) {
+    return [['study-links', names.map(name => ({title:name, href:patternRoutes.get(name)}))]];
+  }
+  const relatedPatterns = {
+    'Strategy, Factory and Adapter': ['Strategy', 'Factory Method', 'Abstract Factory', 'Adapter'],
+    'State machines and legal transitions': ['State'],
+    'Observer, Command and event delivery': ['Observer', 'Command'],
+    'Composite, Decorator and Chain of Responsibility': ['Composite', 'Decorator', 'Chain of Responsibility'],
+  };
+  for (const [,cards] of lessons) {
+    for (const card of cards) {
+      if (Object.hasOwn(relatedPatterns, card[0])) card.push(patternLinks(relatedPatterns[card[0]]));
+    }
+  }
   // Each exercise specifies a concrete boundary, object model, operation trace and checks.
   const exercises = [
     ['Reservations and scheduling', [

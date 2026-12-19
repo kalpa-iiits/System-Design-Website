@@ -74,6 +74,7 @@ function structuredStudyBody(card, source) {
   if (source.id === 'ml-guide' || source.id === 'ml-interview') return aiSourceBlocks(card.blocks);
   const blocks = source.id === 'mcp-1' ? mcpReadingBlocks(card.blocks) : card.blocks;
   const body = blocks.map(([kind, value]) => {
+    if (kind === 'study-links') return studyLinks(value);
     if (kind === 'heading') return '<h3 class="backend-section-label">' + backendInline(value) + '</h3>';
     if (kind === 'code-label') return '<p class="structured-code-label">' + plainText(value) + '</p>';
     if (kind === 'markdown') return aiNoteMarkdown(value);
