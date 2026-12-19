@@ -329,7 +329,7 @@ function lldInterviewWalkthrough(title, [objects, flow, tests]) {
   const [, classes] = lldClassModels[title];
   const relationships = classes.slice(1).map(([name,,, parent, relation]) =>
     [classes[parent][0], relation, name]);
-  return [
+  const sections = [
     {title:'Clarify requirements and scope', blocks:[
       ['paragraph',example.intro], ['lld-reading-help'], ['paragraph',scope],
       ['code-label','Sizing assumptions'], ['paragraph',example.estimate],
@@ -363,4 +363,12 @@ function lldInterviewWalkthrough(title, [objects, flow, tests]) {
       followUp, ...(related ? [['study-links',related]] : []),
     ]},
   ];
+  return sections.map((section, index) => ({
+    ...section,
+    blocks: [
+      ['code-label','How I’d explain it in an interview'],
+      ['paragraph',lldInterviewExplanations[title][index]],
+      ...section.blocks,
+    ],
+  }));
 }
