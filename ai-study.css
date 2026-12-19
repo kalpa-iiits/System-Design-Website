@@ -91,3 +91,8 @@ main:has(> .ai-study-index) > .page-heading h1{font-weight:var(--weight-label)}
   margin: .65em 0;
   padding: .2em 0;
 }
+
+.ml-topic-group { margin-block: .5rem; padding: 0; }
+.ml-topic-group > summary { padding: .8rem 1rem; cursor: pointer; font-size: var(--type-subheading); font-weight: 600; }
+.ml-topic-group > summary::marker { color: var(--accent, #80e7ce); }
+.ml-topic-group > .ai-study-index { margin: 0; border: 0; box-shadow: none; }

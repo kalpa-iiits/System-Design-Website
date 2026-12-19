@@ -34,7 +34,11 @@ function structuredStudyEntries(topic, source, query = '') {
     if (source.groups) {
       const sections = source.groups.map(group => {
         const visible = cards.slice(group.start, group.start + group.count).filter(card => matches(group.title + ' ' + card.title));
-        return visible.length ? `<section><h2 class="ai-study-heading">${plainText(group.title)}</h2>${rows(visible)}</section>` : '';
+        if (!visible.length) return '';
+        if (topic.id === 'ml') {
+          return `<details class="ml-topic-group panel"${terms.length ? ' open' : ''}><summary>${plainText(group.title)}</summary>${rows(visible)}</details>`;
+        }
+        return `<section><h2 class="ai-study-heading">${plainText(group.title)}</h2>${rows(visible)}</section>`;
       }).join('');
       return sections || '<p class="list-status" role="status">No study topics match your search.</p>';
     }
