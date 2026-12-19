@@ -9,6 +9,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from markdown_it import MarkdownIt
 from ai_image_text import IMAGE_SUFFIXES, image_bytes, image_from_url, pdf_image_blocks, transcribe_blocks
+from rag_study_cards import rag_study_cards
 
 ROOT = Path(__file__).resolve().parents[1]
 TOPICS = {
@@ -19,8 +20,8 @@ TOPICS = {
     "mcp": "MCP",
 }
 RAG_SOURCES = (
-    ("RAG_1.pdf", "rag-8", "RAG 1"),
-    ("interview_questions.pdf", "rag-1", "Interview Questions"),
+    ("RAG_1.pdf", "rag-8", "RAG 1", "guide"),
+    ("interview_questions.pdf", "rag-1", "Interview Questions", "interview"),
 )
 STUDY_FORMATS = {".ipynb", ".pdf", ".html", ".md", ".txt"}
 CREDENTIALS = (
@@ -213,11 +214,11 @@ def source_paths(directory):
 def study_sources(topic, directory):
     if topic == "rag":
         # Keep existing source IDs so saved links still open at the same page.
-        return [(directory / filename, doc_id, title) for filename, doc_id, title in RAG_SOURCES]
+        return [(directory / filename, doc_id, title, mode) for filename, doc_id, title, mode in RAG_SOURCES]
     paths = sorted(source_paths(directory), key=lambda path: [
         (0, int(part)) if part.isdigit() else (1, part.casefold()) for part in re.split(r"(\d+)", str(path))
     ])
-    return [(path, None, None) for path in paths]
+    return [(path, None, None, None) for path in paths]
 
 
 def main(input_root):
@@ -231,8 +232,12 @@ def main(input_root):
         sources = study_sources(topic, directory)
         if not sources:
             raise ValueError(f"No study documents found in {directory}")
-        for path, doc_id, title in sources:
-            blocks, sections, unit = read_document(path)
+        for path, doc_id, title, mode in sources:
+            if mode:
+                sections, groups = rag_study_cards(path, mode, redact)
+                unit = "Topic" if mode == "guide" else "Question"
+            else:
+                blocks, sections, unit = read_document(path)
             if not sections:
                 continue
             doc_id = doc_id or f"{topic}-{len(docs) + 1}"
@@ -244,6 +249,13 @@ def main(input_root):
             }
             if path.name in DEFENSIVE_CELLS or path.name == "3.NeMo_Guardrails_Notes.ipynb":
                 item["excerpt"] = True
+            if mode:
+                item["mode"] = mode
+                item["cards"] = [
+                    {"title": entry["title"], "page": entry["page"]} for entry in sections
+                ]
+                if groups:
+                    item["groups"] = groups
             docs.append(item)
             filename = output / (doc_id + ".js")
             filename.write_text(

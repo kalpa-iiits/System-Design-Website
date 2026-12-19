@@ -32,6 +32,15 @@ main:has(> .ai-study-index) > .page-heading h1{font-weight:var(--weight-label)}
 .ai-study-points li::marker{color:var(--mint)}
 .ai-study-answer summary{width:fit-content;color:var(--mint);font-weight:var(--weight-label);cursor:pointer}
 .ai-study-answer p{margin:8px 0 0}
+.rag-study-library h2{margin:0}
+.rag-study-library h2,.rag-interview-group .topic-card h2{font-weight:600}
+.rag-study-library .topic-card{min-height:96px}
+.rag-study-fragment > h2{margin:0 0 12px;font-size:var(--type-subheading);overflow-wrap:anywhere}
+.rag-card-body{padding-top:4px}
+.rag-card-body .backend-example{margin:0}
+.rag-card-body .rag-code-label{margin-bottom:-8px;color:var(--muted);font:var(--type-code) var(--mono)}
+.rag-card-body .ai-note-transcript{margin:0}
+#rag-study-results{margin-top:12px}
 @media(max-width:580px){
   main:has(.ai-study-card){height:calc(100dvh - 98px)}
   .nav{min-width:0;grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:thin}

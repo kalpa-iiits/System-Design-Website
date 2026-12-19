@@ -19,7 +19,7 @@ function loadAiSource(source) {
       };
       script.onload = () => finish(aiSourceContent.get(source.id));
       script.onerror = () => finish();
-      script.src = 'ai-notes/' + source.id + '.js?v=2';
+      script.src = 'ai-notes/' + source.id + '.js?v=' + (source.mode ? '3' : '2');
       document.head.append(script);
     }).finally(() => aiSourceLoads.delete(source.id));
     aiSourceLoads.set(source.id, load);

@@ -19,7 +19,11 @@ function aiStudyCollection(topic) {
         <small>${source.count} ${source.unit.toLowerCase()}${source.count === 1 ? '' : 's'}${source.excerpt ? ' · Defensive excerpts' : ''}</small>
       </a></li>`).join('')}
     </ul>
-    <h2 class="ai-study-heading">Revision cards</h2>
+    ${aiRevisionIndex(topic)}`;
+}
+
+function aiRevisionIndex(topic) {
+  return `<h2 class="ai-study-heading">Revision cards</h2>
     <ul class="ai-study-index panel" aria-label="${plainText(topic.title)} revision cards">
       ${topic.cards.map(([title], index) => `<li><a href="${aiStudyLink(topic, index)}">${plainText(title)}<span aria-hidden="true">→</span></a></li>`).join('')}
     </ul>`;
@@ -62,10 +66,15 @@ function aiStudyCard(topic, index) {
 
 function aiStudyView(id, card, part) {
   const topic = aiStudyTopics.find(item => item.id === id);
+  if (id === 'rag') {
+    const view = ragStudyView(topic, card, part);
+    if (view !== null) return view;
+  }
   const source = aiSourceIndex[id].find(item => card === 'notes-' + item.id);
   if (source) return aiSourceReader(topic, source, part);
   const index = Number(card) - 1;
-  return Number.isInteger(index) && topic.cards[index] ? aiStudyCard(topic, index) : aiStudyCollection(topic);
+  if (Number.isInteger(index) && topic.cards[index]) return aiStudyCard(topic, index);
+  return id === 'rag' ? ragStudyHome(topic) : aiStudyCollection(topic);
 }
 
 function aiStudySearch(query) {
@@ -75,10 +84,11 @@ function aiStudySearch(query) {
   const topics = aiStudyTopics.filter(topic => matches(topic.title + ' ' + topic.id))
     .map(topic => ({title: topic.title, label: 'Notes and revision cards', href: aiStudyLink(topic)}));
   const sources = aiStudyTopics.flatMap(topic => aiSourceIndex[topic.id].flatMap(source =>
-    matches(source.title + ' ' + source.source) ? [{title: aiSourceListTitle(source.title), label: topic.title, href: aiSourceLink(topic, source)}] : []));
+    matches(source.title + ' ' + source.source) ? [{title: aiSourceListTitle(source.title), label: topic.title,
+      href: source.mode ? ragStudyLink(source.mode) : aiSourceLink(topic, source)}] : []));
   const cards = aiStudyTopics.flatMap(topic => topic.cards.flatMap(([title], i) =>
     matches(title) ? [{title, label: topic.title, href: aiStudyLink(topic, i)}] : []));
-  return [...topics, ...sources, ...cards].slice(0, 5);
+  return [...topics, ...sources, ...ragStudySearch(matches), ...cards].slice(0, 5);
 }
 
 document.querySelector('#main').addEventListener('change', ({target}) => {

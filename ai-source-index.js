@@ -630,15 +630,1355 @@ const aiSourceIndex = {
       "id": "rag-8",
       "title": "RAG 1",
       "source": "RAG 1",
-      "count": 497,
-      "unit": "Page"
+      "count": 110,
+      "unit": "Topic",
+      "mode": "guide",
+      "cards": [
+        {
+          "title": "Running Evaluations for a Chatbot with LangSmith (LLM-as-a-Judge)",
+          "page": 1
+        },
+        {
+          "title": "Introduction to Retrieval Augmented Generation (RAG)",
+          "page": 4
+        },
+        {
+          "title": "Why RAG Matters: Hallucination, the Chef Analogy & Real-World Impact",
+          "page": 7
+        },
+        {
+          "title": "The Business Case for RAG: Cost Savings, Accuracy, Speed & ROI",
+          "page": 11
+        },
+        {
+          "title": "Prompt Engineering vs. Fine-Tuning vs. RAG",
+          "page": 14
+        },
+        {
+          "title": "Core Components of RAG: Document Ingestion & Pre-Processing",
+          "page": 18
+        },
+        {
+          "title": "Core Components of RAG: Query Processing & Generation Phases",
+          "page": 22
+        },
+        {
+          "title": "RAG Practical Implementation — Project Setup with UV & LangChain",
+          "page": 25
+        },
+        {
+          "title": "Data Ingestion in LangChain: The Document Data Structure",
+          "page": 30
+        },
+        {
+          "title": "Data Ingestion: Reading Text Files with LangChain",
+          "page": 33
+        },
+        {
+          "title": "Document Splitting Strategies: Character, Recursive Character & Token Text Splitters",
+          "page": 36
+        },
+        {
+          "title": "Data Ingestion: Loading PDF Files with LangChain",
+          "page": 40
+        },
+        {
+          "title": "Advanced PDF Processing: Cleaning Text & a Smart PDF Processor Class",
+          "page": 43
+        },
+        {
+          "title": "Data Ingestion: Reading Word Documents with LangChain",
+          "page": 47
+        },
+        {
+          "title": "Data Ingestion: Parsing CSV & Excel Files (Structured Data)",
+          "page": 50
+        },
+        {
+          "title": "Data Ingestion: Parsing JSON Data",
+          "page": 55
+        },
+        {
+          "title": "Data Ingestion: Parsing SQL Databases",
+          "page": 59
+        },
+        {
+          "title": "Module: Retrieval-Augmented Generation (RAG)",
+          "page": 64
+        },
+        {
+          "title": "Module: OpenAI Vector Embeddings & Similarity Computation",
+          "page": 71
+        },
+        {
+          "title": "Module: Cosine Similarity & Semantic Search with OpenAI Embeddings",
+          "page": 74
+        },
+        {
+          "title": "Vector Store vs. Vector Database: What's the Difference?",
+          "page": 78
+        },
+        {
+          "title": "Building a RAG System with LangChain & ChromaDB — Part 1: Data, Loading & Splitting",
+          "page": 80
+        },
+        {
+          "title": "Building a RAG System with LangChain & ChromaDB — Part 2: Vector Store & Similarity Search",
+          "page": 84
+        },
+        {
+          "title": "Building a RAG System with LangChain & ChromaDB — Part 3: LLM, Retriever & the Full RAG Chain",
+          "page": 87
+        },
+        {
+          "title": "Building a RAG Chain with LCEL (LangChain Expression Language)",
+          "page": 92
+        },
+        {
+          "title": "Adding New Documents to an Existing Vector Store",
+          "page": 96
+        },
+        {
+          "title": "Advanced RAG: Conversational Memory with a History-Aware Retriever",
+          "page": 98
+        },
+        {
+          "title": "Using Groq LLMs as a Free Alternative to OpenAI",
+          "page": 102
+        },
+        {
+          "title": "Building a RAG System with FAISS — Part 1: Vector Store Creation & Search",
+          "page": 104
+        },
+        {
+          "title": "Building a RAG System with FAISS — Part 2: Simple, Conversational & Streaming Chains (LCEL + Groq)",
+          "page": 109
+        },
+        {
+          "title": "Other Vector Stores: InMemoryVectorStore",
+          "page": 115
+        },
+        {
+          "title": "Building a Vector Database with DataStax Astra DB",
+          "page": 118
+        },
+        {
+          "title": "Building a Vector Database with Pinecone",
+          "page": 123
+        },
+        {
+          "title": "Advanced Chunking: Semantic Chunking",
+          "page": 128
+        },
+        {
+          "title": "Semantic Chunking in Practice: From Scratch, as a Modular Class, and with LangChain",
+          "page": 131
+        },
+        {
+          "title": "Modular RAG Pipeline with a Custom Semantic Chunker Class",
+          "page": 137
+        },
+        {
+          "title": "Semantic Chunking Using LangChain's Built-In",
+          "page": 142
+        },
+        {
+          "title": "Hybrid Search Strategies: Combining Dense and Sparse Retrieval",
+          "page": 145
+        },
+        {
+          "title": "Hybrid Retriever in Practice: Combining Dense (FAISS) and Sparse (BM25) Retrieval",
+          "page": 149
+        },
+        {
+          "title": "Benefits of Hybrid Search: Why Combine Dense and Sparse Retrieval",
+          "page": 153
+        },
+        {
+          "title": "Hybrid Search Strategy #2: Reranking",
+          "page": 155
+        },
+        {
+          "title": "Reranking in Practice: LLM-Based Document Reordering",
+          "page": 158
+        },
+        {
+          "title": "Hybrid Search Strategy #3: MMR (Maximal Marginal Relevance)",
+          "page": 162
+        },
+        {
+          "title": "MMR in Practice: Diversity-Aware Retrieval in a RAG Pipeline",
+          "page": 166
+        },
+        {
+          "title": "When to Use (and When to Skip) MMR",
+          "page": 170
+        },
+        {
+          "title": "Query Enhancement #1: Query Expansion",
+          "page": 173
+        },
+        {
+          "title": "Query Expansion in Practice: Building the Query Enhancement Module",
+          "page": 175
+        },
+        {
+          "title": "Query Enhancement #2: Query Decomposition",
+          "page": 178
+        },
+        {
+          "title": "Query Enhancement #3: HyDE (Hypothetical Document Embeddings)",
+          "page": 184
+        },
+        {
+          "title": "Introduction to Multimodal RAG",
+          "page": 190
+        },
+        {
+          "title": "Multimodal RAG in Practice: PDF with Images, CLIP, and GPT-4.1",
+          "page": 193
+        },
+        {
+          "title": "AI Agents vs. Agentic AI: Understanding the Key Differences",
+          "page": 202
+        },
+        {
+          "title": "Agentic AI in Practice: Automating a Software Development Workflow",
+          "page": 205
+        },
+        {
+          "title": "Introduction: What's New in LangChain's Updated Framework",
+          "page": 207
+        },
+        {
+          "title": "LangChain v1: Creating Your First Basic Agent",
+          "page": 208
+        },
+        {
+          "title": "LangChain v1: Streaming and Batch",
+          "page": 211
+        },
+        {
+          "title": "LangChain v1: Creating Tools and the Tool Execution Loop",
+          "page": 214
+        },
+        {
+          "title": "LangChain v1: Messages — System, Human, AI, and Tool Messages",
+          "page": 217
+        },
+        {
+          "title": "LangChain v1: Structured Output with Pydantic",
+          "page": 221
+        },
+        {
+          "title": "LangChain v1: Structured Output with TypedDict, and Checking Model Capabilities",
+          "page": 224
+        },
+        {
+          "title": "LangChain v1: Structured Output with Data Classes, and response_format in",
+          "page": 227
+        },
+        {
+          "title": "LangChain v1: Middleware and Summarization Middleware",
+          "page": 230
+        },
+        {
+          "title": "LangChain v1: Human-in-the-Loop Middleware",
+          "page": 236
+        },
+        {
+          "title": "Introduction to LangGraph",
+          "page": 241
+        },
+        {
+          "title": "Building Your First LangGraph Workflow: State, Nodes, and Edges",
+          "page": 243
+        },
+        {
+          "title": "LangGraph: Constructing, Compiling, and Invoking Your First Graph",
+          "page": 247
+        },
+        {
+          "title": "Implementing a Simple LLM-Powered Chatbot with LangGraph",
+          "page": 250
+        },
+        {
+          "title": "LangGraph State Schemas: TypedDict vs. Data Classes",
+          "page": 255
+        },
+        {
+          "title": "LangGraph State Schemas: Enforcing Runtime Validation with Pydantic",
+          "page": 260
+        },
+        {
+          "title": "Building Chains with LangGraph: Messages, Chat Models, Tools, and Tool Execution",
+          "page": 262
+        },
+        {
+          "title": "The Router Concept, and Building a Chatbot with Multiple Tools",
+          "page": 268
+        },
+        {
+          "title": "LangGraph Tools: Defining, Binding, and the Missing Tool Node",
+          "page": 272
+        },
+        {
+          "title": "Completing the Tool Loop: Adding a Tool Node with ToolNode and tools_condition",
+          "page": 276
+        },
+        {
+          "title": "Building Chatbot with Multiple Tools using LangGraph",
+          "page": 284
+        },
+        {
+          "title": "Chapter: Agents Deep Dive — The ReAct Architecture",
+          "page": 288
+        },
+        {
+          "title": "Chapter: Implementing the ReAct Agent Architecture in LangGraph",
+          "page": 293
+        },
+        {
+          "title": "Chapter: Agent Memory in LangGraph",
+          "page": 300
+        },
+        {
+          "title": "Chapter: Streaming in LangGraph",
+          "page": 305
+        },
+        {
+          "title": "Chapter: Streaming Tokens & Events With",
+          "page": 310
+        },
+        {
+          "title": "Chapter: Debugging LangGraph Workflows With LangGraph Studio",
+          "page": 313
+        },
+        {
+          "title": "Chapter: Agentic RAG — Concept & Motivation",
+          "page": 319
+        },
+        {
+          "title": "Chapter: Implementing a Basic Agentic RAG With LangGraph",
+          "page": 323
+        },
+        {
+          "title": "Chapter: Implementing ReAct for Agentic RAG With create_react_agent",
+          "page": 329
+        },
+        {
+          "title": "Chapter: Creating Custom Tools for RAG Agents (Deep Dive)",
+          "page": 336
+        },
+        {
+          "title": "Chapter: Building a Full Agentic RAG Workflow — Grade, Rewrite, Generate",
+          "page": 340
+        },
+        {
+          "title": "Chapter: Chain-of-Thought (CoT) Reasoning With Agentic RAG",
+          "page": 350
+        },
+        {
+          "title": "Chapter: Self-Reflection in RAG",
+          "page": 355
+        },
+        {
+          "title": "Chapter: Query Planning and Decomposition in RAG",
+          "page": 361
+        },
+        {
+          "title": "Chapter: Iterative Retrieval in Agentic RAG",
+          "page": 367
+        },
+        {
+          "title": "Chapter: Answer Synthesis From Multiple Sources",
+          "page": 374
+        },
+        {
+          "title": "Chapter: Autonomous RAG — Bringing Every Module Together",
+          "page": 380
+        },
+        {
+          "title": "Chapter: Multi-Agent RAG Architectures — Network, Supervisor, Hierarchical",
+          "page": 383
+        },
+        {
+          "title": "Part 1 — Multi-Agent Network",
+          "page": 385
+        },
+        {
+          "title": "Part 2 — Supervisor Multi-Agent RAG",
+          "page": 388
+        },
+        {
+          "title": "Part 3 — Hierarchical Agent RAG",
+          "page": 390
+        },
+        {
+          "title": "Chapter: Corrective RAG (CRAG)",
+          "page": 396
+        },
+        {
+          "title": "Chapter: Adaptive RAG",
+          "page": 407
+        },
+        {
+          "title": "Chapter: RAG With Persistent Memory",
+          "page": 418
+        },
+        {
+          "title": "Chapter: Cache-Augmented Generation (CAG)",
+          "page": 426
+        },
+        {
+          "title": "Part 1 — A Basic Cache",
+          "page": 427
+        },
+        {
+          "title": "Part 2 — Advanced (Semantic) CAG",
+          "page": 429
+        },
+        {
+          "title": "Chapter: Vectorless RAG (PageIndex) vs. Traditional RAG",
+          "page": 437
+        },
+        {
+          "title": "Part 1 — Traditional (Vector) RAG",
+          "page": 437
+        },
+        {
+          "title": "Part 2 — Vectorless RAG (PageIndex)",
+          "page": 439
+        },
+        {
+          "title": "Part 3 — Implementing Vectorless RAG With PageIndex",
+          "page": 442
+        },
+        {
+          "title": "Chapter: Guardrails With LangChain (Middleware System)",
+          "page": 452
+        },
+        {
+          "title": "Chapter: LLM Gateway Explained — Building One With LiteLLM + LangChain",
+          "page": 466
+        },
+        {
+          "title": "Chapter: Evaluating Chatbots and RAG Applications With LangSmith",
+          "page": 485
+        },
+        {
+          "title": "Part 1 — Chatbot Evaluation",
+          "page": 485
+        },
+        {
+          "title": "Part 2 — RAG Evaluation",
+          "page": 489
+        }
+      ]
     },
     {
       "id": "rag-1",
       "title": "Interview Questions",
       "source": "interview questions",
-      "count": 124,
-      "unit": "Page"
+      "count": 175,
+      "unit": "Question",
+      "mode": "interview",
+      "cards": [
+        {
+          "title": "What is data ingestion in a RAG system, and how would you design a scalable ingestion pipeline for millions of documents?",
+          "page": 1
+        },
+        {
+          "title": "How do you handle multiple document formats, and what metadata should always be extracted?",
+          "page": 1
+        },
+        {
+          "title": "How do you detect duplicate, corrupted, or low-quality documents during ingestion?",
+          "page": 2
+        },
+        {
+          "title": "How do you ensure traceability from generated answers back to original source documents?",
+          "page": 2
+        },
+        {
+          "title": "How do you detect and handle data drift in ingested documents over time?",
+          "page": 2
+        },
+        {
+          "title": "What is preprocessing in RAG, and which steps are critical before chunking?",
+          "page": 3
+        },
+        {
+          "title": "When would you remove stopwords, normalize text, or preserve raw structure?",
+          "page": 3
+        },
+        {
+          "title": "How do you handle noisy OCR text and inconsistent document formatting at scale?",
+          "page": 4
+        },
+        {
+          "title": "When documents contain images and tables, how do you process and represent them?",
+          "page": 4
+        },
+        {
+          "title": "How can preprocessing pipelines detect and adapt to data drift?",
+          "page": 4
+        },
+        {
+          "title": "What is a chunk in a RAG system, and why is chunking necessary?",
+          "page": 5
+        },
+        {
+          "title": "Compare fixed-size, semantic, and hierarchical chunking strategies.",
+          "page": 5
+        },
+        {
+          "title": "How do you decide optimal chunk size and overlap?",
+          "page": 6
+        },
+        {
+          "title": "What happens when chunks are too small or too large?",
+          "page": 6
+        },
+        {
+          "title": "How would you evaluate whether your chunking strategy is effective?",
+          "page": 7
+        },
+        {
+          "title": "What are embeddings, and how do they enable semantic retrieval?",
+          "page": 7
+        },
+        {
+          "title": "How do you choose an embedding model for a domain-specific RAG system, and what evaluation strategy would you use to validate the model choice?",
+          "page": 8
+        },
+        {
+          "title": "What is embedding drift in a RAG system, how is it different from data drift, and how can it be detected and mitigated?",
+          "page": 8
+        },
+        {
+          "title": "How do embedding dimensions and model choice impact retrieval quality and performance?",
+          "page": 9
+        },
+        {
+          "title": "What challenges arise if you change embedding models after indexing?",
+          "page": 10
+        },
+        {
+          "title": "What is a vector database, and why is ANN search required instead of exact search?",
+          "page": 10
+        },
+        {
+          "title": "How do indexing techniques like HNSW improve vector search performance in ANN systems?",
+          "page": 11
+        },
+        {
+          "title": "How would you scale a vector database to handle millions of embeddings?",
+          "page": 12
+        },
+        {
+          "title": "How do metadata filtering and hybrid conditions improve retrieval?",
+          "page": 12
+        },
+        {
+          "title": "How do you handle updates, deletions, and monitoring in a production vector database?",
+          "page": 13
+        },
+        {
+          "title": "What if the user query is vague?",
+          "page": 13
+        },
+        {
+          "title": "What if retrieval fails due to wording mismatch?",
+          "page": 14
+        },
+        {
+          "title": "How do you rewrite user queries?",
+          "page": 14
+        },
+        {
+          "title": "Do you use LLM for query rewriting?",
+          "page": 15
+        },
+        {
+          "title": "What is retrieval in RAG, and how does top-k selection influence output quality?",
+          "page": 16
+        },
+        {
+          "title": "How do you balance precision and recall in retrieval systems?",
+          "page": 16
+        },
+        {
+          "title": "How do you debug poor retrieval performance in production?",
+          "page": 17
+        },
+        {
+          "title": "What techniques can reduce irrelevant or noisy retrieved context?",
+          "page": 17
+        },
+        {
+          "title": "How do ambiguous or underspecified queries affect retrieval, and how can you handle them?",
+          "page": 17
+        },
+        {
+          "title": "What is hybrid search, and when is keyword search preferable to semantic search?",
+          "page": 18
+        },
+        {
+          "title": "How does BM25 differ from embedding-based retrieval conceptually?",
+          "page": 19
+        },
+        {
+          "title": "What is re-ranking, and why is it necessary after initial retrieval?",
+          "page": 19
+        },
+        {
+          "title": "Compare bi-encoder and cross-encoder models in the context of re-ranking.",
+          "page": 20
+        },
+        {
+          "title": "What are the trade-offs between retrieval speed and ranking accuracy in hybrid search and re-ranking systems?",
+          "page": 20
+        },
+        {
+          "title": "How does the generator use retrieved context to produce grounded answers?",
+          "page": 21
+        },
+        {
+          "title": "How do context window limits influence RAG system design?",
+          "page": 22
+        },
+        {
+          "title": "How do you prevent hallucinations and enforce answer grounding?",
+          "page": 22
+        },
+        {
+          "title": "How do you handle contradictory or redundant retrieved chunks?",
+          "page": 23
+        },
+        {
+          "title": "How do temperature, prompt structure, and token limits impact generation quality?",
+          "page": 23
+        },
+        {
+          "title": "In a production RAG system handling thousands of users, how would you design a caching strategy to reduce repeated vector retrieval calls without compromising answer freshness?",
+          "page": 24
+        },
+        {
+          "title": "When the same documents are frequently retrieved for similar queries, how would you implement retrieval caching to reduce latency and cost?",
+          "page": 25
+        },
+        {
+          "title": "How would you manage conversational memory in a RAG chatbot when the conversation history exceeds the model's context window?",
+          "page": 26
+        },
+        {
+          "title": "If your knowledge base updates frequently, how would you invalidate cached embeddings or retrieval results to ensure users receive the latest information?",
+          "page": 27
+        },
+        {
+          "title": "How would you design a memory layer that stores previously retrieved context so the system avoids repeated vector searches during follow-up questions?",
+          "page": 27
+        },
+        {
+          "title": "In enterprise RAG systems, how would you combine vector databases and relational databases to support both semantic retrieval and structured metadata?",
+          "page": 28
+        },
+        {
+          "title": "How would you design session-level memory so a RAG assistant remembers user context during a conversation but prevents data leakage across users?",
+          "page": 29
+        },
+        {
+          "title": "How do you evaluate retrieval quality separately from generation quality?",
+          "page": 30
+        },
+        {
+          "title": "What is faithfulness in RAG, and why is it critical?",
+          "page": 30
+        },
+        {
+          "title": "What metrics would you use to evaluate retrieval performance?",
+          "page": 31
+        },
+        {
+          "title": "How would you design an offline evaluation pipeline for RAG?",
+          "page": 32
+        },
+        {
+          "title": "How do you detect hallucinations and performance drift in production?",
+          "page": 32
+        },
+        {
+          "title": "What are guardrails in a RAG system, and why are they necessary?",
+          "page": 33
+        },
+        {
+          "title": "How do you design a robust RAG prompt template?",
+          "page": 34
+        },
+        {
+          "title": "What is prompt injection, and how can it be mitigated?",
+          "page": 34
+        },
+        {
+          "title": "How do you enforce domain boundaries and prevent sensitive data leakage?",
+          "page": 35
+        },
+        {
+          "title": "How do you implement output validation and response auditing in production?",
+          "page": 35
+        },
+        {
+          "title": "Explain the core components of a LangChain-based RAG pipeline and how they interact.",
+          "page": 36
+        },
+        {
+          "title": "How does LangChain abstract retrieval, prompting, and generation in modern LangChain architecture?",
+          "page": 37
+        },
+        {
+          "title": "What are the limitations of using LangChain in large-scale production systems?",
+          "page": 39
+        },
+        {
+          "title": "How would you implement multi-step reasoning or multi-hop retrieval workflows in LangChain?",
+          "page": 39
+        },
+        {
+          "title": "How does LangChain handle memory in conversational RAG systems?",
+          "page": 41
+        },
+        {
+          "title": "How would you implement streaming responses using LangChain?",
+          "page": 42
+        },
+        {
+          "title": "When would you avoid using LangChain and build a custom pipeline instead?",
+          "page": 42
+        },
+        {
+          "title": "How does LlamaIndex differ architecturally from LangChain?",
+          "page": 43
+        },
+        {
+          "title": "What are the main index types in LlamaIndex and when should each be used?",
+          "page": 44
+        },
+        {
+          "title": "How does LlamaIndex handle document parsing and node abstraction?",
+          "page": 45
+        },
+        {
+          "title": "How would you design hierarchical retrieval using LlamaIndex?",
+          "page": 46
+        },
+        {
+          "title": "How does LlamaIndex support query transformation or multi-step retrieval?",
+          "page": 47
+        },
+        {
+          "title": "What are the trade-offs between using LlamaIndex's internal vector storage and integrating an external vector database?",
+          "page": 48
+        },
+        {
+          "title": "In what scenarios is LlamaIndex more suitable than LangChain?",
+          "page": 49
+        },
+        {
+          "title": "Compare FAISS, Pinecone, Weaviate, and Milvus from a production architecture and operational perspective?",
+          "page": 49
+        },
+        {
+          "title": "When would you choose a managed vector database over self- hosted?",
+          "page": 51
+        },
+        {
+          "title": "How do different vector databases implement ANN search?",
+          "page": 51
+        },
+        {
+          "title": "How do metadata filtering and hybrid search differ across major vector databases?",
+          "page": 52
+        },
+        {
+          "title": "How would you benchmark vector databases before choosing one?",
+          "page": 53
+        },
+        {
+          "title": "What operational challenges arise when scaling vector DBs to 100M+ embeddings?",
+          "page": 54
+        },
+        {
+          "title": "What tools and frameworks are commonly used to evaluate RAG systems automatically?",
+          "page": 55
+        },
+        {
+          "title": "How would you design an evaluation pipeline using frameworks instead of manual testing?",
+          "page": 56
+        },
+        {
+          "title": "How do retrieval evaluation and generation evaluation differ technically?",
+          "page": 57
+        },
+        {
+          "title": "How would you implement continuous evaluation for RAG systems within a CI/CD pipeline?",
+          "page": 57
+        },
+        {
+          "title": "What problem does LangGraph solve that traditional LangChain chains do not?",
+          "page": 58
+        },
+        {
+          "title": "How does LangGraph model stateful workflows and manage shared state across graph nodes?",
+          "page": 59
+        },
+        {
+          "title": "How would you design a multi-step RAG system using LangGraph where retrieval, query rewriting, and generation happen as conditional graph nodes?",
+          "page": 60
+        },
+        {
+          "title": "How does LangGraph support branching, retries, and failure recovery in complex workflows?",
+          "page": 61
+        },
+        {
+          "title": "When would you choose LangGraph over LangChain for production RAG systems?",
+          "page": 62
+        },
+        {
+          "title": "Your RAG system has 200ms average latency. How would you reduce it to under 100ms without degrading answer quality?",
+          "page": 63
+        },
+        {
+          "title": "How would you break down latency across stages to identify bottlenecks?",
+          "page": 64
+        },
+        {
+          "title": "What caching strategies would you implement in a production RAG system?",
+          "page": 64
+        },
+        {
+          "title": "How would you reduce vector search latency at scale?",
+          "page": 65
+        },
+        {
+          "title": "When would you trade retrieval depth (top-k) for latency?",
+          "page": 66
+        },
+        {
+          "title": "How do you optimize LLM inference latency in production?",
+          "page": 66
+        },
+        {
+          "title": "How would you design asynchronous retrieval and generation pipelines?",
+          "page": 67
+        },
+        {
+          "title": "How does embedding dimension impact latency and memory footprint?",
+          "page": 68
+        },
+        {
+          "title": "How would you design a low-latency RAG system for real-time chat applications?",
+          "page": 68
+        },
+        {
+          "title": "What performance metrics would you continuously monitor in production?",
+          "page": 69
+        },
+        {
+          "title": "How would you scale a RAG system from 100 to 10,000 requests per minute?",
+          "page": 70
+        },
+        {
+          "title": "How do you design horizontal scaling for vector databases?",
+          "page": 71
+        },
+        {
+          "title": "What happens when your embedding store grows from 1M to 100M documents?",
+          "page": 71
+        },
+        {
+          "title": "How would you implement sharding in vector search?",
+          "page": 72
+        },
+        {
+          "title": "How do you design multi-tenant RAG systems with strict isolation?",
+          "page": 73
+        },
+        {
+          "title": "How do you handle traffic spikes without degrading retrieval quality?",
+          "page": 74
+        },
+        {
+          "title": "What role does load balancing play in RAG architecture?",
+          "page": 74
+        },
+        {
+          "title": "How would you design failover strategies for RAG systems?",
+          "page": 75
+        },
+        {
+          "title": "How do you design rate limiting for enterprise users?",
+          "page": 75
+        },
+        {
+          "title": "How would you prevent cascading failures in distributed RAG pipelines?",
+          "page": 76
+        },
+        {
+          "title": "How would you design observability for a production RAG system?",
+          "page": 77
+        },
+        {
+          "title": "What logs would you capture at retrieval, re-ranking, and generation stages?",
+          "page": 78
+        },
+        {
+          "title": "How do you trace a single user query end-to-end?",
+          "page": 78
+        },
+        {
+          "title": "How would you detect retrieval degradation over time?",
+          "page": 79
+        },
+        {
+          "title": "How do you monitor hallucination rates in production?",
+          "page": 80
+        },
+        {
+          "title": "What dashboards would you build for RAG system health?",
+          "page": 80
+        },
+        {
+          "title": "How do you detect embedding drift using monitoring signals?",
+          "page": 81
+        },
+        {
+          "title": "How would you alert when retrieval recall drops below threshold?",
+          "page": 81
+        },
+        {
+          "title": "How do you measure real-world answer usefulness?",
+          "page": 82
+        },
+        {
+          "title": "How would you implement feedback-driven continuous improvement loops?",
+          "page": 83
+        },
+        {
+          "title": "Your vector DB is the bottleneck. Do you scale vertically or redesign indexing?",
+          "page": 84
+        },
+        {
+          "title": "You reduced latency but hallucinations increased. Why?",
+          "page": 84
+        },
+        {
+          "title": "After re-indexing with a new embedding model, performance dropped. What could have gone wrong?",
+          "page": 85
+        },
+        {
+          "title": "Your system works in staging but fails under production load. What did you miss?",
+          "page": 86
+        },
+        {
+          "title": "How would you benchmark different RAG architectures scientifically?",
+          "page": 87
+        },
+        {
+          "title": "How would you design a RAG system for querying legal contracts at scale?",
+          "page": 88
+        },
+        {
+          "title": "What ingestion challenges are unique to legal documents?",
+          "page": 89
+        },
+        {
+          "title": "How would you handle long contracts exceeding context window limits?",
+          "page": 89
+        },
+        {
+          "title": "How would you design chunking specifically for contracts with clauses and sections?",
+          "page": 90
+        },
+        {
+          "title": "Would you use semantic chunking or section-based chunking for legal text? Why?",
+          "page": 90
+        },
+        {
+          "title": "How would you ensure high precision retrieval in compliance- sensitive queries?",
+          "page": 91
+        },
+        {
+          "title": "How would you handle clause-level retrieval?",
+          "page": 92
+        },
+        {
+          "title": "How do you prevent retrieving outdated regulatory documents?",
+          "page": 92
+        },
+        {
+          "title": "Would you implement hybrid search for legal use cases? Why?",
+          "page": 93
+        },
+        {
+          "title": "How would you reduce hallucinations and unsupported reasoning when answering compliance questions in a RAG system?",
+          "page": 93
+        },
+        {
+          "title": "How would you ensure that the system does not give legally misleading advice?",
+          "page": 95
+        },
+        {
+          "title": "How would you implement citation enforcement for every answer?",
+          "page": 95
+        },
+        {
+          "title": "How would you design fallback mechanisms in a RAG system when retrieval or answer confidence is low?",
+          "page": 96
+        },
+        {
+          "title": "How would you handle sensitive client data in legal RAG?",
+          "page": 97
+        },
+        {
+          "title": "How would you audit and log responses for regulatory review?",
+          "page": 97
+        },
+        {
+          "title": "What metrics should be used to evaluate the accuracy, reliability, and safety of a legal RAG system?",
+          "page": 98
+        },
+        {
+          "title": "How would you involve legal experts in evaluation?",
+          "page": 99
+        },
+        {
+          "title": "How would you detect and manage regulatory or legal knowledge drift in a production legal RAG system?",
+          "page": 100
+        },
+        {
+          "title": "What are ingestion challenges for medical research papers?",
+          "page": 101
+        },
+        {
+          "title": "How would you process medical tables, charts, and clinical data?",
+          "page": 101
+        },
+        {
+          "title": "How would you handle domain-specific terminology and abbreviations?",
+          "page": 102
+        },
+        {
+          "title": "How would you ensure updates when medical guidelines change?",
+          "page": 102
+        },
+        {
+          "title": "How would you handle multilingual medical research?",
+          "page": 103
+        },
+        {
+          "title": "How do you prevent the system from generating unsafe medical advice?",
+          "page": 104
+        },
+        {
+          "title": "Would you allow open-ended answers or restrict responses to retrieved context only?",
+          "page": 105
+        },
+        {
+          "title": "How would you implement medical disclaimers?",
+          "page": 105
+        },
+        {
+          "title": "How do you design guardrails for high-risk queries?",
+          "page": 106
+        },
+        {
+          "title": "What would you do if retrieved sources contradict each other?",
+          "page": 107
+        },
+        {
+          "title": "How would you evaluate retrieval relevance in medical systems?",
+          "page": 107
+        },
+        {
+          "title": "What metrics matter most in healthcare RAG — precision or recall?",
+          "page": 108
+        },
+        {
+          "title": "How would you test the system with real clinical scenarios?",
+          "page": 109
+        },
+        {
+          "title": "How would you measure hallucination rate?",
+          "page": 109
+        },
+        {
+          "title": "How would you design human-in-the-loop review?",
+          "page": 110
+        },
+        {
+          "title": "How would you scale the system for multiple hospitals?",
+          "page": 111
+        },
+        {
+          "title": "How would you separate patient-specific data from general medical knowledge?",
+          "page": 112
+        },
+        {
+          "title": "How would you design a multi-department knowledge RAG system?",
+          "page": 113
+        },
+        {
+          "title": "How would you implement access control based on employee roles?",
+          "page": 113
+        },
+        {
+          "title": "How would you handle document versioning?",
+          "page": 114
+        },
+        {
+          "title": "How would you prevent outdated policy retrieval?",
+          "page": 114
+        },
+        {
+          "title": "How would you structure metadata for better filtering?",
+          "page": 115
+        },
+        {
+          "title": "How would you handle vague employee queries like \"leave policy\"?",
+          "page": 116
+        },
+        {
+          "title": "Would you implement query rewriting in an enterprise RAG system? How would you design it while minimizing latency, cost, and retrieval drift?",
+          "page": 117
+        },
+        {
+          "title": "How would you handle multiple departments having similar documents?",
+          "page": 118
+        },
+        {
+          "title": "How would you measure retrieval performance in enterprise RAG?",
+          "page": 118
+        },
+        {
+          "title": "How would you reduce irrelevant or low-quality chunk retrieval in an enterprise RAG system?",
+          "page": 119
+        },
+        {
+          "title": "How would you monitor system usage and performance?",
+          "page": 120
+        },
+        {
+          "title": "How would you collect user feedback?",
+          "page": 121
+        },
+        {
+          "title": "How would you improve the system iteratively?",
+          "page": 121
+        },
+        {
+          "title": "How would you detect content drift in internal documents?",
+          "page": 122
+        },
+        {
+          "title": "How would you design an enterprise RAG system to support thousands of concurrent employees while maintaining low latency and reliability?",
+          "page": 123
+        }
+      ],
+      "groups": [
+        {
+          "title": "Data Ingestion",
+          "scope": "RAG Fundamentals & Core Components",
+          "start": 0,
+          "count": 5
+        },
+        {
+          "title": "Data Preprocessing",
+          "scope": "RAG Fundamentals & Core Components",
+          "start": 5,
+          "count": 5
+        },
+        {
+          "title": "Chunking",
+          "scope": "RAG Fundamentals & Core Components",
+          "start": 10,
+          "count": 5
+        },
+        {
+          "title": "Embeddings",
+          "scope": "RAG Fundamentals & Core Components",
+          "start": 15,
+          "count": 5
+        },
+        {
+          "title": "Vector Database",
+          "scope": "RAG Fundamentals & Core Components",
+          "start": 20,
+          "count": 5
+        },
+        {
+          "title": "Query Expansion",
+          "scope": "RAG Fundamentals & Core Components",
+          "start": 25,
+          "count": 4
+        },
+        {
+          "title": "Retrieval",
+          "scope": "RAG Fundamentals & Core Components",
+          "start": 29,
+          "count": 5
+        },
+        {
+          "title": "Hybrid Search and Re-Ranking",
+          "scope": "RAG Fundamentals & Core Components",
+          "start": 34,
+          "count": 5
+        },
+        {
+          "title": "Generation",
+          "scope": "RAG Fundamentals & Core Components",
+          "start": 39,
+          "count": 5
+        },
+        {
+          "title": "Memory Management & Caching in RAG System",
+          "scope": "RAG Fundamentals & Core Components",
+          "start": 44,
+          "count": 7
+        },
+        {
+          "title": "Evaluation",
+          "scope": "RAG Fundamentals & Core Components",
+          "start": 51,
+          "count": 5
+        },
+        {
+          "title": "Guardrails and Prompting",
+          "scope": "RAG Fundamentals & Core Components",
+          "start": 56,
+          "count": 5
+        },
+        {
+          "title": "LangChain (Architecture and Components)",
+          "scope": "RAG Frameworks, Tools & Implementation",
+          "start": 61,
+          "count": 7
+        },
+        {
+          "title": "LlamaIndex (Indexing and Retrieval Design)",
+          "scope": "RAG Frameworks, Tools & Implementation",
+          "start": 68,
+          "count": 7
+        },
+        {
+          "title": "Vector Databases and Search Engines",
+          "scope": "RAG Frameworks, Tools & Implementation",
+          "start": 75,
+          "count": 6
+        },
+        {
+          "title": "Evaluation Frameworks",
+          "scope": "RAG Frameworks, Tools & Implementation",
+          "start": 81,
+          "count": 4
+        },
+        {
+          "title": "LangGraph (Stateful and Agentic Workflows)",
+          "scope": "RAG Frameworks, Tools & Implementation",
+          "start": 85,
+          "count": 5
+        },
+        {
+          "title": "Production RAG Systems & Architecture",
+          "scope": "Production RAG Systems & Architecture",
+          "start": 90,
+          "count": 10
+        },
+        {
+          "title": "Scalability and Throughput",
+          "scope": "Production RAG Systems & Architecture",
+          "start": 100,
+          "count": 10
+        },
+        {
+          "title": "Observability and Monitoring",
+          "scope": "Production RAG Systems & Architecture",
+          "start": 110,
+          "count": 10
+        },
+        {
+          "title": "Scenario-Based Questions",
+          "scope": "Production RAG Systems & Architecture",
+          "start": 120,
+          "count": 5
+        },
+        {
+          "title": "System Design & Architecture",
+          "scope": "Use Case 1: Legal and Compliance RAG Systems for Regulatory Knowledge",
+          "start": 125,
+          "count": 5
+        },
+        {
+          "title": "Retrieval and Accuracy",
+          "scope": "Use Case 1: Legal and Compliance RAG Systems for Regulatory Knowledge",
+          "start": 130,
+          "count": 5
+        },
+        {
+          "title": "Risk and Guardrails",
+          "scope": "Use Case 1: Legal and Compliance RAG Systems for Regulatory Knowledge",
+          "start": 135,
+          "count": 5
+        },
+        {
+          "title": "Evaluation and Production",
+          "scope": "Use Case 1: Legal and Compliance RAG Systems for Regulatory Knowledge",
+          "start": 140,
+          "count": 3
+        },
+        {
+          "title": "Architecture & Data",
+          "scope": "Use Case 2: Healthcare Knowledge RAG Systems for Medical Information Retrieval",
+          "start": 143,
+          "count": 5
+        },
+        {
+          "title": "Safety and Risk",
+          "scope": "Use Case 2: Healthcare Knowledge RAG Systems for Medical Information Retrieval",
+          "start": 148,
+          "count": 5
+        },
+        {
+          "title": "Retrieval and Evaluation",
+          "scope": "Use Case 2: Healthcare Knowledge RAG Systems for Medical Information Retrieval",
+          "start": 153,
+          "count": 5
+        },
+        {
+          "title": "Scalability",
+          "scope": "Use Case 2: Healthcare Knowledge RAG Systems for Medical Information Retrieval",
+          "start": 158,
+          "count": 2
+        },
+        {
+          "title": "System Design",
+          "scope": "Use Case 3: Enterprise Knowledge Base RAG Systems for Internal Organizational Knowledge",
+          "start": 160,
+          "count": 5
+        },
+        {
+          "title": "Retrieval and Query Handling",
+          "scope": "Use Case 3: Enterprise Knowledge Base RAG Systems for Internal Organizational Knowledge",
+          "start": 165,
+          "count": 5
+        },
+        {
+          "title": "Production and Monitoring",
+          "scope": "Use Case 3: Enterprise Knowledge Base RAG Systems for Internal Organizational Knowledge",
+          "start": 170,
+          "count": 5
+        }
+      ]
     }
   ],
   "mcp": [
