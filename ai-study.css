@@ -29,14 +29,6 @@ main:has(> .ai-study-index) > .page-heading h1{font-weight:var(--weight-label)}
 .ai-note-transcript .ai-note-labels{margin:0;padding:0;list-style:none}
 .ai-note-labels li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:3px 0}
 .ai-note-labels li span + span{color:var(--muted)}
-.ai-study-points{
-  max-width:76ch;margin:4px 0 18px;padding-inline-start:1.4em;
-  color:var(--study-ink);line-height:var(--leading-body)
-}
-.ai-study-points li + li{margin-top:7px}
-.ai-study-points li::marker{color:var(--mint)}
-.ai-study-answer summary{width:fit-content;color:var(--mint);font-weight:var(--weight-label);cursor:pointer}
-.ai-study-answer p{margin:8px 0 0}
 .structured-study-library h2{margin:0}
 .structured-study-library h2,.structured-interview-group .topic-card h2{font-weight:600}
 .structured-study-library .topic-card{min-height:96px}

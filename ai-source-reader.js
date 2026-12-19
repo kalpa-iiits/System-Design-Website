@@ -138,7 +138,7 @@ function aiSourceReader(topic, source, requestedPart) {
       </div>
     </section>
     <footer class="revision-footer">
-      <a class="btn" href="${aiStudyLink(topic)}">All notes and cards</a>
+      <a class="btn" href="${aiStudyLink(topic)}">All study notes</a>
       <nav class="revision-adjacent" aria-label="Adjacent ${source.unit.toLowerCase()}s">
         ${step(-1, 'Previous ' + source.unit.toLowerCase(), '←')}${step(1, 'Next ' + source.unit.toLowerCase(), '→')}
       </nav>

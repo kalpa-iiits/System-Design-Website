@@ -16,8 +16,7 @@ function structuredStudyHome(topic) {
         <h2><a class="card-link" href="${structuredStudyLink(topic, 'interview')}">Interview questions</a></h2>
         <div class="card-foot">${interview.count} questions across ${interview.groups.length} topics<span class="arrow" aria-hidden="true">↗</span></div>
       </article>
-    </div>
-    ${aiRevisionIndex(topic)}`;
+    </div>`;
 }
 
 function structuredStudyEntries(topic, source, query = '') {
