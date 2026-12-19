@@ -165,8 +165,17 @@ const lldClassModels = {
   ]],
 };
 
-function lldClassDiagram(question) {
+function lldClassDiagram(question, pattern = false) {
+  if (pattern) {
+    const [participants, trace] = patternDiagrams[question];
+    const classes = participants.map(([name, detail, parent, relation]) => [name, detail, '', parent, relation]);
+    return classDiagramLayout(question, classes, trace.map(([index]) => index), trace.map(([,note]) => note));
+  }
   const [scenario, classes] = lldClassModels[question];
+  return classDiagramLayout(scenario, classes, classes.map((_,i) => i));
+}
+
+function classDiagramLayout(scenario, classes, steps, stepNotes) {
   const nodeWidth = 212, nodeHeight = 68, column = 318, row = 92, margin = 18;
   const depth = [], centerY = [];
   let leaves = 0;
@@ -190,5 +199,5 @@ function lldClassDiagram(question) {
   });
   return {title:'Class diagram · ' + scenario, size:[2 * margin + column * Math.max(...depth) + nodeWidth,
     2 * margin + nodeHeight + row * (leaves - 1)], components, canvas:{nodes, edges},
-    routes:[[scenario, classes.map((_,i) => i)]]};
+    stepNotes, routes:[[scenario, steps]]};
 }

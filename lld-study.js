@@ -100,7 +100,7 @@ print(checkout.pay(1200), checkout.pay(6000))`, 'approved declined'],
   for (const [group, patterns] of lldPatternGroups) {
     lessons.push([group, patterns.map(([name, when, example, code, output, check]) => {
       patternRoutes.set(name, '#lld/guide/' + nextCard++);
-      return [name, when, example, check, [['code', code], ['output', output]]];
+      return [name, when, example, check, [['code', code], ['output', output], ['pattern-diagram', name]]];
     })]);
   }
   function patternLinks(names) {

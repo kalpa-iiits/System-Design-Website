@@ -61,7 +61,7 @@ class RequestWalkthrough extends HTMLElement {
     if (this.diagram) return;
     let file, source, title, alt;
     if (this.dataset.lld) {
-      this.diagram = lldClassDiagram(this.dataset.lld);
+      this.diagram = lldClassDiagram(this.dataset.lld, this.hasAttribute('data-pattern'));
       file = 'lld-' + this.dataset.lld.toLowerCase().replace(/[^a-z0-9]+/g, '-');
       title = this.diagram.title;
     } else if (this.dataset.figure) {
@@ -96,7 +96,7 @@ class RequestWalkthrough extends HTMLElement {
     this.innerHTML = `<section class="walkthrough" aria-label="${plainText(this.topic ? this.topic.title + ' architecture diagram' : title)}">
       <div class="walkthrough-heading">
         <${headingTag}>${plainText(title)}</${headingTag}>
-        <p>${this.dataset.lld ? 'Click a class to inspect its role, or use Next to trace the request.' : this.diagram.reference ? 'Click an entry or use Next to review each one.' : 'Click a component or use Next to follow the selected path.'}</p>
+        <p>${this.hasAttribute('data-pattern') ? 'Choose a participant or use Next to trace the Python example.' : this.dataset.lld ? 'Click a class to inspect its role, or use Next to trace the request.' : this.diagram.reference ? 'Click an entry or use Next to review each one.' : 'Click a component or use Next to follow the selected path.'}</p>
       </div>
       ${this.alternatives?.length > 1 ? `<div class="walkthrough-scenarios" role="group" aria-label="Diagram paths">
         ${this.alternatives.map(({name},i) => `<button type="button" class="filter" data-variant="${i}" aria-pressed="${i === this.variant}">${plainText(name)}</button>`).join('')}
@@ -194,7 +194,7 @@ class RequestWalkthrough extends HTMLElement {
   updateSelection(index, focus = false) {
     const inPath = this.inspected === null;
     const [,,,,name, note] = this.diagram.components[index];
-    const explanation = note || (this.topic && componentGuide(this.topic, name));
+    const explanation = (inPath && this.diagram.stepNotes?.[this.stepIndex]) || note || (this.topic && componentGuide(this.topic, name));
     const completed = new Set(this.steps.slice(0,this.stepIndex));
     this.nodes.forEach((node, i) => {
       if (i === index) node.setAttribute('aria-current', 'step');

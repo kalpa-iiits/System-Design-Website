@@ -87,6 +87,7 @@ function structuredStudyBody(card, source) {
     }
     if (kind === 'output-status') return `<p class="rag-output-status">${plainText(value)}</p>`;
     if (kind === 'output-format' || kind === 'output-example') return `<div class="backend-example"><div class="backend-example-top"><span class="backend-code-language">${kind === 'output-example' ? 'Example output from the notes' : 'Output format · varies by run'}</span></div><pre class="backend-code" tabindex="0">${plainText(value)}</pre></div>`;
+    if (kind === 'pattern-diagram') return `<request-walkthrough data-pattern data-lld="${plainText(value)}" data-level="3"></request-walkthrough>`;
     if (kind === 'output' || kind === 'demo-output' || kind === 'output-png') {
       const result = kind !== 'output-png'
         ? `<pre class="backend-code" tabindex="0">${plainText(value)}</pre>`
