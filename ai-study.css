@@ -92,7 +92,57 @@ main:has(> .ai-study-index) > .page-heading h1{font-weight:var(--weight-label)}
   padding: .2em 0;
 }
 
-.ml-topic-group { margin-block: .5rem; padding: 0; }
-.ml-topic-group > summary { padding: .8rem 1rem; cursor: pointer; font-size: var(--type-subheading); font-weight: 600; }
-.ml-topic-group > summary::marker { color: var(--accent, #80e7ce); }
-.ml-topic-group > .ai-study-index { margin: 0; border: 0; box-shadow: none; }
+.ml-topic-group {
+  margin-block: 8px;
+  padding: 0;
+  border-radius: var(--study-radius);
+  background: var(--surface);
+}
+.ml-topic-group > summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 16px);
+  padding: 10px clamp(12px, 2vw, 20px);
+  cursor: pointer;
+  list-style: none;
+  border-radius: inherit;
+}
+.ml-topic-group > summary::-webkit-details-marker { display: none; }
+.ml-topic-group > summary:hover { background: var(--surface-hover); }
+.ml-topic-group > summary:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; }
+.ml-topic-number {
+  display: grid;
+  place-items: center;
+  width: 2.4em;
+  height: 2.4em;
+  border: 1px solid var(--study-border);
+  border-radius: 8px;
+  background: var(--study-surface);
+  font: var(--type-caption) var(--mono);
+  color: var(--blue);
+}
+.ml-topic-title { font-weight: 550; line-height: var(--leading-control); }
+.ml-topic-group small { color: var(--muted); font-size: var(--type-caption); white-space: nowrap; }
+.ml-chevron {
+  width: 8px;
+  height: 8px;
+  margin-inline: 3px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.ml-topic-group[open] { border-color: var(--study-border); }
+.ml-topic-group[open] > summary {
+  background: linear-gradient(105deg, #1b3335, var(--study-surface) 65%);
+  border-radius: var(--study-radius) var(--study-radius) 0 0;
+}
+.ml-topic-group[open] .ml-topic-number { color: var(--mint); border-color: #41605f; }
+.ml-topic-group[open] .ml-chevron { transform: rotate(225deg); border-color: var(--mint); }
+.ml-topic-group > .ai-study-index {
+  margin: 0;
+  padding: 2px clamp(12px, 2vw, 20px);
+  border: 0;
+  border-top: 1px solid var(--border);
+  box-shadow: none;
+}

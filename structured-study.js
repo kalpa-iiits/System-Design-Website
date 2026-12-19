@@ -36,7 +36,13 @@ function structuredStudyEntries(topic, source, query = '') {
         const visible = cards.slice(group.start, group.start + group.count).filter(card => matches(group.title + ' ' + card.title));
         if (!visible.length) return '';
         if (topic.id === 'ml') {
-          return `<details class="ml-topic-group panel"${terms.length ? ' open' : ''}><summary>${plainText(group.title)}</summary>${rows(visible)}</details>`;
+          const [number, title] = group.title.split(/\. (.*)/);
+          const count = visible.length;
+          return `<details class="ml-topic-group panel"${terms.length ? ' open' : ''}>
+            <summary><span class="ml-topic-number">${plainText(number.padStart(2, '0'))}</span>
+              <span class="ml-topic-title">${plainText(title)}</span>
+              <small>${count} ${count === 1 ? 'lesson' : 'lessons'}</small><span class="ml-chevron" aria-hidden="true"></span>
+            </summary>${rows(visible)}</details>`;
         }
         return `<section><h2 class="ai-study-heading">${plainText(group.title)}</h2>${rows(visible)}</section>`;
       }).join('');
