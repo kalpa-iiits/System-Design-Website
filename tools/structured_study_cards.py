@@ -434,7 +434,11 @@ def interview_cards(lines, redact):
 
 def rag_study_cards(path, mode, redact):
     lines = pdf_lines(path)
-    return guide_chapters(lines, redact) if mode == "guide" else interview_cards(lines, redact)
+    cards, groups = guide_chapters(lines, redact) if mode == "guide" else interview_cards(lines, redact)
+    for card in cards:
+        card["blocks"] = [block for block in card["blocks"]
+                          if not (block[0] == "code-label" and PROMPT.fullmatch(block[1]))]
+    return cards, groups
 
 
 MCP_CHAPTERS = (
