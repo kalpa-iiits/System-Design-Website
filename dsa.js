@@ -246,7 +246,13 @@ function dsaProblemView(topic, index) {
         </details>` : ''}
       </article>
       <section class="panel dsa-scroll dsa-editor-panel" aria-labelledby="dsa-editor-heading">
-        <div class="dsa-panel-heading"><h2 id="dsa-editor-heading">Python editor</h2><button type="button" class="btn" data-dsa="reset">Reset starter</button></div>
+        <div class="dsa-panel-heading">
+          <h2 id="dsa-editor-heading">Python editor</h2>
+          <div class="actions">
+            <button type="button" class="btn" data-dsa-suggest aria-controls="dsa-editor-suggestions">Suggestions</button>
+            <button type="button" class="btn" data-dsa="reset">Reset starter</button>
+          </div>
+        </div>
         ${dsaCodeEditor('dsa-editor', progress.code ?? starter, 'aria-labelledby="dsa-editor-heading" aria-describedby="dsa-indent-help"')}
         <p id="dsa-indent-help" class="dsa-status"><kbd>Ctrl</kbd>+<kbd>Space</kbd> shows suggestions. <kbd>Tab</kbd> indents and <kbd>Shift</kbd>+<kbd>Tab</kbd> unindents. Press <kbd>Esc</kbd> then <kbd>Tab</kbd> to move focus.</p>
         <details class="dsa-details">

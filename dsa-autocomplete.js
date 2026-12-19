@@ -379,10 +379,13 @@ function showDsaSignature(editor) {
 dsaRoot.addEventListener('input', ({target, isComposing, inputType}) => {
   if (!isDsaCompletionEditor(target) || dsaApplyingCompletion || isComposing) return;
   dsaDismissedSignature = undefined;
-  if (!inputType || ['insertText', 'insertReplacementText', 'insertFromComposition'].includes(inputType)
-    || inputType.startsWith('delete')) showDsaCompletions(target);
+  if (!inputType || inputType.startsWith('delete') || (inputType.startsWith('insert')
+    && inputType !== 'insertLineBreak' && inputType !== 'insertParagraph')) showDsaCompletions(target);
   else closeDsaCompletion();
   showDsaSignature(target);
+});
+dsaRoot.addEventListener('compositionend', ({target}) => {
+  if (isDsaCompletionEditor(target)) showDsaCompletions(target);
 });
 dsaRoot.addEventListener('selectionchange', ({target}) => {
   if (isDsaCompletionEditor(target) && target === document.activeElement) showDsaSignature(target);
@@ -416,6 +419,13 @@ dsaRoot.addEventListener('pointerdown', event => {
   else if (!event.target.closest('.dsa-suggestions')) closeDsaCompletion();
 });
 dsaRoot.addEventListener('click', ({target}) => {
+  if (target.closest('[data-dsa-suggest]')) {
+    const editor = dsaRoot.querySelector('#dsa-editor');
+    editor.focus();
+    showDsaCompletions(editor, true);
+    showDsaSignature(editor);
+    return;
+  }
   const option = target.closest('[data-dsa-option]');
   if (option && dsaCompletion) acceptDsaCompletion(Number(option.dataset.dsaOption));
 });
