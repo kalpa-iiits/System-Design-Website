@@ -8,8 +8,8 @@ const results = document.querySelector('#search-results');
 const storageKey = 'system-atlas.progress.v1';
 const number = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
 const navigation = [
-  ['overview','Overview','▦'], ['topics','HLD','▤'], ['backend','Backend','⌘'], ['dsa','DSA','◇'],
-  ...aiStudyTopics.map(({id, nav, icon}) => [id, nav, icon]),
+  ['overview','Overview','▦'], ['topics','HLD','▤'], [lldTopic.id,lldTopic.nav,lldTopic.icon], ['backend','Backend','⌘'], ['dsa','DSA','◇'],
+  ...aiStudyTopics.filter(topic => topic !== lldTopic).map(({id, nav, icon}) => [id, nav, icon]),
 ];
 const supportingViews = {reader:'Chapter reader', flashcards:'Flashcards', quiz:'Quiz mode', lab:'Architecture lab', saved:'Saved topics'};
 const questionsPerTopic = interviewQuestionGroups(topics[0]).reduce((count, [, questions]) => count + questions.length, 0);

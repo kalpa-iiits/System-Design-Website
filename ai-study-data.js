@@ -1,6 +1,8 @@
 'use strict';
 
+const lldTopic = {id:'lld', title:'Low-Level Design', nav:'LLD', icon:'▧', tone:'mint'};
 const aiStudyTopics = [
+  lldTopic,
   {
     id: 'ai-security', title: 'AI Security', nav: 'AI Security', icon: '⬡', tone: 'mint',
     summary: 'Observability, guardrails, gateways, evaluations, and safe memory.',

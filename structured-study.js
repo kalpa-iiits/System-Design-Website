@@ -159,6 +159,7 @@ function structuredStudyCard(topic, source, index) {
       </div>
       <div class="chapter-fragment ai-note-fragment structured-study-fragment" role="region" aria-labelledby="structured-card-title" tabindex="0">
         <h2 id="structured-card-title">${plainText(card.title)}</h2>
+        ${card.prompt ? '<p>' + plainText(card.prompt) + '</p>' : ''}
         ${interview ? '<details class="backend-answer"><summary>Reveal answer</summary>' + cardBody + '</details>' : cardBody}
       </div>
     </section>
