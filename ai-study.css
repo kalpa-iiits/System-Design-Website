@@ -59,3 +59,5 @@ main:has(> .ai-study-index) > .page-heading h1{font-weight:var(--weight-label)}
 .walkthrough-transport,.walkthrough-protocol{position:absolute;color:#b9c8e3;font:clamp(8px,1.47cqi,12px) var(--mono)}
 .walkthrough-transport{transform:translateY(-50%)}
 .walkthrough-protocol{bottom:3%;inset-inline:0;margin:0;text-align:center}
+
+.rag-chart{margin:0}.rag-chart img{display:block;max-width:100%;height:auto}.rag-output-status{color:var(--muted)}

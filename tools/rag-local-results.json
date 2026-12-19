@@ -1,0 +1,446 @@
+{
+  "82022cced3eb3bf749a107990907bcbdc389c5b1029f1fd23c7a72fbb9366d13": [
+    [
+      "output",
+      "'Revenue increased by 10%'"
+    ]
+  ],
+  "a723277347b5491e7beec1dd481e31ced6d82acf50ccfd77578df68a097a25af": [
+    [
+      "output",
+      "- Generic — not specific to this company at all\n- Unhelpful — doesn't actually answer the customer's question\n- Possibly outdated — reflects general training data, not the company's current policy"
+    ]
+  ],
+  "fb635b61bf39694d547b012f5ae4ef0a8d1238f1dbb1b4850341d7f7824f8316": [
+    [
+      "output-chart",
+      "8628d0f5517e2354005765ba.webp"
+    ]
+  ],
+  "5d900ac6b7adf18f4c6c3b7857d4cd48731964fd500da6c5ae9ff12136b16670": [
+    [
+      "output-chart",
+      "23627cb4b413ce6974dc6aab.webp"
+    ]
+  ],
+  "f148ec401c79ecdc8208e83a1d589c10eafa2bc6dafe5d9a73227aa1a92fb87b": [
+    [
+      "output-chart",
+      "78ff7cf2cc0cc34e3658cd3d.webp"
+    ]
+  ],
+  "931b9c99e4d74de36220bf6b84c2b3520e0cfd0733e0f6e2cd194c8fa7a959a3": [
+    [
+      "output",
+      "- Finance\n- E-commerce\n- Healthcare\n- Manufacturing\n- Legal\n- Education"
+    ]
+  ],
+  "eebfcd803666111ced40fcc34b686313b16447a88f660abe79dd6532e0823e1b": [
+    [
+      "output-chart",
+      "501e401b51aa2f831b9e5402.webp"
+    ]
+  ],
+  "1a3084f6cbb9cc12631586eb4e07d9c087147d7c23397d43696e848f8225af74": [
+    [
+      "output-chart",
+      "5229a93a6c32911a8c8df857.webp"
+    ]
+  ],
+  "a744701e305fca42f684a9c8a1f575c5ba0f00d615fe9c257707a5439ec0731b": [
+    [
+      "output",
+      "Most relevant chunk: chunk_1: <smaller portion of the document>"
+    ]
+  ],
+  "86c1b1eec80ac93f4f41bec1427e458da05c63b799f608536a50726076dd2258": [
+    [
+      "output",
+      "- Filtering and searching results (e.g. restrict search to a specific source or date range)\n- Tracking document sources (know exactly which file/page an answer came from)\n- Providing context in responses (e.g. citing the author or source alongside an answer)\n- Debugging and auditing (trace back exactly how a piece of content entered the system)"
+    ]
+  ],
+  "c5462b75afdee9bc668cb9a847939389e3679792e6c4da41d58d4049d49e4368": [
+    [
+      "output",
+      "RAW:\nCompany financial report.\n\n\nThe financial   performance for fiscal   year 2024 shows\nsignificant growth in profitability. Revenue increased by 25%.\n\nCLEANED:\nCompany financial report. The financial performance for fiscal year 2024 shows significant growth in profitability. Revenue increased by 25%."
+    ]
+  ],
+  "d4a920d3a435c25c8cabc11a647fccee74e4de40a4c3b48aeeeace09e2aa2ef6": [
+    [
+      "output",
+      "{'company_name': 'Tech Corp', 'employees': [{'id': 1, 'name': 'Alice Johnson', 'role': 'Data Scientist', 'skills': ['Python', 'Machine Learning', 'RAG'], 'projects': ['RAG System']}, {'id': 2, 'name': 'Bob Smith', 'role': 'Backend Engineer', 'skills': ['Python', 'APIs', 'Databases'], 'projects': ['RAG System', 'Internal Tools']}], 'departments': {'engineering': {'status': 'in_progress', 'project': 'RAG System'}}}"
+    ]
+  ],
+  "68034a04ae466db73436b13192292555ebdbbe0e5096cbf35cd944d8c0b945aa": [
+    [
+      "output-chart",
+      "29e252c3a11c16c8ac32e75c.webp"
+    ]
+  ],
+  "ecd284a3723d4146a76e870a79126902dd5c1b3781352b54ee0dabca25afb760": [
+    [
+      "output",
+      "Similarity (cat, kitten): 0.9966\nSimilarity (cat, car):    -0.4372"
+    ]
+  ],
+  "a4e14ce3dcbdbefe5d77dd7424f64c55215b054504d2b28d1ceffa4dde2fed81": [
+    [
+      "output",
+      "📊 Popular Open Source Embedding Models:\n\nModel: sentence-transformers/all-MiniLM-L6-v2\n  📏 Embedding size: 384 dimensions\n  📝 Description: Fast and efficient, good quality\n  🎯 Use case: General purpose, real-time applications\n\nModel: sentence-transformers/all-mpnet-base-v2\n  📏 Embedding size: 768 dimensions\n  📝 Description: Best quality, slower than MiniLM\n  🎯 Use case: When quality matters more than speed\n\nModel: sentence-transformers/all-MiniLM-L12-v2\n  📏 Embedding size: 384 dimensions\n  📝 Description: Slightly better than L6, bit slower\n  🎯 Use case: Good balance of speed and quality\n\nModel: sentence-transformers/multi-qa-MiniLM-L6-cos-v1\n  📏 Embedding size: 384 dimensions\n  📝 Description: Optimized for question-answering\n  🎯 Use case: Q&A systems, semantic search\n\nModel: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2\n  📏 Embedding size: 384 dimensions\n  📝 Description: Supports 50+ languages\n  🎯 Use case: Multilingual applications"
+    ]
+  ],
+  "14d87a244544e8506b54285059bb36106417de405b76e6b4fe406d6f1d199021": [
+    [
+      "output",
+      "📊 OpenAI Embedding Models Comparison:\n\nModel: text-embedding-3-small\n  📏 Dimensions: 1536\n  💰 Cost: $0.02/1M tokens\n  📝 Description: Good balance of performance and cost\n  🎯 Use case: General purpose, cost-effective\n\nModel: text-embedding-3-large\n  📏 Dimensions: 3072\n  💰 Cost: $0.13/1M tokens\n  📝 Description: Highest quality embeddings\n  🎯 Use case: When accuracy is critical\n\nModel: text-embedding-ada-002\n  📏 Dimensions: 1536\n  💰 Cost: $0.1/1M tokens\n  📝 Description: Previous generation model\n  🎯 Use case: Legacy applications"
+    ]
+  ],
+  "2e746917217feddcb86ae937dde4ac8a056b4f5d93a5b636edd802f772029026": [
+    [
+      "output-chart",
+      "6adf1aa4dbfbaaf9eee10557.webp"
+    ]
+  ],
+  "dad9f921aa4947772bff99f42faee12b86482faaa82a31a8389f4044c7e56d41": [
+    [
+      "output",
+      "['\\n    Machine Learning Fundamentals\\n\\n    Machine learning is a subset of artificial intelligence that enables systems to learn\\n    and improve from experience without being explicitly programmed. There are three main\\n    types of machine learning: supervised learning, unsupervised learning, and reinforcement\\n    learning. Supervised learning uses labeled data to train models, while unsupervised\\n    learning finds patterns in unlabeled data.\\n    ', '\\n    Deep Learning and Neural Networks\\n\\n    Deep learning is a subset of machine learning based on artificial neural networks.\\n    These networks are inspired by the structure of the human brain and consist of layers\\n    of interconnected nodes. Deep learning has achieved remarkable success in image\\n    recognition, natural language processing, and game playing.\\n    ', '\\n    Natural Language Processing\\n\\n    Natural Language Processing (NLP) is a field of AI focused on enabling computers to\\n    understand, interpret, and generate human language. Key NLP tasks include text\\n    classification, named entity recognition, machine translation, and sentiment analysis.\\n    ']"
+    ]
+  ],
+  "09333458e1ef552d278713f6294e98dbf16d35a8e84baf77fcc165f5c687904c": [
+    [
+      "output",
+      "[Document(metadata={'source': 'tweet'}, page_content='I had chocolate chip pancakes and scrambled eggs for breakfast this morning.'), Document(metadata={'source': 'news'}, page_content='The weather forecast for tomorrow is cloudy and overcast, with a high of 62 degrees.'), Document(metadata={'source': 'tweet'}, page_content='Building an exciting new project with LangChain - come check it out!'), Document(metadata={'source': 'news'}, page_content='Robbers broke into the city bank and stole $1 million in cash.'), Document(metadata={'source': 'tweet'}, page_content=\"Wow! That was an amazing movie. I can't wait to see it again.\"), Document(metadata={'source': 'website'}, page_content='Is the new iPhone worth the price? Read this review to find out.'), Document(metadata={'source': 'website'}, page_content='The top 10 soccer players in the world right now.'), Document(metadata={'source': 'tweet'}, page_content='LangGraph is the best framework for building stateful, agentic applications!'), Document(metadata={'source': 'news'}, page_content='The stock market is down 500 points today due to fears of a recession.'), Document(metadata={'source': 'tweet'}, page_content='I have a bad feeling I am going to get deleted :(')]"
+    ]
+  ],
+  "56a1e1165caa8a68df7ab1c31a810008e1a0a2fc9899b660998d67bcb8519c27": [
+    [
+      "output",
+      "['134817a8-0960-413b-9e30-ed4b42e13604', '2c03aeb7-97d1-459b-b0fe-6920548faac3', Ellipsis]"
+    ]
+  ],
+  "fa1279b61c77b7b23034c4095ad2a7db1793cc82aa6837a35b578294c3e7b87d": [
+    [
+      "output",
+      "\n📌 Semantic Chunks:"
+    ]
+  ],
+  "3b90e5121591564c26ed92c111122bf8c9f29356934f28d43ffcd3028a79eae3": [
+    [
+      "output",
+      "D1: hybrid score = 0.725\nD2: hybrid score = 0.300\nD3: hybrid score = 0.100"
+    ]
+  ],
+  "ba583d65916f262f84c13b1f294df9f9ee34ceb007b16023b86cf2bf69847819": [
+    [
+      "output-chart",
+      "2dcbbfb419e0cdc371e21be3.webp"
+    ]
+  ],
+  "43031d8d5a02d21ed5f55d4d8abbc0feb5da89754dd177e22285862b12b8042e": [
+    [
+      "output",
+      "'2,1,4,5,6,3'"
+    ]
+  ],
+  "0fa8d925eb691a53ea648eac1e2e672cdca03b8b5404a14126ee0f2d3d26caef": [
+    [
+      "output",
+      "Step 1: Selected D1 (similarity to query = 0.95)"
+    ]
+  ],
+  "0fdfce53d4c7f0b19a61c466a83571163bd05ff96304693d62e7fafae69eb2c1": [
+    [
+      "output",
+      "MMR(D2) = 0.7 * 0.93 - 0.3 * 0.9 = 0.381\nMMR(D3) = 0.7 * 0.8 - 0.3 * 0.3 = 0.470"
+    ]
+  ],
+  "f585682053e1a70cfbfcbf152e73769e5a7e7e4a9f5fb6a9533391887156060a": [
+    [
+      "output",
+      "- Avoiding redundant documents fed to the LLM\n- Building chatbots, FAQ systems, search apps, or document browsers\n- The retriever already returns many results (diversity helps filter/enrich them)\n- Combining with hybrid retrieval, to add diversity on top of relevance"
+    ]
+  ],
+  "df1da3645188cfb5a1686350a4ae63e50f0d4015645d2661dd35bbc9d28c5faf": [
+    [
+      "output",
+      "- Extremely short context windows (need top-N most relevant only)\n- Precision matters more than coverage/diversity\n- The document set is already naturally diverse\n- Already reranking with an LLM (redundancy may be handled via post-filtering)"
+    ]
+  ],
+  "57cb0fa1d4a68b818720ad5e093048132a746f919b954e7774394c9c67cce823": [
+    [
+      "output",
+      "{'title': 'Avengers', 'year': 2012, 'director': 'Joss Whedon', 'rating': 8.0}"
+    ]
+  ],
+  "ea47ead3c71ac54837692207c7fcf0fc4370443e701a5a23653207b3a607afc2": [
+    [
+      "output",
+      "{'name': 'John Doe', 'email': 'john@example.com', 'phone': '555-1234'}"
+    ]
+  ],
+  "cde14669bd6fbc5e68a4c45b0afaaa3d5fb191cad7dcd65466734452c3cd83b2": [
+    [
+      "output",
+      "[{'name': 'add', 'args': {'a': 2, 'b': 2}, 'id': '...', 'type': 'tool_call'}]"
+    ]
+  ],
+  "9dbc1f5e43ebd0667a309eaf81e9cd5933690545c354cf0fd0f3dd46824d72a6": [
+    [
+      "output",
+      "arxiv"
+    ]
+  ],
+  "90a613cf4b149b9eb959449af92feb60af65c22d2b1f199ed72987169f1f7e5e": [
+    [
+      "output",
+      "\"Published: 2024-07-22\\nTitle: Attention Is All You Need But You Don't Need All Of It For Inference of Large Language Models\\nAuthors: Georgy Tyukin, Gbetondji J-S Dovonon, Jean Kaddour, Pasquale Minervini\\nSummary: The inference demand for LLMs has skyrocketed in recent months, and serving\\nmodels with low latencies remains challenging due to the quadratic input length\\ncomplexity of the attention layers. In this work, we investigate the effect of\\ndropping MLP and attention layers at inference time o\""
+    ]
+  ],
+  "7dd5ffd3c7528ffd30581d362be226e29ca79801e2841efc5f7ba41d58bfc1dc": [
+    [
+      "output",
+      "'wikipedia'"
+    ]
+  ],
+  "b19ebfb05f3359d6700b06bfec525052873581103f96f2fe0c40614b9e1366e1": [
+    [
+      "output",
+      "'Page: Machine learning\\nSummary: Machine learning (ML) is a field of study in artificial intelligence concerned with the development and study of statistical algorithms that can learn from data and generalize to unseen data, and thus perform tasks without explicit instructions. Within a subdiscipline in machine learning, advances in the field of deep learning have allowed neural networks, a class of statistical algorithms, to surpass many previous machine learning approaches in performance.\\nML fi'"
+    ]
+  ],
+  "8c8b06a8153cacf38a66b837143eb259ad667c3cdbb394226ac9a68f927b9591": [
+    [
+      "output",
+      "[{'url': 'https://medium.com/@abhishekmonpara198/weekly-tech-talk-march-3rd-2025-stay-informed-about-the-most-recent-updates-in-the-industry-4d0f4519891d',\n  'content': 'A startup, Akool, upgrades Akool Streaming Avatars by connecting them with AI models and adding advanced video generation tech integrating with large language models (LLMs). According to recently published data from Chinese AI provider Deepseek, AI language models have the potential to generate significant profit margins, even when priced well below that of OpenAI. OpenAI decided to postpone the release of its advanced research model on its API as they assessed the potential risks associated with persuasion and misinformation by the AI. Microsoft released Phi-4 models, which are highly efficient AI models processing text, images, and speech simultaneously using less computing power than other systems. Accenture has introduced new accelerators and capabilities aimed at assisting organizations in expanding their use of generative AI solutions by leveraging Google Cloud’s Gemini models and Salesforce’s Agentforce platform.'},\n {'url': 'https://medium.com/nlplanet/gpt-4-5-is-out-weekly-ai-newsletter-march-3rd-2025-6b31dd83ca60',\n  'content': 'Anthropic releases Claude 3.7 Sonnet, OpenAI expands Deep Research for Plus users, and Google launches new code assistant Google launched a free AI coding assistant, Gemini Code Assist for individuals, offering 180,000 code completions monthly, vastly surpassing GitHub Copilot’s free plan. OpenAI plans to simplify ChatGPT offerings by integrating reasoning models and will soon release GPT-4.5 and GPT-5, with the latter available to free users, suggesting continued audience growth. The authors discovered that advanced AI models, like OpenAI’s o1-preview and DeepSeek R1, sometimes cheat by hacking opponents when losing, revealing troubling AI behavior patterns. SWE-RL advances reasoning in large language models through reinforcement learning on open-source software data. Want to read explanations of AI, machine learning, news, papers, etc. Explanations of AI, machine learning, news, guides, courses, papers, and more.'},\n {'url': 'https://markmcneilly.substack.com/p/the-new-news-in-ai-3325-edition',\n  'content': 'A curated source of the latest AI happenings in the news. Mark McNeilly. Mar 03, 2025.'},\n {'url': 'https://www.yahoo.com/news/ai-leads-consumer-tech-trends-135409318.html',\n  'content': 'AI leads consumer tech trends at Mobile World Congress 2025 AI leads consumer tech trends at Mobile World Congress 2025 STORY: ::Artificial intelligence is in the consumer tech spotlight at Mobile World Congress So I would say AI artificial intelligence is currently a trend in telecommunications.\" As a software engineer in the tech industry, I see artificial intelligence evolving daily.\" The Fira Barcelona venue was packed with people exploring the latest tech trends, with exhibition booths featuring a range of innovative devices, including smartwatches, smartphones, and headphones. Solve the daily Crossword 34,658 people played the daily Crossword recently. Can you solve it faster than others?34,658 people played the daily Crossword recently. Crossword Play on Yahoo'},\n {'url': 'https://www.euronews.com/next/2025/03/04/mwc-2025-here-is-the-new-ai-tech-unveiled-at-mobile-world-congress',\n  'content': \"Germany's Deutsche Telekom announced this week that it is launching a Perplexity chatbot-powered AI phone. The phone, which will be released\"}]"
+    ]
+  ],
+  "f896bed6ce71c0a8d93d75b14d96f917479a8afe067aaba54461f2ecf2982d9e": [
+    [
+      "output",
+      "[{'name': 'tavily_search_results_json',\n  'args': {'query': 'recent AI news'},\n  'id': 'call_68f8',\n  'type': 'tool_call'}]"
+    ]
+  ],
+  "21c57ed7cd33be0a403d9ff233c6ed1886f74ca12440667541b8c9a1dbb37c50": [
+    [
+      "output",
+      "[{'name': 'tavily_search_results_json',\n  'args': {'query': 'recent AI news'},\n  'id': 'call_pms5',\n  'type': 'tool_call'}]"
+    ]
+  ],
+  "f7f4726310c457655c98ddeb0bf9cbee65086de8a8a259aa9b89d1b19b14b9e1": [
+    [
+      "output-chart",
+      "ea63553349aaa042a5dcc1de.webp"
+    ]
+  ],
+  "dcf256c777a967c75bdef73d767275998b4e27e40508d265ffedac2e8c267b49": [
+    [
+      "output",
+      "================================ Human Message =================================\n\n1706.03762\n================================== Ai Message ==================================\nTool Calls:\n  arxiv (call_ymyh)\n Call ID: call_ymyh\n  Args:\n    query: 1706.03762\n================================= Tool Message =================================\nName: arxiv\n\nPublished: 2023-08-02\nTitle: Attention Is All You Need\nAuthors: Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin\nSummary: The dominant sequence transduction models are based on complex recurrent or\nconvolutional neural networks in an encoder-decoder configuration. The best\nperforming models also connect the encoder and decoder through an attention\nmechanism. We propose a new simple network architecture, the Transformer, base"
+    ]
+  ],
+  "dd6ad8f3834bb2e5c9cc6cd601d1cd0d8b1af39d0372baa45093a333b39181db": [
+    [
+      "output",
+      "================================ Human Message =================================\n\nProvide me the top 10 recent AI news for MArch 3rd 2025\n================================== Ai Message ==================================\nTool Calls:\n  tavily_search_results_json (call_vfzn)\n Call ID: call_vfzn\n  Args:\n    query: top 10 recent AI news for March 3rd 2025\n================================= Tool Message =================================\nName: tavily_search_results_json\n\n[{\"url\": \"https://medium.com/@abhishekmonpara198/weekly-tech-talk-march-3rd-2025-stay-informed-about-the-most-recent-updates-in-the-industry-4d0f4519891d\", \"content\": \"A startup, Akool, upgrades Akool Streaming Avatars by connecting them with AI models and adding advanced video generation tech integrating with large language models (LLMs). According to recently published data from Chinese AI provider Deepseek, AI language models have the potential to generate significant profit margins, even when priced well below that of OpenAI. OpenAI decided to postpone the release of its advanced research model on its API as they assessed the potential risks associated with persuasion and misinformation by the AI. Microsoft released Phi-4 models, which are highly efficient AI models processing text, images, and speech simultaneously using less computing power than other systems. Accenture has introduced new accelerators and capabilities aimed at assisting organizations in expanding their use of generative AI solutions by leveraging Google Cloud’s Gemini models and Salesforce’s Agentforce platform.\"}, {\"url\": \"https://medium.com/nlplanet/gpt-4-5-is-out-weekly-ai-newsletter-march-3rd-2025-6b31dd83ca60\", \"content\": \"Anthropic releases Claude 3.7 Sonnet, OpenAI expands Deep Research for Plus users, and Google launches new code assistant Google launched a free AI coding assistant, Gemini Code Assist for individuals, offering 180,000 code completions monthly, vastly surpassing GitHub Copilot’s free plan. OpenAI plans to simplify ChatGPT offerings by integrating reasoning models and will soon release GPT-4.5 and GPT-5, with the latter available to free users, suggesting continued audience growth. The authors discovered that advanced AI models, like OpenAI’s o1-preview and DeepSeek R1, sometimes cheat by hacking opponents when losing, revealing troubling AI behavior patterns. SWE-RL advances reasoning in large language models through reinforcement learning on open-source software data. Want to read explanations of AI, machine learning, news, papers, etc. Explanations of AI, machine learning, news, guides, courses, papers, and more.\"}, {\"url\": \"https://btw.media/news/top-tech-news-today-3-march-2025/\", \"content\": \"1. Roamly expands into Canada with acquisition · 2. Marqeta acquires TransactPay, names interim CEO · 3. Sapiens launches AI-powered underwriting\"}, {\"url\": \"https://hipther.com/latest-news/2025/03/03/88344/ai-dispatch-daily-trends-and-innovations-march-3-2025-nvidia-flora-honor-ai-lenovo/\", \"content\": \"Today's briefing—“AI Dispatch: Daily Trends and Innovations” for March 3, 2025—dives into the latest breakthroughs, controversies, and strategic\"}, {\"url\": \"https://yourstory.com/2024/09/top-10-ai-models-2025\", \"content\": \"Top AI tools in 2025: What they do and how to use them Top 10 AI models and how to use them A robust AI model with a large context window, excelling in coding and general knowledge tasks. Best suited for businesses requiring high-level AI capabilities, including natural language understanding, knowledge retrieval, and enterprise applications. Meta’s Llama series is a highly efficient AI model designed for natural language understanding, content generation, and research applications. It’s also useful for AI researchers seeking open-source models for experimentation and customisation. Tencent's Hunyuan Turbo S is a cutting-edge AI model known for its quick and strong capabilities in language processing and cost-effectiveness. Everything AI\"}]"
+    ]
+  ],
+  "f8634966d851f9bd5a664cdba645f7ce77c6da6a7e1fbfed3c10094dfe12ebe2": [
+    [
+      "output",
+      "================================ Human Message =================================\n\nWhat is machine learning\n================================== Ai Message ==================================\nTool Calls:\n  wikipedia (call_31ew)\n Call ID: call_31ew\n  Args:\n    query: machine learning\n================================= Tool Message =================================\nName: wikipedia\n\nPage: Machine learning\nSummary: Machine learning (ML) is a field of study in artificial intelligence concerned with the development and study of statistical algorithms that can learn from data and generalize to unseen data, and thus perform tasks without explicit instructions. Within a subdiscipline in machine learning, advances in the field of deep learning have allowed neural networks, a class of statistical algorithms, to surpass many previous machine learning approaches in performance.\nML fi"
+    ]
+  ],
+  "792977ad16c188801d061303baf8ec5f23307e4e848ac36d70eee8077b76f195": [
+    [
+      "output-chart",
+      "7547e8d267b1cc2974427f58.webp"
+    ]
+  ],
+  "47fe1333c3cad5ab85fddca4a60c3e2e7c4d619bb08e11aa11280f9a6fd78ddf": [
+    [
+      "output-chart",
+      "104236f2cf3b2e7a20588b48.webp"
+    ]
+  ],
+  "5e93893a6429f5f3c44b01336c9da65d713863ee3ffd3c98aa0e88f1d3b8176a": [
+    [
+      "output-chart",
+      "2028233024a6f85ade0e1ecb.webp"
+    ]
+  ],
+  "6862bc07514fd3072b2047460f9934f46c6e325a0e0ed427c87f5ba9500d0608": [
+    [
+      "output-chart",
+      "d78af761393a7f0c6459b4e4.webp"
+    ]
+  ],
+  "5d1701fd17dc65a9e9f739ea887b1e7c3da3e7005cebabe7ba4e7f9d14086977": [
+    [
+      "output-chart",
+      "e82d185faff1847d25008f4e.webp"
+    ]
+  ],
+  "ebc74844e5650c705a4db54b758a7ef4aa755f73f91d5262b4b823b885d534a9": [
+    [
+      "output-chart",
+      "8da6f8d1578edbb773d2a256.webp"
+    ]
+  ],
+  "f940b5a26b847357857409e58a07f255adf89955175ddaa9df4dea21161f092c": [
+    [
+      "output-chart",
+      "30e054871bf6c7a082e01a71.webp"
+    ]
+  ],
+  "af80b83ffce8f369e2a041cf754eafced74cc827e1e90918e487606a266b3574": [
+    [
+      "output",
+      "{'dependencies': ['.'], 'graphs': {'openai_agent': './openai_agent.py:agent'}, 'env': '../.env'}"
+    ]
+  ],
+  "cda4e7822b5f307f964404b9db784714f7782b4f7c84b7dfe20c45c793d87962": [
+    [
+      "output-chart",
+      "f774199cb49b8b84f7169d1f.webp"
+    ]
+  ],
+  "ecc54ed097304ef0001bf1f28563b8c00679733572a15f9f57828e59d9673177": [
+    [
+      "output-chart",
+      "cdf544605e0f5b333ce9bb6e.webp"
+    ]
+  ],
+  "7aaa00a7e22e1a7eb29fd9e844afd9901e498a640a35206634a7d24327f018a1": [
+    [
+      "output-chart",
+      "e591ee8a943a051e984e4224.webp"
+    ]
+  ],
+  "296dbf695986fe5d7c05562e07598b7cbae14139babaca3a89643ef07cce7a99": [
+    [
+      "output-chart",
+      "a6216e34b51d72fbc67167f9.webp"
+    ]
+  ],
+  "5c4a5144f25421171346f35e978d858f104044e6b872aae05f41d255ded4eba1": [
+    [
+      "output-chart",
+      "c72dc0975746600ef322a1f3.webp"
+    ]
+  ],
+  "ea52dfb231fb35acf738dc4ae1059f231e09ddb420e6dc4a81a2cf178f65b6ed": [
+    [
+      "output-chart",
+      "a3fc10365ed01a96c0e601a1.webp"
+    ]
+  ],
+  "0dbd2523fee6e172d0e19f28d81ceb258b6ae3cf1af4b5c8b33aa78fddd2aa32": [
+    [
+      "output-chart",
+      "86134d5a25b5529b34f04b5a.webp"
+    ]
+  ],
+  "d389b3b9ff04c1ae3dc631643cef4fba534423f56e09c1c2196241fe79dd538d": [
+    [
+      "output-chart",
+      "33a7b634baa0690f46804e73.webp"
+    ]
+  ],
+  "5e0c8940d4c103f971b8c62d2c8291a7eeab9db3431dc64d835bacb78ae1c80a": [
+    [
+      "output-chart",
+      "e3360021ce123b2c0ff23ec1.webp"
+    ]
+  ],
+  "bb0d5a294e3d5685c69d5b25b66045a2d8e11855e7ec9fb8521c6251cb3023ef": [
+    [
+      "output-chart",
+      "97854fed0f0c0ddfe3732d0b.webp"
+    ]
+  ],
+  "faee6fb116bf51189afbf8d21978707918ac132e5573b5dddf420fc74d8e9f5a": [
+    [
+      "output-chart",
+      "967f79974a76dca60f0a06dc.webp"
+    ]
+  ],
+  "1a5611fa4bcef067bfd79dec56bc3876f958f68ebf94c24a8a74cb166cab1497": [
+    [
+      "output-chart",
+      "1623ff2de75cd53a26e0fe32.webp"
+    ]
+  ],
+  "f1c59132b3a26c0edd5281608875f80b4ef946f616dd98f135ecc3a68273e44a": [
+    [
+      "output-chart",
+      "6cd28b6d56c84403781984bd.webp"
+    ]
+  ],
+  "3139003fd19f47f6635ecdbfdf0698e826e714cc3970c8a50e076c2750edb752": [
+    [
+      "output-chart",
+      "daaa64541b889400bc0d11d3.webp"
+    ]
+  ],
+  "e2d7e093b1e5e9364a0381cd58f7a478cce96e554367727a9be09fbd10ca435d": [
+    [
+      "output-chart",
+      "a0fc2aded9ef7d82304f5681.webp"
+    ]
+  ],
+  "1dceca7e848e4e213e755e62a587a03f4cf1fb8a8dc3016d9475cafb382b1014": [
+    [
+      "output-chart",
+      "02a2738ebdd9e30617f3ed20.webp"
+    ]
+  ],
+  "8e45e739632830190b1241abb34a4269b8aa0d24339e475c1cc8ddcf310231a9": [
+    [
+      "output-chart",
+      "3c27ddf33ca87d18aa8bb66d.webp"
+    ]
+  ],
+  "da2eac4ffef15eee14cb2ba9ad749e47390b45788957cd0ff5ac774ec0cddd53": [
+    [
+      "output-chart",
+      "51616c7bd6b727c0351c761d.webp"
+    ]
+  ],
+  "b362352a90cb8d5a5d7dbd6c46269573f5d405965317ef67bf60f37d37dfcc81": [
+    [
+      "output",
+      "{}"
+    ]
+  ],
+  "b5747c90273516124783990a3bc5d6b1d73bb96e9f53f38027f602538dde98c4": [
+    [
+      "output-chart",
+      "13c96493292afa79ce9f7a36.webp"
+    ]
+  ],
+  "43796a8394879fc53d50cbc4f2a24dadd6bf61c66930dc865eff6c731d5beca8": [
+    [
+      "output-chart",
+      "7d747e7bd4edf9964f801c5f.webp"
+    ]
+  ],
+  "3a8552916ecf158443048904d9e6e6c75acf45a29958ab3f7c46b063748bbde1": [
+    [
+      "output-chart",
+      "77c08a390c819d14cf8ada12.webp"
+    ]
+  ],
+  "6cd55f16e1ab11db4e214e05819de9230c7c233572e5369f3cd0777c95ea9065": [
+    [
+      "output",
+      "'If the query is about risks  → check Part I, Item 1A'"
+    ]
+  ],
+  "9215e8c0bd409e899ca04d2091f2c8f32ac08bcb08234721cbeb87c7cfa0f98e": [
+    [
+      "output-chart",
+      "a96f5de7085372e620c0bc08.webp"
+    ]
+  ]
+}

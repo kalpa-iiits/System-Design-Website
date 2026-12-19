@@ -105,7 +105,13 @@ function structuredStudyBody(card, source) {
   const body = blocks.map(([kind, value]) => {
     if (kind === 'heading') return '<h3 class="backend-section-label">' + backendInline(value) + '</h3>';
     if (kind === 'code-label') return '<p class="structured-code-label">' + plainText(value) + '</p>';
+    if (kind === 'markdown') return aiNoteMarkdown(value);
     if (kind === 'code') return aiNoteCode(value);
+    if (kind === 'output-chart' && /^[a-f0-9]{24}\.webp$/.test(value)) {
+      return `<figure class="backend-example rag-chart"><figcaption class="backend-example-top">Output</figcaption><img src="rag-outputs/${value}" alt="Chart produced by the preceding code example" loading="lazy"></figure>`;
+    }
+    if (kind === 'output-status') return `<p class="rag-output-status">${plainText(value)}</p>`;
+    if (kind === 'output-format' || kind === 'output-example') return `<div class="backend-example"><div class="backend-example-top"><span class="backend-code-language">${kind === 'output-example' ? 'Example output from the notes' : 'Output format · varies by run'}</span></div><pre class="backend-code" tabindex="0">${plainText(value)}</pre></div>`;
     if (kind === 'output' || kind === 'output-png') {
       const result = kind === 'output'
         ? `<pre class="backend-code" tabindex="0">${plainText(value)}</pre>`

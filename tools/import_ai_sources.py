@@ -227,6 +227,14 @@ def study_sources(topic, directory):
     return [(path, None, None, None) for path in paths]
 
 
+def restore_rag_notebooks(sections, directory, mode):
+    from rag_notebooks import build_notebook_cards
+    notebooks = (sorted((directory / "Updated").glob("*.ipynb")) if mode == "guide"
+                 else [directory / "old/ipynb/interview_questions.ipynb"])
+    if notebooks and all(path.is_file() for path in notebooks):
+        build_notebook_cards(sections, notebooks, markdown, redact, ROOT / "rag-outputs", mode == "interview")
+
+
 def main(input_root):
     output = ROOT / "ai-notes"
     output.mkdir(exist_ok=True)
@@ -249,6 +257,7 @@ def main(input_root):
                         sections, groups = mcp_interview_cards(guide_groups)
                 else:
                     sections, groups = rag_study_cards(path, mode, redact)
+                    restore_rag_notebooks(sections, directory, mode)
                 unit = "Topic" if mode == "guide" else "Question"
             else:
                 blocks, sections, unit = read_document(path)
