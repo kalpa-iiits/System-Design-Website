@@ -153,3 +153,9 @@ main:has(> .ai-study-index) > .page-heading h1{font-weight:var(--weight-label)}
 
 .trace-chart .rag-chart-stage { display: block; }
 .trace-chart .rag-chart-stage img { height: 356px; }
+
+.security-figure .rag-chart-stage { display: block; overflow-x: auto; }
+.security-figure:not(.trace-chart) img { width: auto; height: auto; max-height: none; margin-inline: auto; }
+@media (max-width: 640px) {
+  .security-figure:not(.trace-chart) img { min-width: 460px; max-width: none; width: 100%; }
+}
