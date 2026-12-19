@@ -27,9 +27,11 @@ cd System-Design-Website
 python3 -m http.server 8000
 ```
 
-Open [http://localhost:8000](http://localhost:8000). The diagram images and generated study content are included. The site requires no package installation, build step, or backend. You can also open `index.html` directly in a browser.
+Open [http://localhost:8000](http://localhost:8000). The diagram images and generated study content are included. The study pages run without a build step. You can also open `index.html` directly in a browser.
 
-Progress is saved in your browser’s local storage. Each site address has its own progress, so the local and hosted versions maintain separate histories.
+Lessons remember your chapter card, reading position, and expanded answers. To share progress across devices, choose **Sync progress → Create sync code** on the device with your study history. Copy that private code and use **Connect this device** on your other devices. Anyone with the code can read and update your study profile. Keep a copy for recovery.
+
+The hosted sync API stores reading positions, reviews, bookmarks, interview results and DSA drafts in Redis. Your browser keeps an offline copy and queues pending changes. A standalone static server supports device-local progress. For cloud sync, deploy the included `api/progress.js` function on Vercel and connect an Upstash Redis database with `KV_REST_API_URL` and `KV_REST_API_TOKEN` set on the server.
 
 The DSA editor downloads its Python runtime the first time you run tests. That download requires an internet connection.
 

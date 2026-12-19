@@ -59,6 +59,7 @@ let labMode = 'cache';
 let labValues = {};
 
 function saveProgress() {
+  queueStudyChanges();
   try {
     localStorage.setItem(storageKey, JSON.stringify(progress));
   } catch {
@@ -78,6 +79,7 @@ function visit(hash) {
 }
 
 function route() {
+  rememberReading();
   const [name, id, page, line] = location.hash.slice(1).split('/');
   const nextTopic = ['topic', 'reader'].includes(name)
     ? topics.find(t => t.id === Number(id)) ?? (name === 'reader' ? topics[(progress.last ?? 1) - 1] : undefined)
@@ -91,7 +93,7 @@ function route() {
     showInterviewQuestions = page === 'questions';
     if (!sameTopic) {
       chapterCards = makeChapterCards(currentTopic);
-      chapterCardIndex = 0;
+      chapterCardIndex = savedChapterCard();
     }
     if (page === 'flow' || page === 'cards') {
       const initialCard = page === 'flow' ? card => card.blocks.some(block => block.kind === 'diagram')
@@ -111,6 +113,7 @@ function route() {
     if (target) {
       target.scrollIntoView({ block: 'start' });
       target.focus({ preventScroll: true });
+      startReadingPosition(true);
       return;
     }
   }
@@ -122,6 +125,7 @@ function route() {
     const anchor = scroller?.querySelector(selector);
     if (anchor) scroller.scrollTop = anchor.offsetTop;
   }
+  startReadingPosition(page === "flow" || page === "cards");
 }
 
 function renderNavigation() {
@@ -299,9 +303,12 @@ function chapterDeck(topic) {
 }
 
 function updateChapterCard(index, focusSelector) {
+  rememberReading();
   chapterCardIndex = index;
+  storePosition("card:"+currentTopic.id, index);
   const panel = main.querySelector('#revision-panel-cards');
   panel.innerHTML = chapterDeck(currentTopic);
+  startReadingPosition();
   if (focusSelector) panel.querySelector(focusSelector)?.focus({preventScroll:true});
 }
 
@@ -474,7 +481,9 @@ function openSearch() {
 
 function rerenderFrom(control) {
   const {action: name, value} = control.dataset;
+  rememberReading();
   render();
+  startReadingPosition();
   const replacement = [...main.querySelectorAll('[data-action]')].find(el => el.dataset.action === name && el.dataset.value === value && !el.disabled);
   const next = replacement
     ?? main.querySelector('.flash [data-action], .quiz-options button:not(:disabled), [data-action="quiz-next"]')
@@ -663,4 +672,6 @@ window.addEventListener('resize', () => {
   if (currentPage === 'saved') document.querySelector('#saved-results').innerHTML = savedTopics();
 });
 buildDeck();
+cloud.snapshot = studyFields();
 route();
+setupCloud();

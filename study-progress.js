@@ -36,6 +36,7 @@ function updateStudyReview(control) {
 function recordLessonRead(control) {
   const key = control.dataset.studyReview;
   studyReviewed.add(key);
+  syncField("lesson:"+key,true);
   try { localStorage.setItem(reviewPrefix + key, '1'); }
   catch { document.querySelector('.local-status').lastChild.textContent = ' Progress available this session'; }
   updateStudyReview(control);

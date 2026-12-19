@@ -461,3 +461,10 @@ main[data-view="topics"]>.filters .filter{flex:none}
 }
 .interview-answer summary:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 .interview-answer p{margin:5px 0 0;color:var(--study-ink);font-size:var(--type-control)}
+
+#sync-open{margin-left:auto;white-space:nowrap}
+.sync-panel{padding:20px}
+.sync-panel header{display:flex;align-items:center;justify-content:space-between}
+.sync-panel h2{margin:0}
+.sync-panel label{display:grid;gap:6px;margin:16px 0 8px}
+.sync-panel input{padding:9px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);font:inherit}
