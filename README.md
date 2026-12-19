@@ -12,8 +12,8 @@ System Atlas is a system design interview revision site built with HTML, CSS, an
 - **Interactive architecture diagrams** let you select components in the original diagrams and step through request flows.
 - **Interview questions** give each topic 50 multiple-choice questions with answers you can reveal after making a selection.
 - **Backend** adds 190 reveal-answer cards across Python, Django, DRF, PostgreSQL, Redis, Celery, APIs, scalability, debugging, and supplemental practice.
-- **DSA** adds 385 Python practice problems across 13 topics, with 613 built-in tests. The editor supports syntax highlighting, autocomplete, method argument hints, and custom tests.
-- **AI Security, Agentic AI, ML, RAG, and MCP** each have a dedicated tab with full study notes, revision cards, and reveal-answer questions. Site search can find both documents and cards by title.
+- **DSA** adds 385 Python practice problems across 13 topics, with 613 built-in tests. The editor supports syntax highlighting, autocomplete, method argument hints, and custom tests. Press Right Arrow to accept the selected suggestion.
+- **AI Security, Agentic AI, ML, RAG, and MCP** each have a dedicated tab with study notes, image and diagram transcripts, revision cards, and reveal-answer questions. Site search can find both documents and cards by title.
 
 ## Run locally
 

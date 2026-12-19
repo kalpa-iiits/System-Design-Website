@@ -4,15 +4,20 @@ function aiStudyLink(topic, card) {
   return '#' + topic.id + (card === undefined ? '' : '/' + (card + 1));
 }
 
+function aiSourceListTitle(title) {
+  return title.replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, '')
+    .replace(/\s*(?:[—–:-]\s*)?\bcomplete(?:\s+[\w-]+){0,3}\s+notes\b/gi, '').trim() || 'Study notes';
+}
+
 function aiStudyCollection(topic) {
   const sources = aiSourceIndex[topic.id];
   return `${heading(plainText(topic.title), plainText(topic.summary))}
-    <h2 class="ai-study-heading">Full study notes</h2>
-    <ul class="ai-study-index panel" aria-label="${plainText(topic.title)} full notes">
-      ${sources.map(source => `<li><a href="${aiSourceLink(topic, source)}"><div>
-        ${plainText(source.title)}
-        <small>${plainText(source.source)} · ${source.count} ${source.unit.toLowerCase()}${source.count === 1 ? '' : 's'}${source.excerpt ? ' · Defensive excerpts' : ''}</small>
-      </div><span aria-hidden="true">→</span></a></li>`).join('')}
+    <h2 class="ai-study-heading">Study notes</h2>
+    <ul class="ai-study-index panel" aria-label="${plainText(topic.title)} study notes">
+      ${sources.map(source => `<li><a href="${aiSourceLink(topic, source)}">
+        <strong>${plainText(aiSourceListTitle(source.title))}</strong>
+        <small>${source.count} ${source.unit.toLowerCase()}${source.count === 1 ? '' : 's'}${source.excerpt ? ' · Defensive excerpts' : ''}</small>
+      </a></li>`).join('')}
     </ul>
     <h2 class="ai-study-heading">Revision cards</h2>
     <ul class="ai-study-index panel" aria-label="${plainText(topic.title)} revision cards">
@@ -70,7 +75,7 @@ function aiStudySearch(query) {
   const topics = aiStudyTopics.filter(topic => matches(topic.title + ' ' + topic.id))
     .map(topic => ({title: topic.title, label: 'Notes and revision cards', href: aiStudyLink(topic)}));
   const sources = aiStudyTopics.flatMap(topic => aiSourceIndex[topic.id].flatMap(source =>
-    matches(source.title + ' ' + source.source) ? [{title: source.title, label: topic.title, href: aiSourceLink(topic, source)}] : []));
+    matches(source.title + ' ' + source.source) ? [{title: aiSourceListTitle(source.title), label: topic.title, href: aiSourceLink(topic, source)}] : []));
   const cards = aiStudyTopics.flatMap(topic => topic.cards.flatMap(([title], i) =>
     matches(title) ? [{title, label: topic.title, href: aiStudyLink(topic, i)}] : []));
   return [...topics, ...sources, ...cards].slice(0, 5);

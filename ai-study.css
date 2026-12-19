@@ -1,15 +1,16 @@
 main:has(.ai-study-card){
   height:calc(100dvh - 68px);min-height:365px
 }
-.ai-study-index{list-style:none;padding:6px 14px;margin:0}
+.ai-study-index{list-style:none;padding:5px 14px;margin:0}
 .ai-study-index li + li{border-top:1px solid var(--border)}
 .ai-study-index a{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:9px 5px;color:var(--study-ink);overflow-wrap:anywhere
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 16px;
+  padding:10px 5px;color:var(--study-ink);overflow-wrap:anywhere
 }
+.ai-study-index a strong{font-weight:var(--weight-label)}
 .ai-study-index a:hover,.ai-study-index a:focus-visible{color:var(--mint)}
 .ai-study-index a span{color:var(--mint)}
-.ai-study-index a small{display:block;color:var(--muted);font-size:var(--type-caption)}
+.ai-study-index a small{color:var(--muted);font-size:var(--type-caption);margin-inline-start:auto}
 .ai-study-heading{margin:20px 0 8px;font-size:var(--type-subheading)}
 .ai-note-fragment .source-pre{margin:10px 0;tab-size:4}
 .ai-note-fragment .ai-note-text{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -17,7 +18,12 @@ main:has(.ai-study-card){
 .ai-note-markdown :is(h1,h2,h3,h4,h5,h6){font-size:var(--type-subheading);color:var(--mint)}
 .ai-note-markdown table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
 .ai-note-markdown :is(th,td){border:1px solid var(--study-border);padding:5px 8px;text-align:left}
-.ai-note-markdown pre{overflow:auto;padding:9px;background:var(--surface);border:1px solid var(--study-border);border-radius:7px}
+.ai-note-fragment .backend-example{margin:10px 0 15px}
+.ai-note-fragment .backend-example .backend-code{margin:0}
+.ai-note-markdown :not(pre) > code{color:var(--blue);font-family:var(--mono)}
+.ai-note-transcript{margin:12px 0;padding:9px 12px;border:1px solid var(--study-border);border-radius:8px}
+.ai-note-transcript h3{margin:0 0 6px;font-size:var(--type-control)}
+.ai-note-fragment .ai-note-transcription{margin:0;padding:0;background:none;border:0}
 .ai-study-points{
   max-width:76ch;margin:4px 0 18px;padding-inline-start:1.4em;
   color:var(--study-ink);line-height:var(--leading-body)

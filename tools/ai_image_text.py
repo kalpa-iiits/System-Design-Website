@@ -1,0 +1,167 @@
+"""Extract embedded chart, screenshot, and diagram text without publishing the images."""
+
+import base64
+import hashlib
+import io
+import os
+import re
+import subprocess
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from xml.etree import ElementTree
+
+from PIL import Image, ImageOps
+
+IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"}
+CACHE = Path(tempfile.gettempdir()) / "system-atlas-image-text-v1"
+CACHE.mkdir(exist_ok=True)
+SVG_TEXT = {"text", "title", "desc"}
+OCR = ThreadPoolExecutor(max_workers=min(7, os.cpu_count() or 1))
+
+# Visually checked labels for the LangGraph diagram used in the RAG PDF and notebook exports.
+RAG_TOOL_GRAPH = "__start__\ntool_calling_llm\ntools\n__end__"
+VERIFIED_IMAGE_TEXT = {
+    "d806b6a4328f885092cc4719a35a57abe2edd0fc02977b22b579f0214180391e": RAG_TOOL_GRAPH,
+    "74ac04ec7ba1a64784213d13df92d9848c124304addc62eb126173ee9390bd5f": RAG_TOOL_GRAPH,
+}
+
+
+def image_bytes(media):
+    for mime in ("image/svg+xml", "image/png", "image/jpeg", "image/webp", "image/gif"):
+        if mime in media:
+            value = media[mime]
+            value = value if isinstance(value, str) else "".join(value)
+            if mime == "image/svg+xml":
+                return value.encode()
+            try:
+                return base64.b64decode(value)
+            except ValueError:
+                return b""
+    return b""
+
+
+def image_from_url(url, directory):
+    if not isinstance(url, str):
+        return b""
+    if url.startswith("data:image/"):
+        header, _, body = url.partition(",")
+        if not header.endswith(";base64"):
+            return b""
+        try:
+            return base64.b64decode(body)
+        except ValueError:
+            return b""
+    if re.match(r"^[\w+.-]+:|^/|^//", url):
+        return b""
+    candidate = (directory / url.split("#")[0]).resolve()
+    if candidate.is_relative_to(directory.resolve()) and candidate.suffix.lower() in IMAGE_SUFFIXES and candidate.is_file():
+        return candidate.read_bytes()
+    return b""
+
+
+def svg_text(data):
+    root = ElementTree.fromstring(data)
+    if root.tag.rsplit("}", 1)[-1] != "svg":
+        return ""
+    return "\n".join(
+        "".join(node.itertext()).strip()
+        for node in root.iter()
+        if node.tag.rsplit("}", 1)[-1] in SVG_TEXT and "".join(node.itertext()).strip()
+    )
+
+
+def read_image_text(data):
+    if not data:
+        return "", ""
+    digest = hashlib.sha256(data).hexdigest()
+    if digest in VERIFIED_IMAGE_TEXT:
+        return digest, VERIFIED_IMAGE_TEXT[digest]
+    cached = CACHE / digest
+    if cached.is_file():
+        return digest, cached.read_text(encoding="utf-8")
+    result = ""
+    if data.lstrip().startswith(b"<"):
+        try:
+            result = svg_text(data)
+        except ElementTree.ParseError:
+            pass
+        if not result:
+            # Vector graphics may store label glyphs as outlines rather than text.
+            # Block external resources prior to running the SVG renderer.
+            if re.search(rb"(?:href|src)\s*=\s*[\"']\s*(?!#|data:)[^\"']+", data, re.I) or re.search(rb"@import|url\s*\(\s*[^#]", data, re.I):
+                data = b""
+            if data:
+                rendered = subprocess.run(
+                    ["rsvg-convert", "--zoom", "2"], input=data, stdout=subprocess.PIPE,
+                    stderr=subprocess.DEVNULL, timeout=20, check=False,
+                )
+                data = rendered.stdout if rendered.returncode == 0 else b""
+    if not result and data:
+        try:
+            with Image.open(io.BytesIO(data)) as original:
+                image = ImageOps.exif_transpose(original).convert("RGBA")
+                if image.width >= 32 and image.height >= 20:
+                    canvas = Image.new("RGBA", image.size, "white")
+                    canvas.alpha_composite(image)
+                    image = ImageOps.autocontrast(canvas.convert("L"), cutoff=1)
+                    if max(image.size) < 1500:
+                        scale = min(2, 1500 / max(image.size))
+                        image = image.resize(tuple(round(side * scale) for side in image.size), Image.Resampling.LANCZOS)
+                    elif max(image.size) > 3400:
+                        image.thumbnail((3400, 3400), Image.Resampling.LANCZOS)
+                    png = io.BytesIO()
+                    image.save(png, format="PNG")
+                    completed = subprocess.run(
+                        ["tesseract", "stdin", "stdout", "-l", "eng", "--psm", "11"],
+                        input=png.getvalue(), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                        env={**os.environ, "OMP_THREAD_LIMIT": "1"}, timeout=30,
+                    )
+                    if completed.returncode == 0:
+                        result = completed.stdout.decode("utf-8").strip()
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            pass
+    if not re.search(r"\w{2,}", result):
+        result = ""
+    with tempfile.NamedTemporaryFile(dir=CACHE, delete=False) as temporary:
+        temporary.write(result.encode())
+    Path(temporary.name).replace(cached)
+    return digest, result
+
+
+def pdf_image_blocks(path):
+    listing = subprocess.check_output(["pdfimages", "-list", str(path)], text=True)
+    images = {}
+    for line in listing.splitlines()[2:]:
+        fields = line.split()
+        if len(fields) >= 5 and fields[2] == "image" and int(fields[3]) >= 32 and int(fields[4]) >= 20:
+            images[int(fields[1])] = int(fields[0])
+    if not images:
+        return {}
+    with tempfile.TemporaryDirectory() as directory:
+        prefix = str(Path(directory) / "image")
+        subprocess.run(["pdfimages", "-png", str(path), prefix], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        items = [(file, int(file.stem.rsplit("-", 1)[1])) for file in sorted(Path(directory).glob("image-*.png"))]
+        jobs = [(images[index], OCR.submit(lambda path: read_image_text(path.read_bytes()), file))
+                for file, index in items if index in images]
+        pages, seen = {}, set()
+        for page, job in jobs:
+            digest, text = job.result()
+            if text and digest not in seen:
+                pages.setdefault(page, []).append(("image-text", text))
+                seen.add(digest)
+        return pages
+
+
+def transcribe_blocks(blocks):
+    tasks = iter([OCR.submit(read_image_text, value) for kind, value in blocks if kind == "image"])
+    seen, result = set(), []
+    for kind, value in blocks:
+        if kind != "image":
+            result.append((kind, value))
+            continue
+        digest, text = next(tasks).result()
+        if text and digest not in seen:
+            result.append(("image-text", text))
+            seen.add(digest)
+    return result

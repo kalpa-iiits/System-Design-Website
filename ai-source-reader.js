@@ -19,7 +19,7 @@ function loadAiSource(source) {
       };
       script.onload = () => finish(aiSourceContent.get(source.id));
       script.onerror = () => finish();
-      script.src = 'ai-notes/' + source.id + '.js?v=1';
+      script.src = 'ai-notes/' + source.id + '.js?v=2';
       document.head.append(script);
     }).finally(() => aiSourceLoads.delete(source.id));
     aiSourceLoads.set(source.id, load);
@@ -27,12 +27,56 @@ function loadAiSource(source) {
   return aiSourceLoads.get(source.id);
 }
 
+function aiNoteCode(text, hint = '', example = text) {
+  const formats = {py: 'Python', python: 'Python', python3: 'Python', js: 'JavaScript',
+    javascript: 'JavaScript', ts: 'TypeScript', sql: 'SQL', json: 'JSON',
+    bash: 'Shell', sh: 'Shell', shell: 'Shell', console: 'Shell', yaml: 'YAML',
+    yml: 'YAML', html: 'HTML', css: 'CSS', http: 'HTTP'};
+  const language = formats[hint.toLowerCase()] ?? backendCodeLanguage(example.trimStart());
+  return `<div class="backend-example ai-note-code">
+    <div class="backend-example-top"><span class="backend-code-language">${plainText(language)}</span></div>
+    <pre class="backend-code" aria-label="${plainText(language)} code" tabindex="0"><code>${backendHighlight(text, language)}</code></pre>
+  </div>`;
+}
+
+function aiNoteMarkdown(text) {
+  const template = document.createElement('template');
+  template.innerHTML = text;
+  for (const code of template.content.querySelectorAll('pre > code')) {
+    const hint = Array.from(code.classList).find(name => name.startsWith('language-'))?.slice(9);
+    code.parentElement.outerHTML = aiNoteCode(code.textContent, hint);
+  }
+  return '<div class="ai-note-markdown">' + template.innerHTML + '</div>';
+}
+
+function aiNotePlainText(text, kind = 'text') {
+  return `<pre class="source-pre ai-note-${kind}" tabindex="0"><code>${plainText(text)}</code></pre>`;
+}
+
+function aiNotePage(text) {
+  const parts = [];
+  let start = 0;
+  for (const match of text.matchAll(/(?:^[ \t]*\d{1,3} {2,}\S[^\n]*(?:\n|$)){2,}/gm)) {
+    const code = match[0];
+    if (!/(?:[{}=]|\b(?:import|def|pip|npm|print\(|uv add|export|return)\b)/i.test(code)) continue;
+    if (match.index > start) parts.push(aiNotePlainText(text.slice(start, match.index)));
+    parts.push(aiNoteCode(code, '', code.replace(/^[ \t]*\d{1,3} {2,}/gm, '')));
+    start = match.index + code.length;
+  }
+  if (start < text.length) parts.push(aiNotePlainText(text.slice(start)));
+  return parts.join('');
+}
+
 function aiSourceBlocks(blocks) {
   if (!blocks.length) return '<p>No extractable text on this page.</p>';
   return blocks.map(([kind, text]) => {
-    if (kind === 'markdown') return '<div class="ai-note-markdown">' + text + '</div>';
-    const types = {code: 'ai-note-code', output: 'ai-note-output', text: 'ai-note-text'};
-    return `<pre class="source-pre ${types[kind]}" tabindex="0"><code>${plainText(text)}</code></pre>`;
+    if (kind === 'markdown') return aiNoteMarkdown(text);
+    if (kind === 'code') return aiNoteCode(text);
+    if (kind === 'image-text') return `<section class="ai-note-transcript">
+      <h3>Image and diagram text</h3>${aiNotePlainText(text, 'transcription')}
+    </section>`;
+    if (kind === 'text') return aiNotePage(text);
+    return aiNotePlainText(text, 'output');
   }).join('');
 }
 

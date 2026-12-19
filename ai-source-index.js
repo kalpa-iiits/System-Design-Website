@@ -34,7 +34,7 @@ const aiSourceIndex = {
       "id": "ai-security-5",
       "title": "🛡️ AWS Bedrock Guardrails — Expert Notes",
       "source": "5.AWS Bedrock Guardrails Notes",
-      "count": 5,
+      "count": 6,
       "unit": "Section"
     },
     {
@@ -313,7 +313,7 @@ const aiSourceIndex = {
       "id": "ml-6",
       "title": "Inferential Statistics",
       "source": "3.Inferential Statistics/1.Statistics Inferential Statistics Complete Expert Notes Enhanced",
-      "count": 11,
+      "count": 12,
       "unit": "Section"
     },
     {
@@ -334,7 +334,7 @@ const aiSourceIndex = {
       "id": "ml-9",
       "title": "Exploratory Data Analysis with the Red Wine Quality Dataset",
       "source": "5.EDA/eda",
-      "count": 8,
+      "count": 10,
       "unit": "Section"
     },
     {
@@ -355,7 +355,7 @@ const aiSourceIndex = {
       "id": "ml-12",
       "title": "Machine Learning Expert Notes",
       "source": "6.Intro to ML + Linear Regression/Machine Learning Expert Notes Correct Order With Interview Answers",
-      "count": 12,
+      "count": 14,
       "unit": "Section"
     },
     {
@@ -411,7 +411,7 @@ const aiSourceIndex = {
       "id": "ml-20",
       "title": "Support Vector Machine (SVM): Complete Introduction",
       "source": "7.SVM/svm",
-      "count": 19,
+      "count": 20,
       "unit": "Section"
     },
     {
@@ -432,7 +432,7 @@ const aiSourceIndex = {
       "id": "ml-23",
       "title": "Logistic Regression",
       "source": "10.Logistic Regression/logistic regression",
-      "count": 49,
+      "count": 50,
       "unit": "Section"
     },
     {
@@ -615,6 +615,13 @@ const aiSourceIndex = {
       "title": "AI Engineer Interview Kit — Foundations Notes",
       "source": "interview questions",
       "count": 30,
+      "unit": "Section"
+    },
+    {
+      "id": "ml-images",
+      "title": "Image and diagram text",
+      "source": "Study images",
+      "count": 1,
       "unit": "Section"
     }
   ],

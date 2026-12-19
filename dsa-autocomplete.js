@@ -407,12 +407,12 @@ dsaRoot.addEventListener('keydown', event => {
     return;
   }
   if (dsaCompletion?.editor !== event.target || ctrlKey || altKey || metaKey) return;
-  if (key === 'ArrowDown' || key === 'ArrowUp' || (!shiftKey && (key === 'Enter' || key === 'Tab'))) {
+  if (key === 'ArrowDown' || key === 'ArrowUp' || (!shiftKey && key === 'ArrowRight')) {
     event.preventDefault();
     event.stopPropagation();
     if (key === 'ArrowDown' || key === 'ArrowUp') selectDsaCompletion(dsaCompletion.index + (key === 'ArrowDown' ? 1 : -1));
     else acceptDsaCompletion(dsaCompletion.index);
-  } else if (['ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageUp', 'PageDown', 'Tab'].includes(key)) closeDsaCompletion();
+  } else if (['ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageUp', 'PageDown', 'Tab', 'Enter'].includes(key)) closeDsaCompletion();
 }, true);
 dsaRoot.addEventListener('pointerdown', event => {
   if (event.target.closest('[data-dsa-option]')) event.preventDefault();

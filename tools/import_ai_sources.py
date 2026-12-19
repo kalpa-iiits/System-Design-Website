@@ -8,6 +8,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 from markdown_it import MarkdownIt
+from ai_image_text import IMAGE_SUFFIXES, image_bytes, image_from_url, pdf_image_blocks, transcribe_blocks
 
 ROOT = Path(__file__).resolve().parents[1]
 TOPICS = {
@@ -75,18 +76,30 @@ def html_text(markup):
     return (soup.body or soup).get_text("\n", strip=True)
 
 
-def output_blocks(output):
+def html_images(markup, directory):
+    if not re.search(r"<(?:img|svg)\b", markup, re.I):
+        return []
+    soup = BeautifulSoup(markup, "html.parser")
+    return [
+        ("image", str(node).encode() if node.name == "svg" else image_from_url(node.get("src"), directory))
+        for node in soup.find_all(["svg", "img"])
+    ]
+
+
+def output_blocks(output, directory):
     if output.get("output_type") == "stream":
         return [("output", join_text(output.get("text")))]
     if output.get("output_type") == "error":
         return [("output", "\n".join(output.get("traceback", [])))]
     media = output.get("data", {})
+    images = [("image", image_bytes(media))] if any(key.startswith("image/") for key in media) else []
     if "text/html" in media:
-        return [("output", html_text(join_text(media["text/html"])))]
+        markup = join_text(media["text/html"])
+        return [("output", html_text(markup)), *html_images(markup, directory), *images]
     for mime, kind in (("text/plain", "output"), ("text/markdown", "markdown"), ("text/latex", "text")):
         if mime in media:
-            return [(kind, join_text(media[mime]))]
-    return []
+            return [(kind, join_text(media[mime])), *images]
+    return images
 
 
 def notebook(path):
@@ -98,12 +111,20 @@ def notebook(path):
         if (allowed is not None and number not in allowed) or number in omitted:
             continue
         kind = cell["cell_type"]
-        blocks.append((kind if kind in {"markdown", "code"} else "text", join_text(cell.get("source"))))
+        source = join_text(cell.get("source"))
+        blocks.append((kind if kind in {"markdown", "code"} else "text", source))
+        if kind == "markdown":
+            blocks.extend(("image", image_bytes(media)) for media in cell.get("attachments", {}).values())
+            for match in re.finditer(r"!\[[^\]]*\]\(([^\s)]+)", source):
+                url = match[1]
+                if not url.startswith("attachment:"):
+                    blocks.append(("image", image_from_url(url, path.parent)))
+            blocks.extend(html_images(source, path.parent))
         # Defensive excerpts retain the source cells only, since output can include attack transcripts.
         if allowed is None:
             for output in cell.get("outputs", []):
-                blocks.extend(output_blocks(output))
-    return blocks
+                blocks.extend(output_blocks(output, path.parent))
+    return transcribe_blocks(blocks)
 
 
 def encode(blocks):
@@ -150,12 +171,15 @@ def read_document(path):
     if path.suffix == ".pdf":
         raw = subprocess.check_output(["pdftotext", "-layout", str(path), "-"], text=True)
         pages = raw.removesuffix("\f").split("\f")
-        return [], [encode([("text", page)]) for page in pages], "Page"
+        images_by_page = pdf_image_blocks(path)
+        return [], [
+            encode([("text", text), *images_by_page.get(page, [])])
+            for page, text in enumerate(pages, 1)
+        ], "Page"
     raw = path.read_text(encoding="utf-8")
     kind = "markdown" if path.suffix == ".md" else "text"
-    if path.suffix == ".html":
-        raw = html_text(raw)
-    blocks = encode([(kind, raw)])
+    source = [("text", html_text(raw)), *html_images(raw, path.parent)] if path.suffix == ".html" else [(kind, raw)]
+    blocks = encode(transcribe_blocks(source))
     return blocks, notebook_sections(blocks), "Section"
 
 
@@ -215,6 +239,29 @@ def main(input_root):
                 encoding="utf-8",
             )
             written.add(filename)
+        image_paths = [
+            path for path in sorted(directory.rglob("*"))
+            if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES
+            and not any(part.startswith(".") for part in path.relative_to(directory).parts)
+        ]
+        if image_paths:
+            sections = notebook_sections(encode(transcribe_blocks([
+                block for path in image_paths for block in (
+                    ("markdown", "## " + path.stem), ("image", path.read_bytes())
+                )
+            ])))
+            if sections:
+                doc_id = f"{topic}-images"
+                docs.append({
+                    "id": doc_id, "title": "Image and diagram text", "source": "Study images",
+                    "count": len(sections), "unit": "Section",
+                })
+                filename = output / (doc_id + ".js")
+                filename.write_text(
+                    f"aiSourceContent.set({json.dumps(doc_id)}, {json.dumps(sections, ensure_ascii=False)});\n",
+                    encoding="utf-8",
+                )
+                written.add(filename)
         print(f"{folder}: {len(docs)} documents, {sum(item['count'] for item in docs)} sections/pages")
     for stale in output.glob("*.js"):
         if stale not in written:
