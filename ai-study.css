@@ -150,3 +150,6 @@ main:has(> .ai-study-index) > .page-heading h1{font-weight:var(--weight-label)}
 .system-topic-links li { display: flex; align-items: center; gap: 12px; }
 .system-topic-links a { flex: 1; min-width: 0; }
 .system-topic-links .bookmark { position: static; flex: none; }
+
+.trace-chart .rag-chart-stage { display: block; }
+.trace-chart .rag-chart-stage img { height: 356px; }

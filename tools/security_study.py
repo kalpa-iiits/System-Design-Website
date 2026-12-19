@@ -29,7 +29,10 @@ def write_security_guide(directory, output, sources):
                     continue
                 pngs = [out["data"]["image/png"] for out in cell.get("outputs", [])
                         if "image/png" in out.get("data", {})]
-                if pngs:
+                if pngs and path.name.startswith("1.LangSmith") and "Waterfall view of one trace" in code:
+                    from trace_waterfall import draw_trace
+                    plots[code] = [draw_trace(code, assets)]
+                elif pngs:
                     plots[code] = [chart(base64.b64decode(join_text(data)), assets) for data in pngs]
 
         start = len(cards)

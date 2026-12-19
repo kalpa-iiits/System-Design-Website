@@ -77,7 +77,8 @@ function structuredStudyBody(card, source) {
     if (kind === 'code') return aiNoteCode(value);
     if ((kind === 'output-chart' || kind === 'demo-chart' || kind === 'security-chart') && /^[a-f0-9]{24}\.(?:svg|webp)$/.test(value)) {
       const directory = kind === 'security-chart' ? 'security-outputs' : source.id === 'agentic-ai-guide' ? 'agentic-outputs' : 'rag-outputs';
-      return `<figure class="backend-example rag-chart"><figcaption class="backend-example-top"><span>${kind === 'demo-chart' ? 'Demo graph' : 'Output'}</span><a class="text-link" href="${directory}/${value}" target="_blank" rel="noopener">Enlarge ↗</a></figcaption><div class="rag-chart-stage"><img src="${directory}/${value}" alt="Diagram produced by the preceding code example" loading="lazy"></div></figure>`;
+      const trace = kind === 'security-chart' && value.endsWith('.svg');
+      return `<figure class="backend-example rag-chart${trace ? ' trace-chart' : ''}"><figcaption class="backend-example-top"><span>${kind === 'demo-chart' ? 'Demo graph' : 'Output'}</span><a class="text-link" href="${directory}/${value}" target="_blank" rel="noopener">Enlarge ↗</a></figcaption><div class="rag-chart-stage"><img src="${directory}/${value}" alt="${trace ? 'Simulated RAG trace: ChatGroq takes 1.65 seconds of the 2.10-second chain.' : 'Diagram produced by the preceding code example'}" loading="lazy"></div></figure>`;
     }
     if (kind === 'output-status') return `<p class="rag-output-status">${plainText(value)}</p>`;
     if (kind === 'output-format' || kind === 'output-example') return `<div class="backend-example"><div class="backend-example-top"><span class="backend-code-language">${kind === 'output-example' ? 'Example output from the notes' : 'Output format · varies by run'}</span></div><pre class="backend-code" tabindex="0">${plainText(value)}</pre></div>`;

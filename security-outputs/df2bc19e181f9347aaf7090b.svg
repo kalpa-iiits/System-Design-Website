@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="356" role="img" aria-labelledby="title desc">
+<title id="title">Waterfall view of one trace — the LLM call is the bottleneck</title>
+<desc id="desc">Simulated RAG trace. The bars share a time axis. Labels give the run name, duration and type.</desc>
+<style>
+text {font-family:system-ui,sans-serif;fill:#eef3fc}
+.heading {font-size:19px;font-weight:650} .sub,.tick {font-size:13px;fill:#b7c5da}
+.name {font-size:16px;font-weight:550} .meta {font-size:14px;fill:#c7d5e7}
+@media(max-width:460px) {.name {font-size:13px} .meta {font-size:12px;transform:translateY(39px)}}
+</style>
+<rect width="100%" height="100%" fill="#192338"/>
+<text x="4%" y="25" class="heading">Waterfall view of one trace</text>
+<text x="4%" y="48" class="sub">Simulated timings · the LLM call is the bottleneck</text>
+<line x1="4.0%" x2="4.0%" y1="76" y2="304" stroke="#33435a" stroke-dasharray="2 5"/>
+<text x="4.0%" y="324" class="tick" text-anchor="middle">0</text>
+<line x1="22.4%" x2="22.4%" y1="76" y2="304" stroke="#33435a" stroke-dasharray="2 5"/>
+<text x="22.4%" y="324" class="tick" text-anchor="middle">0.5</text>
+<line x1="40.8%" x2="40.8%" y1="76" y2="304" stroke="#33435a" stroke-dasharray="2 5"/>
+<text x="40.8%" y="324" class="tick" text-anchor="middle">1</text>
+<line x1="59.2%" x2="59.2%" y1="76" y2="304" stroke="#33435a" stroke-dasharray="2 5"/>
+<text x="59.2%" y="324" class="tick" text-anchor="middle">1.5</text>
+<line x1="77.6%" x2="77.6%" y1="76" y2="304" stroke="#33435a" stroke-dasharray="2 5"/>
+<text x="77.6%" y="324" class="tick" text-anchor="middle">2</text>
+<line x1="96.0%" x2="96.0%" y1="76" y2="304" stroke="#33435a" stroke-dasharray="2 5"/>
+<text x="96.0%" y="324" class="tick" text-anchor="middle">2.5</text>
+<rect x="3%" y="66" width="94%" height="21" fill="#192338"/>
+<text x="4%" y="82" dx="0" class="name">production_guide_rag</text>
+<text x="96%" y="82" class="meta" text-anchor="end">2.10s · chain</text>
+<rect x="4.0%" y="94" width="77.28%" height="12" rx="4" fill="#91b9ff"/>
+<rect x="3%" y="123" width="94%" height="21" fill="#192338"/>
+<text x="4%" y="139" dx="4" class="name">VectorStoreRetriever</text>
+<text x="96%" y="139" class="meta" text-anchor="end">0.35s · retriever</text>
+<rect x="4.736%" y="151" width="12.879999999999999%" height="12" rx="4" fill="#85e6c4"/>
+<rect x="3%" y="180" width="94%" height="21" fill="#192338"/>
+<text x="4%" y="196" dx="8" class="name">GoogleGenerativeAIEmbeddings</text>
+<text x="96%" y="196" class="meta" text-anchor="end">0.30s · embedding</text>
+<rect x="5.104%" y="208" width="11.04%" height="12" rx="4" fill="#baabf3"/>
+<rect x="3%" y="237" width="94%" height="21" fill="#192338"/>
+<text x="4%" y="253" dx="4" class="name">ChatGroq</text>
+<text x="96%" y="253" class="meta" text-anchor="end">1.65s · llm</text>
+<rect x="18.720000000000002%" y="265" width="60.71999999999999%" height="12" rx="4" fill="#ffbd80"/>
+<text x="50%" y="347" class="sub" text-anchor="middle">Elapsed time (s)</text></svg>
