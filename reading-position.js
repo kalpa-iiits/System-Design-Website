@@ -13,6 +13,14 @@ function storePosition(key, value) {
   syncField(key, value);
 }
 
+function rememberStudyTopic() {
+  if (!main.querySelector('.chapter-fragment,.source-content,[data-dsa-problem]')) return;
+  let href = main.querySelector('[data-study-review]')?.dataset.studyReview || location.hash;
+  if (currentTopic) href = '#' + currentPage + '/' + currentTopic.id + (currentPage === 'topic' && showInterviewQuestions ? '/questions' : '');
+  const title = currentTopic?.title || (main.querySelector('#structured-card-title,#backend-question-title') || main.querySelector('h1'))?.textContent;
+  if (title && /^#[a-z0-9/-]+$/.test(href)) storePosition('study:last', {href, title});
+}
+
 function rememberReading() {
   clearTimeout(positionTimer);
   const view = activeReading;
@@ -26,7 +34,13 @@ function rememberReading() {
   const open = [...view.root.querySelectorAll('details')].flatMap((el,i) => el.open ? [i] : []);
   const content = view.root.querySelector('[data-read-chapter],[data-read-lesson]');
   const coverage = content && readingSessions.get(content);
-  storePosition(view.key, {top, anchor, offset, open, windowTop:window.scrollY,
+  const editor = view.root.querySelector('#dsa-editor');
+  const workspace = editor ? {
+    caret:editor.selectionStart, editorTop:editor.scrollTop, editorLeft:editor.scrollLeft,
+    panelTop:view.root.querySelector('.dsa-editor-panel').scrollTop,
+    descriptionTop:view.root.querySelector('.dsa-description').scrollTop
+  } : undefined;
+  storePosition(view.key, {workspace, top, anchor, offset, open, windowTop:window.scrollY,
     coverage: coverage ? {height:coverage.height,ranges:coverage.ranges,elapsed:coverage.elapsed} : undefined});
 }
 
@@ -35,7 +49,7 @@ function startReadingPosition(explicit = false) {
   positionObserver?.disconnect();
   activeReading = null;
   const region = main.querySelector('.chapter-fragment');
-  const root = region || main.querySelector('.source-content');
+  const root = region || main.querySelector('.source-content,[data-dsa-problem]');
   if (!root) return;
   const key = 'position:' + (currentPage === 'reader' ? '#reader/' + currentTopic.id :
     currentPage === 'topic' && !showInterviewQuestions ? '#topic/' + currentTopic.id + '/' + chapterCardIndex :
@@ -64,6 +78,19 @@ function startReadingPosition(explicit = false) {
           elapsed:saved.coverage.elapsed, last:0});
       }
     }
+    if (root.hasAttribute('data-dsa-problem')) {
+      const editor = root.querySelector('#dsa-editor');
+      const workspace = saved.workspace;
+      if (workspace) {
+        editor.setSelectionRange(workspace.caret, workspace.caret);
+        editor.scrollTop = workspace.editorTop;
+        editor.scrollLeft = workspace.editorLeft;
+        root.querySelector('.dsa-editor-panel').scrollTop = workspace.panelTop;
+        root.querySelector('.dsa-description').scrollTop = workspace.descriptionTop;
+      }
+      window.scrollTo(0, saved.windowTop);
+      return;
+    }
     const block = root.querySelectorAll('h2,h3,p,pre,tr,li,figure,summary,.source-page-label')[saved.anchor];
     const edge = region ? root.getBoundingClientRect().top + root.clientTop : 0;
     view.scroller.scrollTop = block?.getClientRects().length
@@ -78,11 +105,15 @@ function startReadingPosition(explicit = false) {
 
 function readingMoved(event) {
   if (!activeReading || activeReading.waiting ||
-      !(event.target === document || event.target === activeReading.root || (event.type === 'toggle' && activeReading.root.contains(event.target)))) return;
+      !(event.target === document || event.target === activeReading.root ||
+        (activeReading.root.hasAttribute('data-dsa-problem') && activeReading.root.contains(event.target)) || (event.type === 'toggle' && activeReading.root.contains(event.target)))) return;
   activeReading.dirty = true;
   clearTimeout(positionTimer);
   positionTimer = setTimeout(rememberReading, 250);
 }
+for (const name of ['input','click','keyup']) document.addEventListener(name, event => {
+  if (event.target.id === 'dsa-editor') readingMoved(event);
+}, true);
 document.addEventListener('scroll', readingMoved, true);
 document.addEventListener('toggle', readingMoved, true);
 window.addEventListener('pagehide', rememberReading);

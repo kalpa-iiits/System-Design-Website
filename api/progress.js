@@ -11,6 +11,8 @@ return 1`;
 
 function validField(key, value) {
   if (typeof key !== 'string' || key.length > 200) return false;
+  if (key === 'study:last') return typeof value?.href === 'string' && /^#[a-z0-9/-]{1,199}$/.test(value.href) &&
+    typeof value.title === 'string' && value.title.length > 0 && value.title.length <= 2000;
   if (/^(saved|reviewed|revisit):[1-9]\d*$/.test(key) ||
       /^(readInterview|chapter):\d+\/\d+$/.test(key) ||
       /^lesson:#[a-z0-9/-]+$/.test(key)) return value === true || value === null;
@@ -19,6 +21,7 @@ function validField(key, value) {
   if (/^dsa:[a-z0-9-]+\/solved$/.test(key)) return typeof value === 'boolean';
   if (/^dsa:[a-z0-9-]+\/(code|tests)$/.test(key)) return typeof value === 'string' && value.length <= 500000;
   if (!/^position:#[a-z0-9/-]+$/.test(key) || !value || typeof value !== 'object') return false;
+  if (value.workspace && !['caret','editorTop','editorLeft','panelTop','descriptionTop'].every(k => Number.isFinite(value.workspace[k]))) return false;
   const coverage = value.coverage;
   return ['top','anchor','offset','windowTop'].every(k => Number.isFinite(value[k])) &&
     Array.isArray(value.open) && value.open.every(i => Number.isSafeInteger(i) && i >= 0) &&

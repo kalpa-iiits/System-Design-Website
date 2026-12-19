@@ -105,6 +105,7 @@ function route() {
       const initialCard = page === 'flow' ? card => card.blocks.some(block => block.kind === 'diagram')
         : card => card.blocks.some(block => block.page === Number(line));
       chapterCardIndex = Math.max(0,chapterCards.findIndex(initialCard));
+      storePosition("card:"+currentTopic.id, chapterCardIndex);
     }
   }
   if (currentTopic) {
@@ -112,6 +113,7 @@ function route() {
     saveProgress();
   }
   if (!alreadyReading) render(id, page);
+  rememberStudyTopic();
   if (currentPage === 'reader' && page) {
     const suffix = line === 'flow' ? `diagram-${Number(page)}`
       : line === undefined ? `page-${Number(page)}` : `line-${Number(page)}-${Number(line)}`;
@@ -120,6 +122,7 @@ function route() {
       target.scrollIntoView({ block: 'start' });
       target.focus({ preventScroll: true });
       startReadingPosition(true);
+      if (activeReading) activeReading.dirty = true;
       return;
     }
   }
@@ -131,7 +134,9 @@ function route() {
     const anchor = scroller?.querySelector(selector);
     if (anchor) scroller.scrollTop = anchor.offsetTop;
   }
-  startReadingPosition(page === "flow" || page === "cards");
+  const jumped = page === "flow" || page === "cards";
+  startReadingPosition(jumped);
+  if (jumped && activeReading) activeReading.dirty = true;
 }
 
 function renderNavigation() {

@@ -60,7 +60,7 @@ function applyCloudField(key,value) {
     const lesson = canonicalStudyLink(id);
     if (value) {studyReviewed.add(lesson); localStorage.setItem(reviewPrefix+lesson,'1');}
     else {studyReviewed.delete(lesson); localStorage.removeItem(reviewPrefix+lesson);}
-  } else if (field === 'position' || field === 'card') readingPositions.set(key,value);
+  } else if (field === 'position' || field === 'card' || key === 'study:last') readingPositions.set(key,value);
   else if (field === 'dsa') {
     const cut = id.lastIndexOf('/'), problem = id.slice(0,cut), attr = id.slice(cut+1);
     if (['code','tests','solved'].includes(attr)) dsaProgress.set(problem,{...dsaProgress.get(problem),[attr]:value});

@@ -95,8 +95,28 @@ function overviewHldPractice() {
   const attempted = results.filter(result => result !== 'unanswered').length;
   const correct = results.filter(result => result === 'correct').length;
   const accuracy = attempted ? number.format(correct / attempted * 100) + '%' : '—';
-  const resume = progress.last ? action('Continue HLD revision →', '#topic/' + progress.last) : '';
-  return `${resume}<p class="overview-hld-stats">First-attempt accuracy <strong>${accuracy}</strong> · ${correct} correct of ${attempted} attempted · ${results.length - attempted} revealed without a selection · ${progress.saved.length} saved topics</p>`;
+  return `<p class="overview-hld-stats">First-attempt accuracy <strong>${accuracy}</strong> · ${correct} correct of ${attempted} attempted · ${results.length - attempted} revealed without a selection · ${progress.saved.length} saved topics</p>`;
+}
+
+function overviewResume() {
+  const recent = readingPositions.get('study:last');
+  const route = recent?.href?.slice(1).split('/');
+  const sectionId = ['topic','reader'].includes(route?.[0]) ? 'topics' : route?.[0];
+  const section = navigation.find(([id]) => id === sectionId);
+  const resume = section && /^#[a-z0-9/-]+$/.test(recent.href);
+  let detail = section?.[1];
+  if (route?.[0] === 'topic') {
+    const index = readingPositions.get('card:' + route[1]) || 0;
+    detail += route[2] === 'questions' ? ' · Interview questions' : ' · Card ' + (index + 1) + ' of ' + sourceHeadings.length;
+  } else if (route?.[0] === 'lld' && route[1] === 'interview') {
+    const index = readingPositions.get('card:lld12/' + route[2]) ?? lldLegacyDestinations[readingPositions.get('card:lld/' + route[2])] ?? 0;
+    detail += ' · Card ' + (index + 1) + ' of 12';
+  }
+  return `<section class="overview-resume" aria-labelledby="resume-heading">
+    <div><p>${resume ? plainText(detail) : 'Study workspace'}</p>
+      <h2 id="resume-heading">${resume ? plainText(recent.title) : 'Choose your first topic'}</h2></div>
+    ${action(resume ? 'Continue studying →' : 'Start studying →', resume ? recent.href : '#topics', true)}
+  </section>`;
 }
 
 function overview() {
@@ -106,6 +126,7 @@ function overview() {
   const percent = total.total ? number.format(100 * total.done / total.total) : '0';
   const started = overviewTree.filter(section => section.done > 0).length;
   return `${heading('Overview','Your progress across all study sections.')}
+    ${overviewResume()}
     <section class="metrics" aria-label="Workspace progress">
       ${[[percent+'%','Overall completion'],[number.format(total.done)+' / '+number.format(total.total),'Study items completed'],
         [started+' / '+overviewTree.length,'Sections with progress']].map(([value,label]) =>

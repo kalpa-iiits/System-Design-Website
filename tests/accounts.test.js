@@ -56,10 +56,16 @@ test('authenticated progress lifecycle and isolation', async t => {
   assert.equal((await call(auth,'GET',undefined,cookie)).body.user.email,'a@example.com');
   assert.equal((await call(auth,'POST',{action:'register',email:'a@example.com',password})).code,409);
   assert.equal((await call(auth,'POST',{action:'login',email:'a@example.com',password:'incorrect'})).code,401);
-  const row=['reviewed:1',Date.now(),true];
-  assert.equal((await call(progress,'POST',{rows:[row]},cookie,id)).code,200);
-  assert.deepEqual((await call(progress,'GET',undefined,cookie,id)).body.rows,[row]);
-  assert.equal((await call(progress,'POST',{rows:[row]},cookie,id,{origin:'https://evil.test'})).code,403);
+  const time = Date.now();
+  const rows = [
+    ['reviewed:1', time, true],
+    ['study:last', time, {href:'#dsa/arrays/1', title:'Reverse an array'}],
+    ['position:#dsa/arrays/1', time, {top:0, anchor:-1, offset:0, open:[0], windowTop:0,
+      workspace:{caret:12, editorTop:20, editorLeft:0, panelTop:0, descriptionTop:32}}],
+  ];
+  assert.equal((await call(progress,'POST',{rows},cookie,id)).code,200);
+  assert.deepEqual((await call(progress,'GET',undefined,cookie,id)).body.rows,rows);
+  assert.equal((await call(progress,'POST',{rows},cookie,id,{origin:'https://evil.test'})).code,403);
   const b=await call(auth,'POST',{action:'register',email:'b@example.com',password});
   const bCookie=b.headers['Set-Cookie'].split(';')[0];
   assert.equal((await call(progress,'GET',undefined,bCookie,id)).code,401);
@@ -69,7 +75,7 @@ test('authenticated progress lifecycle and isolation', async t => {
   const again=await call(auth,'POST',{action:'login',email:'a@example.com',password});
   assert.equal(again.code,200);
   assert.equal(again.body.user.id,id);
-  assert.deepEqual((await call(progress,'GET',undefined,again.headers['Set-Cookie'].split(';')[0],id)).body.rows,[row]);
+  assert.deepEqual((await call(progress,'GET',undefined,again.headers['Set-Cookie'].split(';')[0],id)).body.rows,rows);
   assert.ok(!JSON.stringify([...values]).includes(password),'password must not be stored in plaintext');
 });
 
