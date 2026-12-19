@@ -8,7 +8,7 @@ const results = document.querySelector('#search-results');
 const storageKey = 'system-atlas.progress.v1';
 const number = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
 const navigation = [
-  ['overview','Overview','▦'], ['topics','Topic home','▤'], ['backend','Backend','⌘'], ['dsa','DSA','◇'],
+  ['overview','Overview','▦'], ['topics','HLD','▤'], ['backend','Backend','⌘'], ['dsa','DSA','◇'],
   ...aiStudyTopics.map(({id, nav, icon}) => [id, nav, icon]),
 ];
 const supportingViews = {reader:'Chapter reader', flashcards:'Flashcards', quiz:'Quiz mode', lab:'Architecture lab', saved:'Saved topics'};
@@ -187,7 +187,7 @@ function overview() {
   </header>
   <section class="panel section-progress"><h2>Section progress</h2>
     <ul class="overview-categories">${navigation.slice(1).map(([id, label]) =>
-      `<li><a href="#${id}">${id === 'topics' ? 'System Design' : plainText(label)}</a>${progressMeter(sectionProgress(id), label + ' progress')}</li>`).join('')}</ul></section>
+      `<li><a href="#${id}">${plainText(label)}</a>${progressMeter(sectionProgress(id), label + ' progress')}</li>`).join('')}</ul></section>
   <section class="metrics" aria-label="Study analytics">${stats.map(([value,label,icon,tone]) => `<div class="metric tone-${tone}"><span class="icon-tile" aria-hidden="true">${icon}</span><div><strong>${value}</strong><small>${label}</small></div></div>`).join('')}</section>
   <div class="overview-breakdown">
     <section class="panel" aria-labelledby="review-breakdown">
@@ -263,10 +263,10 @@ function filteredLibrary() {
 
 function library() {
   return `<div class="topic-list-heading">
-      <h1>Topic home</h1>
+      <h1>HLD</h1>
       <label class="field"><span aria-hidden="true">⌕</span><input id="library-search" type="search" placeholder="Search topics or chapter text…" aria-label="Search topics or chapter text"></label>
     </div>
-    ${progressMeter(sectionProgress('topics'), 'System Design progress')}${filters(activeGroup)}<div id="library-results">${filteredLibrary()}</div>`;
+    ${progressMeter(sectionProgress('topics'), 'HLD progress')}${filters(activeGroup)}<div id="library-results">${filteredLibrary()}</div>`;
 }
 
 function savedTopics() {

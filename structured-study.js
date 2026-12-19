@@ -176,7 +176,7 @@ function structuredStudyView(topic, area, position) {
     const guide = aiSourceIndex.ml.find(source => source.mode === 'guide');
     const group = guide.groups[Number(position) - 1];
     if (!group) return structuredStudyHome(topic);
-    return `${heading(plainText(group.title), group.count + ' lessons', '<a class="back" href="#ml">← ML topics</a>')}
+    return `${heading(plainText(group.title), group.count + ' lessons', '<a class="back" href="#ml">← ML and DL topics</a>')}
       ${progressMeter(studyTally(guide.cards.slice(group.start, group.start + group.count), (_, i) =>
         studyReviewed.has(structuredStudyLink(topic, 'guide', group.start + i))), group.title + ' progress')}
       ${studyLinks(guide.cards.slice(group.start, group.start + group.count).map((card, i) =>

@@ -10,7 +10,7 @@ const aiStudyTopics = [
     summary: 'LangChain, LangGraph, state, tools, and supervised workflows.',
   },
   {
-    id: 'ml', title: 'Machine Learning', nav: 'ML', icon: '▥', tone: 'blue',
+    id: 'ml', title: 'Machine Learning', nav: 'ML and DL', icon: '▥', tone: 'blue',
     summary: 'Statistics, classical models, model evaluation, NLP, and deep learning.',
   },
   {

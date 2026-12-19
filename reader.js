@@ -93,7 +93,7 @@ function readerView(topic) {
   const previous = topics[topic.id - 2];
   const next = topics[topic.id];
   return `<div class="page-heading reader-heading">
-    <a class="back" href="#topics">← Topic home</a>
+    <a class="back" href="#topics">← HLD</a>
     <span class="eyebrow">CHAPTER ${topic.id} OF ${topics.length}</span>
     <h1>${plainText(topic.title)}</h1>
     <p>Full chapter · Pages ${topic.page}–${topic.end}</p>
