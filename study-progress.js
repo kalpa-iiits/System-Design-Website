@@ -140,7 +140,7 @@ function sourceProgress(topic, source) {
 }
 
 function sectionProgress(id) {
-  if (id === 'topics') return combinedProgress(topics.map(sdTopicProgress));
+  if (id === 'topics') return combinedProgress([...topics.map(sdTopicProgress), sourceProgress(hldStudyTopic, hldStudySource)]);
   if (id === 'dsa') return combinedProgress(dsaTopics.map(topic => studyTally(topic.problems, p => dsaProgress.get(p.id)?.solved)));
   if (id === 'backend') return combinedProgress(backendChapters.map(chapter =>
     studyTally(chapter.questions, (_, i) => studyReviewed.has(backendLink(chapter, i)))));

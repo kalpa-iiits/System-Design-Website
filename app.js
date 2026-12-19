@@ -145,11 +145,11 @@ function renderNavigation() {
 function render(id, page) {
   main.dataset.view = currentPage;
   renderNavigation();
-  const views = { overview, topics: library, topic: detail, backend: () => backendView(id, page), dsa: () => dsaView(id, page),
+  const views = { overview, topics: () => id === 'guide' ? structuredStudyView(hldStudyTopic, id, page) : library(), topic: detail, backend: () => backendView(id, page), dsa: () => dsaView(id, page),
     reader: () => readerView(currentTopic), saved, flashcards, quiz: quizPage, lab };
   main.innerHTML = Object.hasOwn(views, currentPage) ? views[currentPage]() : aiStudyView(currentPage, id, page);
   if (currentPage === 'lab') renderLabReadout();
-  if (currentPage === 'topics') document.querySelector('#library-search').value = listQuery;
+  if (currentPage === 'topics' && id !== 'guide') document.querySelector('#library-search').value = listQuery;
 }
 
 const heading = (title, intro, extra = '') => `<div class="page-heading">${extra}<h1>${title}</h1><p>${intro}</p></div>`;
@@ -272,7 +272,7 @@ function library() {
       <h1>HLD</h1>
       <label class="field"><span aria-hidden="true">⌕</span><input id="library-search" type="search" placeholder="Search topics or chapter text…" aria-label="Search topics or chapter text"></label>
     </div>
-    ${progressMeter(sectionProgress('topics'), 'HLD progress')}${filters(activeGroup)}<div id="library-results">${filteredLibrary()}</div>`;
+    ${hldStudyTabs(false)}${progressMeter(combinedProgress(topics.map(sdTopicProgress)), 'HLD design questions progress')}${filters(activeGroup)}<div id="library-results">${filteredLibrary()}</div>`;
 }
 
 function savedTopics() {

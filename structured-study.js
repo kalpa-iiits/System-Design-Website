@@ -35,9 +35,13 @@ function structuredStudyCollection(topic, source, home = false) {
   const questionFirst = topic.id === 'lld';
   const questionTab = `<a href="#${topic.id}${questionFirst ? '' : '/interview'}" ${interview ? 'aria-current="page"' : ''}>${questionFirst ? 'Design questions' : 'Interview questions'}</a>`;
   const guideTab = `<a href="#${topic.id}${questionFirst ? '/guide' : ''}" ${interview ? '' : 'aria-current="page"'}>Study topics</a>`;
-  const tabs = hasInterview ? `<nav class="topic-view-tabs" aria-label="${plainText(topic.title)} views">
+  const tabs = topic === hldStudyTopic ? hldStudyTabs(true) : hasInterview ? `<nav class="topic-view-tabs" aria-label="${plainText(topic.title)} views">
     ${questionFirst ? questionTab + guideTab : guideTab + questionTab}</nav>` : '';
-  return `${heading(hasInterview ? topic.title : title, !interview && source.groups ? source.groups.length + ' study topics' : description, hasInterview || home ? '' : `<a class="back" href="#${topic.id}">← ${plainText(topic.nav)}</a>`)}
+  let subtitle = description;
+  if (topic === hldStudyTopic) subtitle = source.count + ' lessons';
+  else if (!interview && source.groups) subtitle = source.groups.length + ' study topics';
+  const back = tabs || home ? '' : `<a class="back" href="#${topic.id}">← ${plainText(topic.nav)}</a>`;
+  return `${heading(tabs ? topic.title : title, subtitle, back)}
     ${tabs}
     ${progressMeter(sourceProgress(topic, source), title + ' progress')}
     <label class="field backend-search">
@@ -89,7 +93,9 @@ function structuredStudyBody(card, source) {
     }
     if (kind === 'output-status') return `<p class="rag-output-status">${plainText(value)}</p>`;
     if (kind === 'output-format' || kind === 'output-example') return `<div class="backend-example"><div class="backend-example-top"><span class="backend-code-language">${kind === 'output-example' ? 'Example output from the notes' : 'Output format · varies by run'}</span></div><pre class="backend-code" tabindex="0">${plainText(value)}</pre></div>`;
-    if (kind === 'lld-follow-up') return `<details class="backend-answer"><summary>Follow-up: ${plainText(value[0])}</summary><p>${plainText(value[1])}</p></details>`;
+    if (kind === 'hld-walkthrough') return walkthroughMarkup(topics[value - 1], 3);
+    if (kind === 'hld-reference') return `<p><a class="text-link" href="${plainText(value[1])}" target="_blank" rel="noopener">${plainText(value[0])} ↗</a></p>`;
+    if (kind === 'interview-follow-up' || kind === 'lld-follow-up') return `<details class="backend-answer"><summary>Follow-up: ${plainText(value[0])}</summary><p>${plainText(value[1])}</p></details>`;
     if (kind === 'lld-reading-help') return `<details class="backend-answer">
       <summary>New to LLD? How to read this example</summary>
       <div class="backend-answer-content">
@@ -214,7 +220,7 @@ function structuredStudyView(topic, area, position) {
 }
 
 function structuredStudySearch(matches) {
-  return aiStudyTopics.flatMap(topic => aiSourceIndex[topic.id].filter(source => source.mode).flatMap(source =>
+  return [hldStudyTopic, ...aiStudyTopics].flatMap(topic => aiSourceIndex[topic.id].filter(source => source.mode).flatMap(source =>
     source.cards.flatMap((card, i) => matches(card.title) ? [{
       title: card.title,
       label: topic.nav + (source.mode === 'interview' ? ' interview' : ' study notes'),
@@ -224,7 +230,7 @@ function structuredStudySearch(matches) {
 
 document.querySelector('#main').addEventListener('input', ({target}) => {
   if (!target.matches('[data-structured-study-search]')) return;
-  const topic = aiStudyTopics.find(item => item.id === target.dataset.studyTopic);
+  const topic = target.dataset.studyTopic === hldStudyTopic.id ? hldStudyTopic : aiStudyTopics.find(item => item.id === target.dataset.studyTopic);
   const source = aiSourceIndex[topic.id].find(item => item.mode === target.dataset.structuredStudySearch);
   document.querySelector('#structured-study-results').innerHTML = structuredStudyEntries(topic, source, target.value);
 });
