@@ -87,6 +87,18 @@ function structuredStudyBody(card, source) {
     }
     if (kind === 'output-status') return `<p class="rag-output-status">${plainText(value)}</p>`;
     if (kind === 'output-format' || kind === 'output-example') return `<div class="backend-example"><div class="backend-example-top"><span class="backend-code-language">${kind === 'output-example' ? 'Example output from the notes' : 'Output format · varies by run'}</span></div><pre class="backend-code" tabindex="0">${plainText(value)}</pre></div>`;
+    if (kind === 'lld-reading-help') return `<details class="backend-answer">
+      <summary>New to LLD? How to read this example</summary>
+      <div class="backend-answer-content">
+        <p>Low-level design describes how objects cooperate to handle one request. First identify what the caller wants. Then follow which object checks the rules, which data changes, and what the caller receives.</p>
+        <ul class="backend-points">
+          <li>A <strong>class</strong> defines a type. An <strong>object</strong> is one instance with its own values. A <strong>method</strong> is an operation on that object. Inside Python methods, <code>self</code> refers to that instance.</li>
+          <li><code>__init__</code> sets starting values. <code>@dataclass</code> can generate that initialization from named fields. <code>return</code> gives a result back to a caller; <code>print</code> displays it.</li>
+          <li>A <strong>contract</strong> states the accepted inputs, result and possible errors. An <strong>invariant</strong> is a rule that must stay true after every request.</li>
+          <li>An <strong>atomic</strong> change succeeds as a whole or leaves the previous state intact. An <strong>idempotent</strong> request can be repeated with the same identity and terms without applying its effect twice.</li>
+        </ul>
+        <p>Click a box in the diagram to see its responsibility. In the code, start with the three numbered comments near the bottom, then look up the methods they call. To run it yourself, copy the entire block into <code>example.py</code> and run <code>python3 example.py</code> with Python 3.10 or later. Each example uses the standard library.</p>
+      </div></details>`;
     if (kind === 'lld-class-diagram') return `<request-walkthrough data-lld="${plainText(value)}" data-level="3"></request-walkthrough>`;
     if (kind === 'pattern-diagram') return `<request-walkthrough data-pattern data-lld="${plainText(value)}" data-level="3"></request-walkthrough>`;
     if (kind === 'output' || kind === 'demo-output' || kind === 'output-png') {

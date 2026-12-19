@@ -256,11 +256,16 @@ const lldInterviewNotes = {
 
 function lldInterviewWalkthrough(title, [objects, flow, tests]) {
   const [scope, boundary, contract, trace, failure, tradeoff, extension] = lldInterviewNotes[title];
+  const example = lldPythonExamples[title];
+  const steps = [...example.code.matchAll(/^# Step \d+: (.+)$/gm)].map(match => match[1]);
   return [
-    ['heading','0–3 min · Clarify the requirements'], ['paragraph',scope],
+    ['paragraph',example.intro], ['lld-reading-help'],
+    ['heading','0–3 min · Clarify the requirements'], ['paragraph',scope], ['heading','How much work does one request do?'], ['paragraph',example.estimate],
     ['heading','3–7 min · Draw the class model'], ['paragraph',objects], ['paragraph',boundary], ['lld-class-diagram',title],
     ['heading','7–11 min · Define the operation contracts'], ['paragraph',contract], ['paragraph',flow],
     ['heading','11–16 min · Trace a concrete example'], ['numbered',trace],
+    ['heading','Follow the Python implementation'], ['paragraph',example.scope],
+    ['numbered',steps], ['code',example.code], ['output',example.output],
     ['heading','16–20 min · Walk through a failure'], ['paragraph',failure],
     ['heading','20–23 min · Defend a design choice'], ['paragraph',tradeoff],
     ['heading','23–25 min · Test and extend the design'], ['paragraph',tests], ['paragraph',extension],

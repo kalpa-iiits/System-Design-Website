@@ -1,0 +1,1648 @@
+'use strict';
+
+// Standalone Python 3.10+ examples. Outputs were captured from each script.
+const lldPythonExamples = {
+  "Design a parking lot": {
+    intro: "A driver needs a place to leave a car and a receipt when leaving. A spot is the physical space; a ticket is the record of one stay.",
+    estimate: "With 3 floors of 100 spots, selecting the last free spot can inspect 300 entries. A free list per vehicle type reduces the search but must stay consistent when a car leaves.",
+    scope: "One process handles arrivals in sequence. Payment is assumed successful at exit. Two real gates need a shared atomic claim and a separate payment confirmation.",
+    code: `from dataclasses import dataclass
+
+@dataclass
+class Spot:
+    name: str
+    kind: str
+    vehicle: str = ""
+
+    def claim(self, plate):
+        if self.vehicle:
+            raise ValueError("Spot occupied")
+        self.vehicle = plate
+
+@dataclass
+class Floor:
+    spots: list
+
+class AllocationPolicy:
+    def select(self, kind, spots):
+        for spot in spots:
+            if spot.kind == kind and not spot.vehicle:
+                return spot
+        raise ValueError("Lot full")
+
+class RatePolicy:
+    def price(self, ticket, minute):
+        hours = (minute - ticket.entered + 59) // 60
+        return hours * 200
+
+@dataclass
+class Ticket:
+    spot: Spot
+    entered: int
+    rate: RatePolicy
+    paid: int | None = None
+
+    def close(self, minute):
+        if minute < self.entered:
+            raise ValueError("Exit before entry")
+        if self.paid is None:
+            self.paid = self.rate.price(self, minute)
+            self.spot.vehicle = ""
+        return self.paid
+
+class Lot:
+    def __init__(self, floors):
+        self.floors = floors
+        self.active = {}
+        self.policy = AllocationPolicy()
+
+    def enter(self, plate, kind, minute):
+        if plate in self.active:
+            raise ValueError("Already parked")
+        spots = (s for floor in self.floors for s in floor.spots)
+        spot = self.policy.select(kind, spots)
+        spot.claim(plate)
+        ticket = Ticket(spot, minute, RatePolicy())
+        self.active[plate] = ticket
+        return ticket
+
+    def exit(self, ticket, minute):
+        plate = ticket.spot.vehicle
+        if ticket.paid is None and self.active.get(plate) is not ticket:
+            raise ValueError("Unknown ticket")
+        charge = ticket.close(minute)
+        if self.active.get(plate) is ticket:
+            del self.active[plate]
+        return charge
+
+# Step 1: Create one floor with one empty car spot named C7.
+lot = Lot([Floor([Spot("C7", "car")])])
+# Step 2: At 09:10 the allocation policy finds C7. Claiming it stores K on the spot.
+ticket = lot.enter("K", "car", 9 * 60 + 10)
+print("Assigned:", ticket.spot.name)
+# Step 3: At 11:05, 115 minutes round up to two hours. A repeated exit returns the saved charge.
+print("Paid:", lot.exit(ticket, 11 * 60 + 5), "cents")
+print("Receipt on retry:", lot.exit(ticket, 11 * 60 + 6))`,
+    output: "Assigned: C7\nPaid: 400 cents\nReceipt on retry: 400",
+  },
+  "Design a movie ticket booking system": {
+    intro: "A movie seat can be temporarily held while someone pays. A hold expires; a booking is the final sale for that particular show.",
+    estimate: "Claiming a group of four seats checks four records and updates four records. Checking only the first seat can leave a customer with an unwanted partial booking.",
+    scope: "The example uses a fixed time for each call and an immediate payment approval. A live provider can respond after expiry; use the failure section to discuss reconciliation.",
+    code: `from dataclasses import dataclass
+
+@dataclass
+class ShowSeat:
+    name: str
+    owner: str = ""
+    until: int = 0
+    sold: bool = False
+
+    def available(self, now):
+        return not self.sold and (not self.owner or now >= self.until)
+
+    def tryHold(self, owner, until, now):
+        if not self.available(now):
+            raise ValueError("Seat unavailable")
+        self.owner, self.until = owner, until
+
+@dataclass
+class Hold:
+    owner: str
+    seats: list
+    expiresAt: int
+
+class PaymentPort:
+    def authorize(self, amount):
+        return amount > 0  # Simulated provider approval.
+
+@dataclass
+class Booking:
+    seats: tuple
+
+    @classmethod
+    def confirm(cls, hold):
+        for seat in hold.seats:
+            seat.sold = True
+        return cls(tuple(s.name for s in hold.seats))
+
+class BookingService:
+    def hold(self, show, names, owner, now):
+        if not names or len(set(names)) != len(names):
+            raise ValueError("Select distinct seats")
+        seats = [show[name] for name in names]
+        if not all(s.available(now) for s in seats):
+            raise ValueError("Seat unavailable")
+        for seat in seats:
+            seat.tryHold(owner, now + 5, now)
+        return Hold(owner, seats, now + 5)
+
+    def confirm(self, hold, owner, now, payment):
+        if owner != hold.owner or now >= hold.expiresAt:
+            raise ValueError("Wrong owner or expired hold")
+        if any(s.sold or s.owner != owner for s in hold.seats):
+            raise ValueError("Hold no longer active")
+        if not payment.authorize(1200 * len(hold.seats)):
+            raise ValueError("Payment declined")
+        return Booking.confirm(hold)
+
+# Step 1: Each seat below belongs to a single show. Time is measured in minutes after 18:00.
+show = {name: ShowSeat(name) for name in ("B4", "B5", "B6")}
+service = BookingService()
+# Step 2: Mia holds B4 and B5 together until minute 5. At minute 3 the payment succeeds.
+hold = service.hold(show, ["B4", "B5"], "Mia", 0)
+print("Booked:", service.confirm(hold, "Mia", 3, PaymentPort()).seats)
+# Step 3: B5 is sold. Reject the entire second request, leaving B6 available.
+try:
+    service.hold(show, ["B5", "B6"], "Leo", 4)
+except ValueError as error:
+    print(error, "| B6 free:", show["B6"].available(4))`,
+    output: "Booked: ('B4', 'B5')\nSeat unavailable | B6 free: True",
+  },
+  "Design a meeting room scheduler": {
+    intro: "A reservation is a promise that one room is available for a group during a specific interval. Capacity means the number of people the room fits.",
+    estimate: "With 10 rooms and 20 existing bookings in each, a scan can check 200 intervals. Compare the simplicity of this scan with maintaining a sorted calendar.",
+    scope: "Times are minutes on one day. This example handles one reservation at a time; timezone conversion, recurring meetings and concurrent inserts need additional rules.",
+    code: `from dataclasses import dataclass, field
+
+@dataclass
+class Reservation:
+    start: int
+    end: int
+
+@dataclass
+class Room:
+    name: str
+    capacity: int
+    calendar: list = field(default_factory=list)
+
+    def free(self, start, end):
+        return all(end <= r.start or r.end <= start for r in self.calendar)
+
+class AvailabilityIndex:
+    def findFree(self, rooms, start, end, people):
+        return [r for r in rooms if r.capacity >= people and r.free(start, end)]
+
+class Scheduler:
+    def __init__(self, rooms):
+        self.rooms = rooms
+        self.index = AvailabilityIndex()
+
+    def reserve(self, start, end, people):
+        if start >= end or people <= 0:
+            raise ValueError("Invalid reservation")
+        candidates = self.index.findFree(self.rooms, start, end, people)
+        if not candidates:
+            return "Conflict"
+        room = candidates[0]
+        room.calendar.append(Reservation(start, end))
+        return room.name
+
+# Step 1: Room R fits six people. Reserve minutes 600–660 (10:00–11:00).
+scheduler = Scheduler([Room("R", 6)])
+print(scheduler.reserve(600, 660, 4))
+# Step 2: The interval from 645 to 675 overlaps the existing meeting.
+print(scheduler.reserve(645, 675, 2))
+# Step 3: A meeting can start at 660 because the preceding meeting has just ended.
+print(scheduler.reserve(660, 690, 2))`,
+    output: "R\nConflict\nR",
+  },
+  "Design a hotel reservation system": {
+    intro: "A guest buys nights in a room category. The actual door number can be chosen later when a clean room is ready.",
+    estimate: "A seven-night reservation touches seven inventory counts, regardless of how many nights remain in the season. Either every requested night is available or the stay fails.",
+    scope: "The clean-room pool represents rooms available for this arrival batch. A full assignment calendar must also guarantee the same room stays available until departure.",
+    code: `from dataclasses import dataclass
+
+class RoomTypeInventory:
+    def __init__(self, remaining):
+        self.remaining = remaining.copy()
+
+    def claim(self, nights, count):
+        if any(self.remaining.get(day, 0) < count for day in nights):
+            raise ValueError("Stay unavailable")
+        for day in nights:
+            self.remaining[day] -= count
+
+@dataclass
+class Reservation:
+    category: str
+    nights: tuple
+
+@dataclass
+class RoomAssignment:
+    room: str
+    stay: Reservation
+
+    @classmethod
+    def assign(cls, room, stay):
+        return cls(room, stay)
+
+class Hotel:
+    def __init__(self, inventory, clean_rooms):
+        self.inventory = inventory
+        self.clean_rooms = clean_rooms
+
+    def reserve(self, category, arrival, departure):
+        if departure <= arrival:
+            raise ValueError("Empty stay")
+        nights = tuple(range(arrival, departure))
+        self.inventory[category].claim(nights, 1)
+        return Reservation(category, nights)
+
+    def checkIn(self, stay):
+        rooms = self.clean_rooms[stay.category]
+        if not rooms:
+            raise ValueError("No clean room")
+        return RoomAssignment.assign(rooms.pop(), stay)
+
+# Step 1: Doubles have two units on night 3 and one each on nights 4 and 5.
+inventory = RoomTypeInventory({3: 2, 4: 1, 5: 1})
+hotel = Hotel({"double": inventory}, {"double": ["212"]})
+# Step 2: A July 3–6 stay consumes nights 3, 4 and 5. July 6 is checkout day.
+stay = hotel.reserve("double", 3, 6)
+print("Remaining:", inventory.remaining)
+# Step 3: At arrival, assign a clean room of the reserved category.
+print("Room:", hotel.checkIn(stay).room)`,
+    output: "Remaining: {3: 1, 4: 0, 5: 0}\nRoom: 212",
+  },
+  "Design a car rental service": {
+    intro: "A reservation blocks a vehicle in time. A rental agreement begins when the driver collects it and fixes the terms used for billing.",
+    estimate: "For a vehicle with 40 booked intervals, a simple scan checks at most 40 intervals for overlap. Mileage and late fees need only the two inspection readings and return time.",
+    scope: "The code bills mileage and time in whole hours. Fuel is recorded but not charged. Branch changes, cleaning time and replacement after a late return are extensions.",
+    code: `from dataclasses import dataclass, field
+
+class VehicleCalendar:
+    def __init__(self):
+        self.slots = []
+
+    def claim(self, start, end):
+        if start >= end or any(a < end and start < b for a, b in self.slots):
+            raise ValueError("Unavailable")
+        self.slots.append((start, end))
+
+@dataclass(frozen=True)
+class Inspection:
+    mileage: int
+    fuel: str
+
+@dataclass
+class RentalAgreement:
+    due: int
+    pickup: Inspection
+    base_cents: int
+    invoice: int | None = field(default=None)
+
+    def close(self, returnTime, inspection):
+        if self.invoice is None:
+            distance = inspection.mileage - self.pickup.mileage
+            if distance < 0:
+                raise ValueError("Verify odometer")
+            late_hours = max(0, returnTime - self.due)
+            self.invoice = self.base_cents + max(0, distance - 100) * 10 + late_hours * 500
+        return self.invoice
+
+class RentalService:
+    def __init__(self):
+        self.calendars = {}
+
+    def reserve(self, vehicle, start, end):
+        calendar = self.calendars.setdefault(vehicle, VehicleCalendar())
+        calendar.claim(start, end)
+        return vehicle, end
+
+    def pickup(self, booking, inspection):
+        vehicle, due = booking
+        return RentalAgreement(due, inspection, base_cents=3000)
+
+# Step 1: Reserve V3 for hours 0–24, then freeze the agreed rate at pickup.
+service = RentalService()
+booking = service.reserve("V3", 0, 24)
+agreement = service.pickup(booking, Inspection(10000, "full"))
+# Step 2: Return at hour 25 after driving 120 km. The first 100 km were included.
+returned = Inspection(10120, "full")
+print("Invoice cents:", agreement.close(25, returned))
+# Step 3: Scanning again retrieves the finalized invoice, including only one late-hour fee.
+print("Repeat scan:", agreement.close(26, returned))`,
+    output: "Invoice cents: 3700\nRepeat scan: 3700",
+  },
+  "Design an elevator controller": {
+    intro: "A hall call says where someone is waiting and in which direction they want to go. A cabin selection tells the car where to stop after pickup.",
+    estimate: "Dispatch scans the available cars. With 4 cars and 6 pending stops in the chosen car, selection examines up to 4 cars and then up to 6 stops for its next move.",
+    scope: "This is a discrete ordering simulation. Movement and arrival happen in one step; independent physical controls and sensors are outside this program.",
+    code: `from dataclasses import dataclass, field
+
+class Door:
+    def __init__(self):
+        self.open = False
+
+    def openAt(self, stationary):
+        if not stationary:
+            raise ValueError("Car moving")
+        self.open = True
+
+class SchedulingPolicy:
+    def nextStop(self, stops, floor, direction):
+        ahead = [s for s in stops if (s - floor) * direction >= 0]
+        return min(ahead or stops, key=lambda s: abs(s - floor))
+
+@dataclass
+class CarController:
+    name: str
+    floor: int
+    direction: int
+    stops: set = field(default_factory=set)
+    door: Door = field(default_factory=Door)
+    policy: SchedulingPolicy = field(default_factory=SchedulingPolicy)
+
+    def accept(self, call):
+        self.stops.add(call)
+
+    def run_one(self):
+        if self.door.open or not self.stops:
+            raise ValueError("Cannot move")
+        target = self.policy.nextStop(self.stops, self.floor, self.direction)
+        self.direction = 1 if target >= self.floor else -1
+        self.floor = target  # One simulated arrival event.
+        self.stops.remove(target)
+        self.door.openAt(stationary=True)
+        return target
+
+class Dispatcher:
+    def __init__(self, cars):
+        self.cars = cars
+
+    def request(self, floor, direction):
+        on_route = [c for c in self.cars if c.direction == direction
+                    and (floor - c.floor) * direction >= 0]
+        car = min(on_route or self.cars, key=lambda c: abs(c.floor - floor))
+        car.accept(floor)
+        return car
+
+# Step 1: A is moving up from 2 toward 6. B is idle at 9. Floor 4 requests Up.
+car = Dispatcher([CarController("A", 2, 1, {6}), CarController("B", 9, 0)]).request(4, 1)
+print("Assigned:", car.name, "pickup:", car.run_one())
+# Step 2: A rider selects 8. Close the door before processing another stop.
+car.accept(8)
+car.door.open = False
+print("Next stop:", car.run_one())
+# Step 3: After serving 6, the remaining destination is 8.
+car.door.open = False
+print("Final stop:", car.run_one())`,
+    output: "Assigned: A pickup: 4\nNext stop: 6\nFinal stop: 8",
+  },
+  "Design a vending machine": {
+    intro: "Credit is the money the customer has put in. A sale needs three things at the same time: enough credit, a product, and a way to return exact change.",
+    estimate: "For 8 physical coins, searching all subsets can examine up to 256 combinations. That is fine for a tiny example till; count coins by denomination for a larger till.",
+    scope: "Credit and change are separate in the demo, and delivery always confirms. Real machines must record uncertain motor outcomes and reconcile them before retrying.",
+    code: `from dataclasses import dataclass
+from itertools import combinations
+
+class Selection:
+    def slotFor(self, code):
+        return {"A1": ("tea", 65)}[code]
+
+@dataclass
+class CreditSession:
+    balance: int
+
+class Inventory:
+    def __init__(self):
+        self.stock = {"tea": 1}
+
+    def reserve(self, slot):
+        if self.stock.get(slot, 0) == 0:
+            raise ValueError("Sold out")
+        self.stock[slot] -= 1
+
+class ChangeMaker:
+    def __init__(self, coins):
+        self.coins = coins.copy()
+
+    def plan(self, amount):
+        # Try combinations of actual coins in this small example till.
+        for count in range(len(self.coins) + 1):
+            for group in combinations(self.coins, count):
+                if sum(group) == amount:
+                    return group
+        raise ValueError("No exact change")
+
+class Dispenser:
+    def deliver(self, slot):
+        return "Delivered " + slot  # Simulated confirmed delivery.
+
+class VendingMachine:
+    def __init__(self, credit, coins):
+        self.session = CreditSession(credit)
+        self.inventory = Inventory()
+        self.change = ChangeMaker(coins)
+        self.selection = Selection()
+        self.dispenser = Dispenser()
+
+    def buy(self, code):
+        slot, price = self.selection.slotFor(code)
+        if self.session.balance < price:
+            raise ValueError("Insert more credit")
+        change = self.change.plan(self.session.balance - price)
+        self.inventory.reserve(slot)
+        result = self.dispenser.deliver(slot)
+        for coin in change:
+            self.change.coins.remove(coin)
+        self.session.balance = 0
+        return result, change
+
+# Step 1: Insert 100 cents. A1 maps to a 65-cent tea, so the till must return 35.
+machine = VendingMachine(100, [25, 10])
+# Step 2: Plan the change, reserve one tea, and confirm delivery before settling credit.
+message, change = machine.buy("A1")
+print(message, "| change:", change)
+# Step 3: A second machine has only quarters. A failed change plan preserves the entire credit.
+other = VendingMachine(100, [25, 25])
+try:
+    other.buy("A1")
+except ValueError as error:
+    print(error, "| credit:", other.session.balance)`,
+    output: "Delivered tea | change: (25, 10)\nNo exact change | credit: 100",
+  },
+  "Design an ATM": {
+    intro: "A bank decides whether the account can spend the money. The ATM also needs a combination of physical notes that adds up to the exact request.",
+    estimate: "The tiny cassette search can inspect up to 2 raised to the number of notes in subsets. Real cassettes store counts per denomination; avoid enumerating every physical note.",
+    scope: "The simulated bank approves or declines immediately. Records live in memory. Power-loss recovery, reversals and partial delivery need durable state outside this script.",
+    code: `from dataclasses import dataclass
+from itertools import combinations
+
+@dataclass
+class WithdrawalRecord:
+    amount: int
+    status: str
+
+class CashInventory:
+    def __init__(self, notes):
+        self.notes = notes.copy()
+
+    def reserveNotes(self, amount):
+        for count in range(1, len(self.notes) + 1):
+            for notes in combinations(self.notes, count):
+                if sum(notes) == amount:
+                    for note in notes:
+                        self.notes.remove(note)
+                    return notes
+        raise ValueError("Cannot make exact amount")
+
+class BankPort:
+    def __init__(self, funds):
+        self.funds = funds
+
+    def authorize(self, operation_id, amount):
+        if amount > self.funds:
+            return False
+        self.funds -= amount
+        return True
+
+class CashDispenser:
+    def dispense(self, notes):
+        return sum(notes)  # Simulated confirmation from the device.
+
+class WithdrawalSession:
+    def __init__(self, inventory, bank):
+        self.inventory, self.bank = inventory, bank
+        self.device = CashDispenser()
+        self.records = {}
+
+    def withdraw(self, key, amount):
+        if amount <= 0:
+            raise ValueError("Positive amount required")
+        if key in self.records:
+            old = self.records[key]
+            if old.amount != amount:
+                raise ValueError("Withdrawal ID reused")
+            return old.status
+        notes = self.inventory.reserveNotes(amount)
+        record = WithdrawalRecord(amount, "pending")
+        self.records[key] = record
+        if not self.bank.authorize(key, amount):
+            self.inventory.notes.extend(notes)
+            record.status = "declined"
+        else:
+            delivered = self.device.dispense(notes)
+            record.status = "complete" if delivered == amount else "reconcile"
+        return record.status
+
+# Step 1: Load two notes and give the simulated bank account 100 units.
+bank = BankPort(100)
+inventory = CashInventory([50, 20])
+session = WithdrawalSession(inventory, bank)
+# Step 2: W8 reserves both notes, authorizes 70, and records the confirmed delivery.
+print("W8:", session.withdraw("W8", 70))
+# Step 3: Reuse W8 after a lost response. The record answers the retry; funds stay at 30.
+print("Retry:", session.withdraw("W8", 70), "| funds:", bank.funds)`,
+    output: "W8: complete\nRetry: complete | funds: 30",
+  },
+  "Design an expense splitter": {
+    intro: "The payer advances the money. A share is one person's portion of that cost. A settlement records money paid back later.",
+    estimate: "For 6 people, write 6 shares and at most 5 new debts to the payer. Sorting the participants fixes which person gets a rounding cent regardless of input order.",
+    scope: "This script implements equal splitting in one currency. Exact and percentage splits replace the allocation policy; persistent settlement IDs are needed for repayment retries.",
+    code: `from dataclasses import dataclass
+from collections import defaultdict
+
+@dataclass(frozen=True)
+class Share:
+    participant: str
+    amount: int
+
+class SplitPolicy:
+    def allocate(self, total, people):
+        people = sorted(people)
+        if total <= 0 or not people or len(people) != len(set(people)):
+            raise ValueError("Invalid split")
+        base, remainder = divmod(total, len(people))
+        return tuple(Share(p, base + int(i < remainder)) for i, p in enumerate(people))
+
+@dataclass(frozen=True)
+class Expense:
+    key: str
+    payer: str
+    shares: tuple
+
+    @classmethod
+    def add(cls, key, total, payer, people):
+        return cls(key, payer, SplitPolicy().allocate(total, people))
+
+@dataclass(frozen=True)
+class Settlement:
+    payer: str
+    payee: str
+    amount: int
+
+class Ledger:
+    def __init__(self):
+        self.debt = defaultdict(int)
+        self.posted = {}
+
+    def post(self, expense):
+        if expense.key in self.posted:
+            if self.posted[expense.key] != expense:
+                raise ValueError("Conflicting expense")
+            return
+        for share in expense.shares:
+            if share.participant != expense.payer:
+                self.debt[share.participant, expense.payer] += share.amount
+        self.posted[expense.key] = expense
+
+    def settle(self, payment):
+        pair = (payment.payer, payment.payee)
+        if not 0 < payment.amount <= self.debt[pair]:
+            raise ValueError("Invalid repayment")
+        self.debt[pair] -= payment.amount
+
+# Step 1: A pays 100 cents for three people. Give the leftover cent to A.
+meal = Expense.add("E1", 100, "A", ["A", "B", "C"])
+print("Shares:", [s.amount for s in meal.shares])
+# Step 2: Post the same expense twice. Its ID prevents a second set of debts.
+ledger = Ledger()
+ledger.post(meal)
+ledger.post(meal)
+# Step 3: B repays 20 of 33 cents. C has made no repayment.
+ledger.settle(Settlement("B", "A", 20))
+print("Still owed to A:", ledger.debt["B", "A"], "by B,", ledger.debt["C", "A"], "by C")`,
+    output: "Shares: [34, 33, 33]\nStill owed to A: 13 by B, 33 by C",
+  },
+  "Design a shopping cart and checkout": {
+    intro: "A cart describes what a customer wants. A quote says what it costs now. An order freezes what the customer actually bought at the accepted price.",
+    estimate: "For 5 different products, quoting reads 5 prices and reserving checks 5 stock levels. Two mugs of one kind still occupy one cart line.",
+    scope: "The demonstration accepts an integer discount percentage and uses an immediate simulated authorization. Real payment timeouts and cross-worker stock reservation need separate handling.",
+    code: `from dataclasses import dataclass
+
+@dataclass
+class Cart:
+    lineItems: dict
+
+class PricingPolicy:
+    def quote(self, items, prices, discount):
+        gross = sum(prices[sku] * qty for sku, qty in items.items())
+        return gross * (100 - discount) // 100
+
+class InventoryReservation:
+    def __init__(self, stock):
+        self.stock = stock
+
+    def claim(self, items):
+        if any(q <= 0 or self.stock.get(s, 0) < q for s, q in items.items()):
+            raise ValueError("Unavailable")
+        for sku, qty in items.items():
+            self.stock[sku] -= qty
+
+    def release(self, items):
+        for sku, qty in items.items():
+            self.stock[sku] += qty
+
+class PaymentPort:
+    def authorize(self, key, total):
+        return 0 <= total <= 5000  # Simulated spending limit.
+
+@dataclass(frozen=True)
+class Order:
+    items: tuple
+    acceptedQuote: int
+
+class Checkout:
+    def __init__(self, stock, prices):
+        self.inventory = InventoryReservation(stock)
+        self.prices = prices
+        self.orders = {}
+
+    def placeOrder(self, key, cart, discount, accepted):
+        request = (tuple(sorted(cart.lineItems.items())), discount, accepted)
+        if key in self.orders:
+            old_request, order = self.orders[key]
+            if old_request != request:
+                raise ValueError("Key reused")
+            return order
+        total = PricingPolicy().quote(cart.lineItems, self.prices, discount)
+        if total != accepted:
+            raise ValueError("Confirm new quote")
+        self.inventory.claim(cart.lineItems)
+        if not PaymentPort().authorize(key, total):
+            self.inventory.release(cart.lineItems)
+            raise ValueError("Payment declined")
+        order = Order(request[0], total)
+        self.orders[key] = (request, order)
+        return order
+
+# Step 1: Two items at 500 cents each cost 900 after a 10 percent coupon.
+cart = Cart({"mug": 2})
+checkout = Checkout({"mug": 2}, {"mug": 500})
+# Step 2: Accept 900, claim both mugs, authorize payment, and freeze the order.
+order = checkout.placeOrder("C1", cart, 10, 900)
+print("Charged:", order.acceptedQuote)
+# Step 3: Repeating C1 returns the saved order despite there being no stock left.
+print("Same order:", checkout.placeOrder("C1", cart, 10, 900) is order)
+print("Remaining:", checkout.inventory.stock["mug"])`,
+    output: "Charged: 900\nSame order: True\nRemaining: 0",
+  },
+  "Design a food delivery order": {
+    intro: "The order records the restaurant's work; delivery records which courier can collect the meal. A state is the step an order has reached, such as ready or in transit.",
+    estimate: "Purchasing 4 menu items creates 4 price snapshots. A pickup checks one order state and one assigned courier; it does not need to scan the menu.",
+    scope: "The demo assumes one restaurant and one assigned courier. Its simple refund rule allows a full refund only while placed. Real cancellation amounts depend on the agreed policy.",
+    code: `from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class MenuItemSnapshot:
+    item: str
+    price: int
+
+@dataclass
+class DeliveryAssignment:
+    courier: str
+
+    def pickup(self, courierId, state):
+        if state != "ready" or courierId != self.courier:
+            raise ValueError("Pickup refused")
+        return "in transit"
+
+class RefundPolicy:
+    def refundFor(self, state, total):
+        if state == "placed":
+            return total
+        raise ValueError("Cancellation unavailable")
+
+class Order:
+    @classmethod
+    def place(cls, items):
+        if not items:
+            raise ValueError("Empty order")
+        order = cls()
+        order.items = tuple(MenuItemSnapshot(name, price) for name, price in items)
+        order.state = "placed"
+        return order
+
+    def advance(self, expected, target):
+        allowed = {"placed": "preparing", "preparing": "ready"}
+        if self.state != expected or allowed.get(expected) != target:
+            raise ValueError("Invalid transition")
+        self.state = target
+
+    def cancel(self):
+        refund = RefundPolicy().refundFor(self.state, sum(i.price for i in self.items))
+        self.state = "canceled"
+        return refund
+
+# Step 1: Freeze the price of the meal, then move through preparation to ready.
+order = Order.place([("rice", 800)])
+order.advance("placed", "preparing")
+order.advance("preparing", "ready")
+# Step 2: C7 cannot collect C2's order. A failed pickup leaves the order ready.
+assignment = DeliveryAssignment("C2")
+try:
+    assignment.pickup("C7", order.state)
+except ValueError as error:
+    print(error, "| state:", order.state)
+# Step 3: C2 collects it. The example policy refuses a cancellation after pickup.
+order.state = assignment.pickup("C2", order.state)
+print(order.state)
+try:
+    order.cancel()
+except ValueError as error:
+    print(error)`,
+    output: "Pickup refused | state: ready\nin transit\nCancellation unavailable",
+  },
+  "Design a wallet and transfer ledger": {
+    intro: "A wallet stores spendable funds. A ledger entry records one change to those funds. Moving money creates two entries whose signed amounts add up to zero.",
+    estimate: "A successful transfer touches two wallets and creates two entries, whether the amount is 30 or 30,000. Repeating its ID should create zero new entries.",
+    scope: "One service lock keeps this in-memory example consistent within one process. A database transaction and persistent unique operation IDs are needed across crashes and servers.",
+    code: `from dataclasses import dataclass
+from threading import Lock
+
+@dataclass
+class Wallet:
+    name: str
+    currency: str
+    balance: int
+
+    def checkDebit(self, amount):
+        if self.balance < amount:
+            raise ValueError("Insufficient funds")
+
+@dataclass(frozen=True)
+class LedgerEntry:
+    walletId: str
+    signedAmount: int
+
+@dataclass(frozen=True)
+class Transfer:
+    key: str
+    currency: str
+    entries: tuple
+
+class TransferService:
+    def __init__(self):
+        self.transfers = {}
+        self.lock = Lock()
+
+    def transfer(self, key, source, dest, amount):
+        if source is dest or amount <= 0 or source.currency != dest.currency:
+            raise ValueError("Invalid transfer")
+        entries = (LedgerEntry(source.name, -amount), LedgerEntry(dest.name, amount))
+        proposed = Transfer(key, source.currency, entries)
+        with self.lock:
+            if key in self.transfers:
+                if self.transfers[key] != proposed:
+                    raise ValueError("Key reused")
+                return self.transfers[key]
+            source.checkDebit(amount)
+            source.balance -= amount
+            dest.balance += amount
+            self.transfers[key] = proposed
+            return proposed
+
+# Step 1: A starts with 70, B with 20. Both balances use the same currency.
+a, b = Wallet("A", "INR", 70), Wallet("B", "INR", 20)
+service = TransferService()
+# Step 2: T1 posts opposite entries. Their sum is zero; total funds remain 90.
+t = service.transfer("T1", a, b, 30)
+print("Entries:", [e.signedAmount for e in t.entries])
+# Step 3: Retry T1 with the same terms. The stored transfer preserves balances 40 and 50.
+service.transfer("T1", a, b, 30)
+print("Balances:", a.balance, b.balance)`,
+    output: "Entries: [-30, 30]\nBalances: 40 50",
+  },
+  "Design an auction": {
+    intro: "An auction collects competing offers until a deadline. The leader is the highest bidder the auction has actually accepted.",
+    estimate: "With an existing leader, comparing a new bid to the minimum takes one amount check and one time check. A complete history of 1,000 accepted bids needs 1,000 records.",
+    scope: "The script retains the current leader and final result. It uses sequential calls and excludes a full history, version conflict retries, and payment collection.",
+    code: `from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Bid:
+    bidder: str
+    amount: int
+
+class BidPolicy:
+    def validate(self, leader, bid, increment):
+        if bid.amount < leader.amount + increment:
+            raise ValueError("Minimum bid: " + str(leader.amount + increment))
+
+@dataclass(frozen=True)
+class AuctionResult:
+    winner: str
+    finalPrice: int
+
+class Auction:
+    def __init__(self, leader, deadline):
+        self.leader, self.deadline = leader, deadline
+        self.policy = BidPolicy()
+        self.result = None
+
+    def placeBid(self, bidder, amount, now):
+        if self.result or now >= self.deadline:
+            raise ValueError("Bidding closed")
+        bid = Bid(bidder, amount)
+        self.policy.validate(self.leader, bid, 5)
+        self.leader = bid
+
+    def close(self, now):
+        if now < self.deadline:
+            raise ValueError("Too early")
+        if self.result is None:
+            self.result = AuctionResult(self.leader.bidder, self.leader.amount)
+        return self.result
+
+# Step 1: With two seconds left, Mira raises the current bid from 100 to 105.
+auction = Auction(Bid("Dev", 100), deadline=60)
+auction.placeBid("Mira", 105, now=58)
+# Step 2: A competing bid of 107 falls below the updated minimum of 110.
+try:
+    auction.placeBid("Lee", 107, now=59)
+except ValueError as error:
+    print(error)
+# Step 3: At the deadline, closing freezes the highest accepted bid.
+result = auction.close(now=60)
+print("Winner:", result.winner, "at", result.finalPrice)`,
+    output: "Minimum bid: 110\nWinner: Mira at 105",
+  },
+  "Design an LRU cache": {
+    intro: "A cache is a small store of reusable values. LRU means least recently used: when space runs out, evict the item whose last use was furthest in the past.",
+    estimate: "With capacity 1,000, store up to 1,000 map entries and 1,000 list nodes plus two endpoint markers. A hit moves one node regardless of its distance from the front.",
+    scope: "The script demonstrates the single-threaded map and list algorithm. Concurrent callers need one consistency boundary around both structures.",
+    code: `class CacheNode:
+    def __init__(self, key=None, value=None):
+        self.key, self.value = key, value
+        self.prev = self.next = None
+
+class KeyIndex(dict):
+    def find(self, key):
+        return self.get(key)
+
+class RecencyList:
+    def __init__(self):
+        self.head, self.tail = CacheNode(), CacheNode()
+        self.head.next, self.tail.prev = self.tail, self.head
+
+    def remove(self, node):
+        node.prev.next = node.next
+        node.next.prev = node.prev
+
+    def pushFront(self, node):
+        after = self.head.next
+        node.prev, node.next = self.head, after
+        self.head.next, after.prev = node, node
+
+class LRUCache:
+    def __init__(self, capacity):
+        if capacity < 0:
+            raise ValueError("Negative capacity")
+        self.capacity = capacity
+        self.index = KeyIndex()
+        self.recent = RecencyList()
+
+    def get(self, key):
+        node = self.index.find(key)
+        if node is None:
+            raise KeyError(key)
+        self.recent.remove(node)
+        self.recent.pushFront(node)
+        return node.value
+
+    def put(self, key, value):
+        node = self.index.find(key)
+        if node is None:
+            node = CacheNode(key, value)
+            self.index[key] = node
+        else:
+            node.value = value
+            self.recent.remove(node)
+        self.recent.pushFront(node)
+        if len(self.index) > self.capacity:
+            victim = self.recent.tail.prev
+            self.recent.remove(victim)
+            del self.index[victim.key]
+
+# Step 1: Capacity two holds A and B. Front-to-back order is B, A.
+cache = LRUCache(2)
+cache.put("A", 1)
+cache.put("B", 2)
+# Step 2: Reading A returns 1 and promotes A. Now B is the least recently used.
+print("Read A:", cache.get("A"))
+# Step 3: Inserting C removes B from both the linked list and the lookup dictionary.
+cache.put("C", 3)
+print("Keys left:", sorted(cache.index))
+try:
+    cache.get("B")
+except KeyError:
+    print("B: miss")`,
+    output: "Read A: 1\nKeys left: ['A', 'C']\nB: miss",
+  },
+  "Design a rate limiter": {
+    intro: "Think of tokens as permission to perform work. Each request spends tokens and time adds them back, up to a maximum balance.",
+    estimate: "At two tokens per second a client earns ten tokens in five seconds, but a bucket with capacity five stores only five. Ten independent client keys use ten buckets.",
+    scope: "The manual clock makes refill deterministic. Locks protect one registry in one process; a shared limit across machines requires a common update authority.",
+    code: `from threading import Lock
+
+class Clock:
+    def __init__(self):
+        self.now = 0  # Controllable time for a repeatable test.
+
+    def monotonicNow(self):
+        return self.now
+
+class TokenBucket:
+    def __init__(self, capacity, rate, clock):
+        self.capacity, self.rate, self.clock = capacity, rate, clock
+        self.tokens = capacity
+        self.last = clock.monotonicNow()
+        self.lock = Lock()
+
+    def consume(self, cost):
+        if cost <= 0:
+            raise ValueError("Positive cost required")
+        with self.lock:
+            now = self.clock.monotonicNow()
+            self.tokens = min(self.capacity, self.tokens + (now - self.last) * self.rate)
+            self.last = now
+            if cost > self.tokens:
+                return False
+            self.tokens -= cost
+            return True
+
+class LimiterRegistry:
+    def __init__(self, clock):
+        self.clock, self.buckets = clock, {}
+        self.lock = Lock()
+
+    def allow(self, client, cost):
+        with self.lock:
+            if client not in self.buckets:
+                self.buckets[client] = TokenBucket(5, 2, self.clock)
+            bucket = self.buckets[client]
+        return bucket.consume(cost)
+
+# Step 1: A fresh bucket starts with five tokens. A cost of four leaves one.
+clock = Clock()
+limiter = LimiterRegistry(clock)
+print("t=0:", limiter.allow("A", 4))
+# Step 2: Half a second adds one token. Two tokens cannot cover a cost of three.
+clock.now = 0.5
+print("t=0.5:", limiter.allow("A", 3))
+# Step 3: At one second the balance reaches three, and the retry consumes all three.
+clock.now = 1
+print("t=1:", limiter.allow("A", 3))`,
+    output: "t=0: True\nt=0.5: False\nt=1: True",
+  },
+  "Design a logging framework": {
+    intro: "An application reports an event once. A logger decides whether it is important enough, then sends the same event to each configured destination.",
+    estimate: "One accepted event with three eligible destinations leads to three sink writes. A rejected DEBUG event in this design creates no record and performs no sink writes.",
+    scope: "Both example sinks store formatted text in memory and run synchronously. Queues, file rotation and a shutdown deadline build on this core path.",
+    code: `from dataclasses import dataclass
+
+class Filter:
+    ranks = {"DEBUG": 10, "INFO": 20, "ERROR": 30}
+
+    def __init__(self, minimum):
+        self.minimum = self.ranks[minimum]
+
+    def accept(self, level):
+        return self.ranks[level] >= self.minimum
+
+@dataclass(frozen=True)
+class LogRecord:
+    level: str
+    time: str
+    message: str
+    context: tuple
+
+class Formatter:
+    def __init__(self, separator):
+        self.separator = separator
+
+    def format(self, record):
+        fields = [record.time, record.level, record.message]
+        fields += [f"{key}={value}" for key, value in record.context]
+        return self.separator.join(fields)
+
+class Sink:
+    def __init__(self, formatter):
+        self.formatter = formatter
+        self.lines = []
+
+    def write(self, record):
+        self.lines.append(self.formatter.format(record))
+
+class Logger:
+    def __init__(self, minimum, sinks, clock):
+        self.filter, self.sinks, self.clock = Filter(minimum), sinks, clock
+
+    def log(self, level, message, context):
+        if self.filter.accept(level):
+            record = LogRecord(level, self.clock(), message, tuple(sorted(context.items())))
+            for sink in self.sinks:
+                sink.write(record)
+
+# Step 1: Capture two destinations in memory. The example clock returns a fixed time.
+console, archive = Sink(Formatter(" ")), Sink(Formatter("|"))
+logger = Logger("INFO", [console, archive], lambda: "09:00")
+# Step 2: DEBUG falls below the threshold. ERROR reaches both sinks with the original order ID.
+context = {"order": 17}
+logger.log("DEBUG", "Checking", context)
+logger.log("ERROR", "Timeout", context)
+# Step 3: Changing the caller's context does not rewrite either captured line.
+context["order"] = 18
+print(console.lines[0])
+print(archive.lines[0])`,
+    output: "09:00 ERROR Timeout order=17\n09:00|ERROR|Timeout|order=17",
+  },
+  "Design a notification service": {
+    intro: "A notification is one intention, such as telling Mia that a parcel shipped. Email and SMS are separate delivery jobs, so success on one channel can survive failure on another.",
+    estimate: "100 recipients with two channels yield up to 200 delivery jobs. Retry the failed jobs only; resending both channels doubles successful sends for some users.",
+    scope: "The adapters simulate provider responses and the retry delay is fixed. Actual providers may report an unknown outcome; check delivery identity before resending.",
+    code: `from dataclasses import dataclass
+
+@dataclass
+class DeliveryAttempt:
+    channel: str
+    deliveryKey: str
+    status: str = "pending"
+    retry_at: int = 0
+
+class ChannelAdapter:
+    def __init__(self, outcome):
+        self.outcome = outcome
+        self.calls = []
+
+    def send(self, message, key):
+        self.calls.append(key)
+        return self.outcome
+
+class RetryPolicy:
+    def nextDelay(self, outcome):
+        return 10 if outcome == "temporary failure" else None
+
+class Notification:
+    def __init__(self, intent, message):
+        self.intent, self.message = intent, message
+        self.jobs = {}
+
+    def enqueue(self, recipient, channels):
+        for channel in channels:
+            key = f"{self.intent}/{recipient}/{channel}"
+            self.jobs.setdefault(key, DeliveryAttempt(channel, key))
+
+    def deliver(self, now, allowed, adapters):
+        for job in self.jobs.values():
+            if job.status not in {"pending", "retry"} or now < job.retry_at:
+                continue
+            if job.channel not in allowed:
+                job.status = "suppressed"
+                continue
+            outcome = adapters[job.channel].send(self.message, job.deliveryKey)
+            delay = RetryPolicy().nextDelay(outcome)
+            job.status = "retry" if delay is not None else outcome
+            if delay is not None:
+                job.retry_at = now + delay
+
+# Step 1: One shipping notice creates two independent delivery jobs for Mia.
+notice = Notification("ship17", "Dispatched")
+notice.enqueue("Mia", ["email", "sms"])
+ports = {"email": ChannelAdapter("accepted"), "sms": ChannelAdapter("temporary failure")}
+# Step 2: Email succeeds. SMS gets a retry time ten seconds in the future.
+notice.deliver(0, {"email", "sms"}, ports)
+print([j.status for j in notice.jobs.values()])
+# Step 3: Mia opts out of SMS before its retry. Neither adapter sends again.
+notice.deliver(10, {"email"}, ports)
+print([j.status for j in notice.jobs.values()])
+print("Provider calls:", [len(a.calls) for a in ports.values()])`,
+    output: "['accepted', 'retry']\n['accepted', 'suppressed']\nProvider calls: [1, 1]",
+  },
+  "Design an in-memory file system": {
+    intro: "A path is a sequence of names. Each directory maps the next name to an object. The last object must be a file before its bytes can be read.",
+    estimate: "Reading /a/b/c performs three child-map lookups. Moving one file relinks the same object under a new name, so the file's byte count does not determine move time.",
+    scope: "The example accepts absolute paths, reads files, and moves files between existing directories. The surrounding walkthrough covers directory moves and cycle checks.",
+    code: `class File:
+    def __init__(self, data):
+        self.data = data
+
+    def readBytes(self):
+        return self.data
+
+class Directory:
+    def __init__(self):
+        self.children = {}
+
+    def lookup(self, name):
+        if name not in self.children:
+            raise FileNotFoundError(name)
+        return self.children[name]
+
+class PathResolver:
+    def __init__(self, root):
+        self.root = root
+
+    def resolve(self, path):
+        if not path.startswith("/"):
+            raise ValueError("Absolute path required")
+        entry = self.root
+        for name in filter(None, path.split("/")):
+            if name in (".", ".."):
+                raise ValueError("Use a canonical path")
+            if not isinstance(entry, Directory):
+                raise NotADirectoryError(name)
+            entry = entry.lookup(name)
+        return entry
+
+class FileSystem:
+    def __init__(self):
+        self.root = Directory()
+        self.resolver = PathResolver(self.root)
+
+    def read(self, path):
+        entry = self.resolver.resolve(path)
+        if isinstance(entry, Directory):
+            raise IsADirectoryError(path)
+        return entry.readBytes()
+
+    def move_file(self, src, dst):
+        src_dir, _, old = src.rpartition("/")
+        dst_dir, _, new = dst.rpartition("/")
+        source = self.resolver.resolve(src_dir or "/")
+        dest = self.resolver.resolve(dst_dir or "/")
+        entry = self.resolver.resolve(src)
+        if not isinstance(entry, File) or not isinstance(dest, Directory):
+            raise ValueError("Expected file and destination directory")
+        if not dst.startswith("/") or not new or new in (".", "..") or new in dest.children:
+            raise ValueError("Invalid destination")
+        dest.children[new] = entry
+        del source.children[old]
+
+# Step 1: Build two directories. The file a in notes holds the bytes for abc.
+fs = FileSystem()
+fs.root.children.update(notes=Directory(), archive=Directory())
+fs.root.lookup("notes").children["a"] = File(b"abc")
+# Step 2: Follow root → notes → a. Move that same File object under archive as b.
+print("Before:", fs.read("/notes/a"))
+fs.move_file("/notes/a", "/archive/b")
+print("After:", fs.read("/archive/b"))
+# Step 3: Resolving the old name fails even though the file bytes still exist at the new name.
+try:
+    fs.read("/notes/a")
+except FileNotFoundError:
+    print("Old path missing")`,
+    output: "Before: b'abc'\nAfter: b'abc'\nOld path missing",
+  },
+  "Design a task scheduler": {
+    intro: "A deadline is the earliest time a job can run. A scheduler decides when to start it; an executor performs the actual work.",
+    estimate: "A heap with 1,024 pending jobs has about ten levels, so inserting a job may move it across about ten levels. Inspecting the earliest due time needs only the root.",
+    scope: "tick represents the worker waking up. This example executes jobs synchronously and remembers them only while running; a background scheduler needs wakeups, locking and restart rules.",
+    code: `import heapq
+from dataclasses import dataclass
+from itertools import count
+
+@dataclass
+class Job:
+    name: str
+    due: int
+    state: str = "pending"
+
+    def claim(self):
+        if self.state != "pending":
+            return False
+        self.state = "running"
+        return True
+
+class DeadlineQueue:
+    def __init__(self):
+        self.heap = []
+        self.sequence = count()
+
+    def add(self, job):
+        heapq.heappush(self.heap, (job.due, next(self.sequence), job))
+
+    def popDue(self, now):
+        while self.heap and self.heap[0][0] <= now:
+            _, _, job = heapq.heappop(self.heap)
+            if job.claim():
+                return job
+        return None
+
+class Executor:
+    def run(self, job):
+        print("Running", job.name)
+        job.state = "done"
+
+class Scheduler:
+    def __init__(self):
+        self.queue, self.executor = DeadlineQueue(), Executor()
+
+    def schedule(self, job):
+        self.queue.add(job)
+
+    def cancel(self, job):
+        if job.state != "pending":
+            return False
+        job.state = "canceled"
+        return True
+
+    def tick(self, now):
+        while (job := self.queue.popDue(now)) is not None:
+            self.executor.run(job)
+
+# Step 1: Enqueue A due at 10 and B due at 4. The heap orders B first.
+scheduler = Scheduler()
+a, b = Job("A", 10), Job("B", 4)
+scheduler.schedule(a)
+scheduler.schedule(b)
+# Step 2: Cancel B before time 4. The due check skips its canceled entry.
+print("Canceled B:", scheduler.cancel(b))
+scheduler.tick(4)
+# Step 3: Advance the example clock to 10. Only A is claimed and executed.
+scheduler.tick(10)
+print("States:", a.state, b.state)`,
+    output: "Canceled B: True\nRunning A\nStates: done canceled",
+  },
+  "Design a publish–subscribe broker": {
+    intro: "A topic is an ordered stream of records. An offset is a record's position. Each subscription remembers its own next required offset, like an independent bookmark.",
+    estimate: "A topic with 100 events and 10 subscribers stores 100 event payloads and 10 cursors, plus delivery tracking. It need not duplicate every payload ten times.",
+    scope: "The example uses one in-memory partition and polling. Durable acknowledgments, retention and rebalancing are separate production decisions.",
+    code: `class Topic:
+    def __init__(self, first_offset):
+        self.first = first_offset
+        self.records = []
+
+    def append(self, event):
+        offset = self.first + len(self.records)
+        self.records.append((offset, event))
+        return offset
+
+class Subscription:
+    def __init__(self, first_offset):
+        self.cursor = first_offset
+        self.delivered = set()
+        self.acknowledged = set()
+
+    def ack(self, offset):
+        if offset < self.cursor:
+            return
+        if offset not in self.delivered:
+            raise ValueError("Offset never delivered")
+        self.acknowledged.add(offset)
+        while self.cursor in self.acknowledged:
+            self.acknowledged.remove(self.cursor)
+            self.delivered.remove(self.cursor)
+            self.cursor += 1
+
+class Dispatcher:
+    def poll(self, topic, subscription, limit):
+        start = subscription.cursor - topic.first
+        batch = topic.records[start:start + limit]
+        subscription.delivered.update(offset for offset, _ in batch)
+        return batch
+
+class Broker:
+    def __init__(self):
+        self.topics = {}
+        self.dispatcher = Dispatcher()
+
+    def publish(self, topic, event):
+        if topic not in self.topics:
+            self.topics[topic] = Topic(first_offset=10)
+        return self.topics[topic].append(event)
+
+# Step 1: Append three events. Each subscription owns its own next-required offset.
+broker = Broker()
+for event in ("created", "paid", "shipped"):
+    broker.publish("orders", event)
+a, b = Subscription(10), Subscription(10)
+topic = broker.topics["orders"]
+# Step 2: A receives all three. Acknowledging 11 leaves a gap at 10, so its cursor stays put.
+print("A received:", broker.dispatcher.poll(topic, a, 3))
+a.ack(11)
+print("After ack 11:", a.cursor)
+# Step 3: Acknowledging 10 closes the gap. Offset 12 can be redelivered, and B still starts at 10.
+a.ack(10)
+print("A next:", broker.dispatcher.poll(topic, a, 1))
+print("B next:", broker.dispatcher.poll(topic, b, 1))`,
+    output: "A received: [(10, 'created'), (11, 'paid'), (12, 'shipped')]\nAfter ack 11: 10\nA next: [(12, 'shipped')]\nB next: [(10, 'created')]",
+  },
+  "Design a chess game": {
+    intro: "A piece can follow its movement rule and still make an illegal move: it might expose its own king. Test the proposed board before changing the real one.",
+    estimate: "On an empty eight-by-eight board a rook has at most 14 destinations. For each candidate the demo copies the board, applies the move and checks whether the black rook attacks the white king.",
+    scope: "This runnable position isolates the pinned white rook. It implements white rook moves against the displayed black rook; other pieces, black turns, castling, promotion and full endgame detection are extensions.",
+    code: `from dataclasses import dataclass
+
+class Board:
+    def __init__(self, pieces):
+        self.pieces = pieces.copy()
+
+    def pieceAt(self, square):
+        return self.pieces.get(square)
+
+    def rook_targets(self, square):
+        file, rank = ord(square[0]) - ord("a"), int(square[1]) - 1
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            x, y = file + dx, rank + dy
+            while 0 <= x < 8 and 0 <= y < 8:
+                target = chr(ord("a") + x) + str(y + 1)
+                yield target
+                if self.pieceAt(target):
+                    break
+                x, y = x + dx, y + dy
+
+@dataclass
+class Position:
+    board: Board
+    sideToMove: str
+
+class MoveGenerator:
+    # Focused position: white king + rook, black king + rook.
+    def legalMoves(self, position, source):
+        board = position.board
+        if position.sideToMove != "white" or board.pieceAt(source) != "WR":
+            return []
+        legal = []
+        for target in board.rook_targets(source):
+            occupant = board.pieceAt(target)
+            if occupant and (occupant.startswith("W") or occupant == "BK"):
+                continue
+            trial = Board(board.pieces)
+            trial.pieces[target] = trial.pieces.pop(source)
+            king = next(s for s, p in trial.pieces.items() if p == "WK")
+            attacked = any(king in trial.rook_targets(s)
+                           for s, p in trial.pieces.items() if p == "BR")
+            if not attacked:
+                legal.append(target)
+        return legal
+
+class Game:
+    def __init__(self, position):
+        self.position = position
+        self.generator = MoveGenerator()
+
+    def move(self, source, target):
+        if target not in self.generator.legalMoves(self.position, source):
+            return "Illegal move"
+        pieces = self.position.board.pieces
+        pieces[target] = pieces.pop(source)
+        self.position.sideToMove = "black"
+        return "Accepted"
+
+# Step 1: On file e the white rook at e2 shields its king at e1 from the black rook at e8.
+game = Game(Position(Board({"e1": "WK", "e2": "WR", "e8": "BR", "a8": "BK"}), "white"))
+# Step 2: Test e2→f2 on a copy. The open line to e1 exposes the king, so discard the copy.
+print("e2 to f2:", game.move("e2", "f2"), "| turn:", game.position.sideToMove)
+# Step 3: e2→e3 still blocks the attack. Commit this move and pass the turn to black.
+print("e2 to e3:", game.move("e2", "e3"), "| turn:", game.position.sideToMove)`,
+    output: "e2 to f2: Illegal move | turn: white\ne2 to e3: Accepted | turn: black",
+  },
+  "Design a tic-tac-toe game": {
+    intro: "Players alternately mark empty squares. A winning line has the same player's mark in every square of one row, column or diagonal.",
+    estimate: "On a ten-by-ten board an accepted move changes one row, one column and at most two diagonal counters. The board can store 100 marks, but checking for a win needs at most four counters.",
+    scope: "The win condition is a full N-square line. A shorter target, such as four in a row on a larger board, needs a different win check.",
+    code: `from dataclasses import dataclass
+
+class Board:
+    def __init__(self, n):
+        self.n = n
+        self.cells = {}
+
+    def mark(self, cell, player):
+        row, col = cell
+        if not (0 <= row < self.n and 0 <= col < self.n) or cell in self.cells:
+            raise ValueError("Invalid cell")
+        self.cells[cell] = player
+
+class LineCounters:
+    def __init__(self, n):
+        self.n = n
+        self.rows, self.cols = [0] * n, [0] * n
+        self.diag = self.anti = 0
+
+    def record(self, row, col, player):
+        mark = 1 if player == "X" else -1
+        self.rows[row] += mark
+        self.cols[col] += mark
+        if row == col:
+            self.diag += mark
+        if row + col == self.n - 1:
+            self.anti += mark
+        totals = (self.rows[row], self.cols[col], self.diag, self.anti)
+        return any(abs(total) == self.n for total in totals)
+
+@dataclass
+class GameOutcome:
+    state: str = "ongoing"
+
+class Game:
+    def __init__(self, n):
+        self.board, self.lines = Board(n), LineCounters(n)
+        self.turn, self.outcome = "X", GameOutcome()
+
+    def play(self, player, cell):
+        if self.outcome.state != "ongoing" or player != self.turn:
+            raise ValueError("Move refused")
+        self.board.mark(cell, player)
+        if self.lines.record(*cell, player):
+            self.outcome.state = player + " wins"
+        elif len(self.board.cells) == self.board.n ** 2:
+            self.outcome.state = "draw"
+        else:
+            self.turn = "O" if player == "X" else "X"
+        return self.outcome.state
+
+# Step 1: Alternate legal moves. X occupies two squares in row 0.
+game = Game(3)
+for player, cell in [("X", (0, 0)), ("O", (1, 0)), ("X", (0, 1)), ("O", (1, 1))]:
+    game.play(player, cell)
+print("Row 0 counter:", game.lines.rows[0])
+# Step 2: X completes row 0. Its signed sum reaches +3.
+print(game.play("X", (0, 2)))
+# Step 3: Even an empty square cannot accept another move after the win.
+try:
+    game.play("O", (2, 2))
+except ValueError as error:
+    print(error)`,
+    output: "Row 0 counter: 2\nX wins\nMove refused",
+  },
+  "Design snakes and ladders": {
+    intro: "Players move a token by a die roll. Landing on the start of a ladder moves it up; landing on a snake moves it down. The game, not the die, determines whose turn is next.",
+    estimate: "With one jump allowed per roll, resolving a move takes one addition and at most one jump-map lookup. The number of other players does not change that cost.",
+    scope: "This variant uses one jump per roll and an exact finish. The fixed roll sequence makes the example repeatable; replace it with random dice for ordinary play.",
+    code: `class Board:
+    def __init__(self, finish, jumps):
+        self.finish, self.jumps = finish, jumps
+        if any(not (1 <= a < finish and 1 <= b <= finish) for a, b in jumps.items()):
+            raise ValueError("Invalid jump")
+
+    def jumpFrom(self, square):
+        return self.jumps.get(square, square)
+
+class Dice:
+    def __init__(self, rolls):
+        self.rolls = iter(rolls)
+
+    def roll(self):
+        result = next(self.rolls)
+        if result not in range(1, 7):
+            raise ValueError("Invalid die")
+        return result
+
+class MovePolicy:
+    def resolve(self, board, start, roll):
+        landing = start + roll
+        if landing > board.finish:
+            return start
+        return board.jumpFrom(landing)
+
+class Game:
+    def __init__(self, board, dice, players):
+        self.board, self.dice, self.players = board, dice, players
+        self.positions = dict.fromkeys(players, 1)
+        self.turn, self.winner = 0, None
+        self.policy = MovePolicy()
+
+    def takeTurn(self, player):
+        if self.winner or self.players[self.turn] != player:
+            raise ValueError("Out of turn")
+        roll = self.dice.roll()
+        end = self.policy.resolve(self.board, self.positions[player], roll)
+        self.positions[player] = end
+        if end == self.board.finish:
+            self.winner = player
+        else:
+            self.turn = (self.turn + 1) % len(self.players)
+        return end
+
+# Step 1: Replay a position where Ana is at 5. Script the rolls so the trace is repeatable.
+game = Game(Board(30, {8: 19, 24: 11}), Dice([3, 1, 5]), ["Ana", "Ben"])
+game.positions["Ana"] = 5
+# Step 2: Ana rolls 3 and lands on 8. The board sends her up the ladder to 19.
+print("Ana:", game.takeTurn("Ana"))
+print("Ben:", game.takeTurn("Ben"))
+# Step 3: Ana rolls 5 from 19, lands on 24, and follows the snake down to 11.
+print("Ana:", game.takeTurn("Ana"))`,
+    output: "Ana: 19\nBen: 2\nAna: 11",
+  },
+  "Design a library lending system": {
+    intro: "A book title and a physical copy are different objects. A loan refers to exactly one barcode, while a waiting patron often wants any copy of the same title.",
+    estimate: "A successful return closes one loan, updates one copy and pops at most one patron from the front of a queue. A second return of that loan must pop zero patrons.",
+    scope: "This script focuses on return and offer creation. It records the expiry day; checkout, renewal, expired-offer reassignment and durable transactions require additional operations.",
+    code: `from collections import deque
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Book:
+    titleId: str
+
+@dataclass
+class Copy:
+    barcode: str
+    book: Book
+    state: str = "on loan"
+
+    def markReturned(self):
+        self.state = "available"
+
+@dataclass
+class Loan:
+    copy: Copy
+    closed_at: int | None = None
+
+    def close(self, returnedAt):
+        if self.closed_at is not None:
+            return False
+        self.closed_at = returnedAt
+        return True
+
+class HoldQueue:
+    def __init__(self, patrons):
+        self.waiting = deque(patrons)
+
+    def offerNext(self, copy, now):
+        if not self.waiting:
+            return None
+        copy.state = "held for pickup"
+        return self.waiting.popleft(), now + 2
+
+class LendingService:
+    def __init__(self, loans, queues):
+        self.loans, self.queues = loans, queues
+        self.offers = {}
+
+    def returnCopy(self, loanId, now):
+        loan = self.loans[loanId]
+        if loan.close(now):
+            copy = loan.copy
+            copy.markReturned()
+            queue = self.queues[copy.book.titleId]
+            self.offers[loanId] = queue.offerNext(copy, now)
+        return self.offers[loanId]
+
+# Step 1: C1 is one physical copy of title T. Ben and Mia are waiting for any copy of T.
+copy = Copy("C1", Book("T"))
+queue = HoldQueue(["Ben", "Mia"])
+service = LendingService({"L1": Loan(copy)}, {"T": queue})
+# Step 2: On day 7, close L1 and offer C1 to Ben until day 9.
+print("Offer:", service.returnCopy("L1", 7), "|", copy.state)
+# Step 3: A duplicate scan returns Ben's saved offer; Mia keeps her place.
+print("Repeat:", service.returnCopy("L1", 7), "| waiting:", list(queue.waiting))`,
+    output: "Offer: ('Ben', 9) | held for pickup\nRepeat: ('Ben', 9) | waiting: ['Mia']",
+  },
+  "Design a ride matching service": {
+    intro: "An offer invites a driver to accept. A trip is the confirmed assignment. Many offers can exist for one request, but only one driver may win it.",
+    estimate: "Ranking 20 eligible drivers sorts 20 distances. Accepting an offer then checks one request and one active-driver entry; it does not repeat the entire ranking.",
+    scope: "The code assumes precomputed distances and shares a lock within one process. Multiple matching servers need a shared atomic claim and a way to release drivers when trips finish.",
+    code: `from dataclasses import dataclass
+from threading import Lock
+
+@dataclass(frozen=True)
+class Trip:
+    driver: str
+    rider: str
+    status: str = "assigned"
+
+class MatchingPolicy:
+    def rank(self, drivers):
+        return sorted(drivers, key=drivers.get)  # Distance to pickup.
+
+class RideRequest:
+    def __init__(self, rider, pickup):
+        self.rider, self.pickup = rider, pickup
+        self.trip = None
+
+    def offers(self, distances, expires, active_trips, assignment_lock):
+        return [DriverOffer(self, driver, expires, active_trips, assignment_lock)
+                for driver in MatchingPolicy().rank(distances)]
+
+@dataclass
+class DriverOffer:
+    request: RideRequest
+    driver: str
+    expires: int
+    active_trips: dict
+    lock: object
+
+    def accept(self, driverId, now):
+        with self.lock:
+            if driverId != self.driver:
+                raise ValueError("Wrong driver")
+            trip = self.request.trip
+            if trip and trip.driver == driverId:
+                return trip
+            if trip or now >= self.expires or driverId in self.active_trips:
+                raise ValueError("Offer unavailable")
+            trip = Trip(driverId, self.request.rider)
+            self.request.trip = self.active_trips[driverId] = trip
+            return trip
+
+# Step 1: Rank D1 and D2 by distance. All requests share the active-driver map and lock.
+active, lock = {}, Lock()
+request = RideRequest("Mia", "Station")
+first, second = request.offers({"D1": 1, "D2": 2}, 30, active, lock)
+# Step 2: D2 accepts before D1. The same critical section claims the request and the driver.
+trip = second.accept("D2", 5)
+print("Trip:", trip.driver, "picks up", trip.rider)
+# Step 3: D1 is refused. D2 can safely retrieve the existing trip after a lost response.
+try:
+    first.accept("D1", 6)
+except ValueError as error:
+    print(error)
+print("Same trip:", second.accept("D2", 7) is trip)`,
+    output: "Trip: D2 picks up Mia\nOffer unavailable\nSame trip: True",
+  },
+};
