@@ -81,3 +81,13 @@ main:has(> .ai-study-index) > .page-heading h1{font-weight:var(--weight-label)}
 .ml-table table { border-collapse: collapse; font-size: .9rem; width: 100%; }
 .ml-table :is(th, td) { text-align: start; padding: .4rem .65rem; border-bottom: 1px solid #334159; }
 .ml-table th { background: #202e43; color: #c7e6ed; position: sticky; top: 0; }
+
+.ai-note-markdown math { color: inherit; font-size: 1.05em; }
+.ai-note-markdown math[display="block"] {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: .65em 0;
+  padding: .2em 0;
+}

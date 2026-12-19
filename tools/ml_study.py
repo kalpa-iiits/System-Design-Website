@@ -46,6 +46,7 @@ def ml_notebook(path, directory, markdown, redact):
     from import_ai_sources import join_text, html_text
     directory.mkdir(exist_ok=True)
     fixtures = json.loads(Path(__file__).with_name("ml_demo_results.json").read_text()).get(path.stem, {})
+    math_notes = []
     sections, batch, length = [], [], 0
     for number, cell in enumerate(json.loads(path.read_text())["cells"]):
         source = join_text(cell["source"]).strip()
@@ -55,6 +56,8 @@ def ml_notebook(path, directory, markdown, redact):
             if value and value.strip():
                 clean = redact(re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", value)).strip()
                 blocks.append([kind, markdown.render(clean) if kind == "markdown" else clean])
+                if kind == "markdown" and any(mark in clean for mark in ("$", r"\(", r"\[")):
+                    math_notes.append((blocks[-1], clean))
 
         if cell["cell_type"] == "markdown":
             # Attach demos immediately below the corresponding fenced example.
@@ -107,6 +110,8 @@ def ml_notebook(path, directory, markdown, redact):
         length += sum(len(value) for _, value in blocks)
     if batch:
         sections.append(batch)
+    from ml_math import typeset_notes
+    typeset_notes(math_notes)
     return sections
 
 
