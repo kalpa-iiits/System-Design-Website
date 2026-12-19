@@ -9,6 +9,7 @@ const storageKey = 'system-atlas.progress.v1';
 const number = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
 const navigation = [
   ['overview','Overview','▦'], ['topics','Topic home','▤'], ['backend','Backend','⌘'], ['dsa','DSA','◇'],
+  ...aiStudyTopics.map(({id, nav, icon}) => [id, nav, icon]),
 ];
 const supportingViews = {reader:'Chapter reader', flashcards:'Flashcards', quiz:'Quiz mode', lab:'Architecture lab', saved:'Saved topics'};
 const questionsPerTopic = interviewQuestionGroups(topics[0]).reduce((count, [, questions]) => count + questions.length, 0);
@@ -130,7 +131,7 @@ function render(id, page) {
   renderNavigation();
   const views = { overview, topics: library, topic: detail, backend: () => backendView(id, page), dsa: () => dsaView(id, page),
     reader: () => readerView(currentTopic), saved, flashcards, quiz: quizPage, lab };
-  main.innerHTML = views[currentPage]();
+  main.innerHTML = Object.hasOwn(views, currentPage) ? views[currentPage]() : aiStudyView(currentPage, id);
   if (currentPage === 'lab') renderLabReadout();
   if (currentPage === 'topics') document.querySelector('#library-search').value = listQuery;
 }
@@ -429,9 +430,15 @@ function renderLabReadout() {
 }
 
 function renderSearch() {
-  const items = topicMatches(search.value).slice(0, 10);
-  results.innerHTML = items.length ? items.map(({topic:t,page}) =>
-    `<a href="${page ? `#topic/${t.id}/cards/${page}` : `#topic/${t.id}`}"><span>${t.title}</span><small>${page ? `Page ${page}` : t.pattern}</small></a>`).join('')
+  const aiItems = aiStudySearch(search.value);
+  const systemItems = topicMatches(search.value).slice(0, 10 - aiItems.length).map(({topic: t, page}) => ({
+    href: page ? `#topic/${t.id}/cards/${page}` : `#topic/${t.id}`,
+    title: t.title,
+    label: page ? `Page ${page}` : t.pattern,
+  }));
+  const items = [...aiItems, ...systemItems];
+  results.innerHTML = items.length ? items.map(({href, title, label}) =>
+    `<a href="${href}"><span>${plainText(title)}</span><small>${plainText(label)}</small></a>`).join('')
     : '<p class="list-status" role="status">No matching topics.</p>';
 }
 
