@@ -14,12 +14,13 @@ function structuredStudyEntries(topic, source, query = '') {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const matches = value => terms.every(term => value.toLowerCase().includes(term));
   const groups = source.groups || [{title: source.title, start: 0, count: source.count}];
-  const interview = source.mode === 'interview';
+  const mock = source.mode === 'mock';
+  const interview = source.mode === 'interview' || mock;
   const sections = groups.map((group, index) => {
     const items = source.cards.slice(group.start, group.start + group.count)
       .map((card, offset) => ({title: card.title, href: structuredStudyLink(topic, source.mode, group.start + offset)}))
       .filter(card => matches([group.scope, group.title, card.title].join(' ')));
-    return studyGroup(index, group.title, items.length, interview ? 'question' : 'lesson', studyLinks(items), terms.length > 0 || (topic.id === 'lld' && interview),
+    return studyGroup(index, group.title, items.length, mock ? 'mock' : interview ? 'question' : 'lesson', studyLinks(items), terms.length > 0 || (topic.id === 'lld' && interview),
       studyTally(source.cards.slice(group.start, group.start + group.count), (_, i) =>
         studyReviewed.has(structuredStudyLink(topic, source.mode, group.start + i))));
   }).join('');
@@ -27,22 +28,23 @@ function structuredStudyEntries(topic, source, query = '') {
 }
 
 function structuredStudyCollection(topic, source, home = false) {
-  const interview = source.mode === 'interview';
-  const title = plainText(topic.nav) + (interview ? ' interview questions' : ' study topics');
-  const description = interview
+  const mock = source.mode === 'mock';
+  const interview = source.mode === 'interview' || mock;
+  const title = mock ? 'LLD mock interviews' : plainText(topic.nav) + (interview ? ' interview questions' : ' study topics');
+  const description = mock ? 'Attempt each prompt aloud, then reveal the interviewer follow-up and compare your design with the debrief.' : interview
     ? `${source.count} ${source.practice ? 'practice ' : ''}questions with answers.` : `${source.count} topic cards.`;
   const hasInterview = aiSourceIndex[topic.id].some(item => item.mode === 'interview');
   const questionFirst = topic.id === 'lld';
-  const questionTab = `<a href="#${topic.id}${questionFirst ? '' : '/interview'}" ${interview ? 'aria-current="page"' : ''}>${questionFirst ? 'Design questions' : 'Interview questions'}</a>`;
+  const questionTab = `<a href="#${topic.id}${questionFirst ? '' : '/interview'}" ${interview && !mock ? 'aria-current="page"' : ''}>${questionFirst ? 'Design questions' : 'Interview questions'}</a>`;
   const guideTab = `<a href="#${topic.id}${questionFirst ? '/guide' : ''}" ${interview ? '' : 'aria-current="page"'}>Study topics</a>`;
   const tabs = hasInterview ? `<nav class="topic-view-tabs" aria-label="${plainText(topic.title)} views">
-    ${questionFirst ? questionTab + guideTab : guideTab + questionTab}</nav>` : '';
+    ${questionFirst ? questionTab + guideTab + `<a href="#lld/mock" ${mock ? 'aria-current="page"' : ''}>Mock interviews</a>` : guideTab + questionTab}</nav>` : '';
   return `${heading(hasInterview ? topic.title : title, !interview && source.groups ? source.groups.length + ' study topics' : description, hasInterview || home ? '' : `<a class="back" href="#${topic.id}">← ${plainText(topic.nav)}</a>`)}
     ${tabs}
     ${progressMeter(sourceProgress(topic, source), title + ' progress')}
     <label class="field backend-search">
       <span aria-hidden="true">⌕</span>
-      <input type="search" data-structured-study-search="${source.mode}" data-study-topic="${topic.id}" aria-label="Search ${title}" placeholder="Search ${interview ? 'interview questions' : 'study topics'}…" aria-controls="structured-study-results">
+      <input type="search" data-structured-study-search="${source.mode}" data-study-topic="${topic.id}" aria-label="Search ${title}" placeholder="Search ${mock ? 'mock interviews' : interview ? 'interview questions' : 'study topics'}…" aria-controls="structured-study-results">
     </label>
     <div id="structured-study-results">${structuredStudyEntries(topic, source)}</div>`;
 }
@@ -89,6 +91,7 @@ function structuredStudyBody(card, source) {
     }
     if (kind === 'output-status') return `<p class="rag-output-status">${plainText(value)}</p>`;
     if (kind === 'output-format' || kind === 'output-example') return `<div class="backend-example"><div class="backend-example-top"><span class="backend-code-language">${kind === 'output-example' ? 'Example output from the notes' : 'Output format · varies by run'}</span></div><pre class="backend-code" tabindex="0">${plainText(value)}</pre></div>`;
+    if (kind === 'lld-follow-up') return `<details class="backend-answer"><summary>Follow-up: ${plainText(value[0])}</summary><p>${plainText(value[1])}</p></details>`;
     if (kind === 'lld-reading-help') return `<details class="backend-answer">
       <summary>New to LLD? How to read this example</summary>
       <div class="backend-answer-content">
@@ -133,11 +136,12 @@ function structuredStudyBody(card, source) {
 function structuredStudyCard(topic, source, index) {
   if (source.id === 'lld-interview') return lldQuestionView(topic, source, index);
   const card = source.cards[index];
-  const interview = source.mode === 'interview';
+  const mock = source.mode === 'mock';
+  const interview = source.mode === 'interview' || mock;
   const group = source.groups?.find(entry => index >= entry.start && index < entry.start + entry.count);
   const first = group?.start ?? 0;
   const count = group?.count ?? source.count;
-  const unit = interview ? 'question' : 'topic';
+  const unit = mock ? 'mock' : interview ? 'question' : 'topic';
   const key = source.id + '/' + index;
   const content = aiSourceContent.get(source.id);
   if (!content) {
@@ -169,7 +173,7 @@ function structuredStudyCard(topic, source, index) {
     </header>
     <section class="revision-panel-cards" aria-label="${plainText(topic.nav)} ${unit} card">
       <div class="chapter-card-heading">
-        <span class="interview-count" role="status">${interview ? 'Question' : 'Topic'} ${index - first + 1} of ${count}</span>
+        <span class="interview-count" role="status">${mock ? 'Mock' : interview ? 'Question' : 'Topic'} ${index - first + 1} of ${count}</span>
         <label class="chapter-jump"><select data-ai-study-jump aria-label="Jump to ${unit}">
           ${source.cards.slice(first, first + count).map(({title}, i) =>
             `<option value="${structuredStudyLink(topic, source.mode, first + i)}"${first + i === index ? ' selected' : ''}>${plainText(title)}</option>`).join('')}
@@ -178,11 +182,12 @@ function structuredStudyCard(topic, source, index) {
       <div class="chapter-fragment ai-note-fragment structured-study-fragment" role="region" aria-labelledby="structured-card-title" tabindex="0">
         <h2 id="structured-card-title">${plainText(card.title)}</h2>
         ${card.prompt ? '<p>' + plainText(card.prompt) + '</p>' : ''}
-        ${interview ? '<details class="backend-answer"><summary>Reveal answer</summary>' + cardBody + '</details>' : cardBody}
+        ${mock ? '<details class="backend-answer"><summary>Reveal interviewer follow-up</summary><p>' + plainText(card.twist) + '</p></details>' : ''}
+        ${interview ? '<details class="backend-answer"><summary>' + (mock ? 'Reveal debrief' : 'Reveal answer') + '</summary>' + cardBody + '</details>' : cardBody}
       </div>
     </section>
     <footer class="revision-footer">
-      <a class="btn" href="${topic.id === 'lld' && interview ? '#lld' : structuredStudyLink(topic, source.mode)}">${interview ? 'All interview topics' : 'All study topics'}</a>
+      <a class="btn" href="${topic.id === 'lld' && interview && !mock ? '#lld' : structuredStudyLink(topic, source.mode)}">${mock ? 'All mock interviews' : interview ? 'All interview topics' : 'All study topics'}</a>
       ${reviewStatus(structuredStudyLink(topic, source.mode, index))}
       <nav class="revision-adjacent" aria-label="Adjacent ${unit}s">${step(-1, 'Previous ' + unit, '←')}${step(1, 'Next ' + unit, '→')}</nav>
     </footer>
@@ -216,7 +221,7 @@ function structuredStudySearch(matches) {
   return aiStudyTopics.flatMap(topic => aiSourceIndex[topic.id].filter(source => source.mode).flatMap(source =>
     source.cards.flatMap((card, i) => matches(card.title) ? [{
       title: card.title,
-      label: topic.nav + (source.mode === 'interview' ? ' interview' : ' study notes'),
+      label: topic.nav + (source.mode === 'mock' ? ' mock interview' : source.mode === 'interview' ? ' interview' : ' study notes'),
       href: structuredStudyLink(topic, source.mode, i),
     }] : [])));
 }

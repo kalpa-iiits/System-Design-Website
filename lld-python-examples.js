@@ -1645,4 +1645,426 @@ except ValueError as error:
 print("Same trip:", second.accept("D2", 7) is trip)`,
     output: "Trip: D2 picks up Mia\nOffer unavailable\nSame trip: True",
   },
+  "Design a parcel locker bank": {
+    intro:"A pickup permission links a named recipient to one occupied box until a deadline. The example uses hours measured from deposit.",
+    estimate:"For 40 compartments, one scan can select a candidate in O(40) time. A size-indexed free list speeds allocation but must change only on confirmed occupancy transitions.",
+    scope:"Single-station simulation. The caller supplies a demonstration token; a deployed service would issue private tokens and reconcile sensor events.",
+    code: `from dataclasses import dataclass
+
+@dataclass
+class Compartment:
+    name: str
+    size: int
+    parcel: str | None = None
+
+@dataclass
+class Pickup:
+    owner: str
+    box: Compartment
+    expires: int
+    collected: bool = False
+
+class LockerBank:
+    def __init__(self, boxes):
+        self.boxes = boxes
+        self.pickups = {}
+
+    def deposit(self, parcel, size, owner, token, now):
+        if token in self.pickups:
+            raise ValueError("Duplicate pickup token")
+        free = [box for box in self.boxes if box.parcel is None and box.size >= size]
+        if not free:
+            raise ValueError("No suitable compartment")
+        box = min(free, key=lambda b: b.size)
+        box.parcel = parcel
+        self.pickups[token] = Pickup(owner, box, now + 24)
+        return box.name
+
+    def collect(self, owner, token, now):
+        pickup = self.pickups[token]
+        if pickup.owner != owner or now >= pickup.expires or pickup.collected:
+            raise ValueError("Pickup unavailable")
+        # The demo treats the door sensor as confirming removal immediately.
+        parcel = pickup.box.parcel
+        pickup.box.parcel = None
+        pickup.collected = True
+        return parcel
+
+# Step 1: A size-2 parcel fits L2 but cannot use the smaller compartment S1.
+bank = LockerBank([Compartment("S1", 1), Compartment("L2", 2)])
+print("Deposit:", bank.deposit("books", 2, "Mia", "ticket-A", 0))
+# Step 2: At hour 3 Mia collects her parcel. Only now does L2 become free.
+print("Collected:", bank.collect("Mia", "ticket-A", 3))
+# Step 3: Reusing the token fails even though the compartment is available again.
+try:
+    bank.collect("Mia", "ticket-A", 4)
+except ValueError as error:
+    print(error)`,
+    output:"Deposit: L2\nCollected: books\nPickup unavailable",
+  },
+  "Design a text editor with undo and redo": {
+    intro:"Think of undo history as a stack of successful changes. The most recent change has to be reversed first.",
+    estimate:"With N characters, slicing and joining a Python string takes O(N) per edit. Each insert command stores only its offset and inserted text.",
+    scope:"This editor uses character offsets and sequential edits. Collaborative changes and rich-text formatting require additional position semantics.",
+    code: `from dataclasses import dataclass
+
+@dataclass
+class Document:
+    text: str = ""
+
+@dataclass(frozen=True)
+class Insert:
+    at: int
+    text: str
+
+    def apply(self, doc):
+        if not 0 <= self.at <= len(doc.text):
+            raise ValueError("Invalid offset")
+        doc.text = doc.text[:self.at] + self.text + doc.text[self.at:]
+
+    def revert(self, doc):
+        doc.text = doc.text[:self.at] + doc.text[self.at + len(self.text):]
+
+class History:
+    def __init__(self, doc):
+        self.doc = doc
+        self.done, self.undone = [], []
+
+    def edit(self, command):
+        command.apply(self.doc)
+        self.done.append(command)
+        self.undone.clear()
+
+    def undo(self):
+        if self.done:
+            command = self.done.pop()
+            command.revert(self.doc)
+            self.undone.append(command)
+
+    def redo(self):
+        if self.undone:
+            command = self.undone.pop()
+            command.apply(self.doc)
+            self.done.append(command)
+
+# Step 1: Insert s at offset 3 in cat, recording the successful command.
+doc = Document("cat")
+history = History(doc)
+history.edit(Insert(3, "s"))
+print(doc.text)
+# Step 2: Undo restores cat. Redo reapplies the same insertion.
+history.undo()
+print(doc.text)
+history.redo()
+print(doc.text)
+# Step 3: Undo again and type a different suffix. The abandoned redo branch disappears.
+history.undo()
+history.edit(Insert(3, "nip"))
+history.redo()
+print(doc.text)`,
+    output:"cats\ncat\ncats\ncatnip",
+  },
+  "Design a spreadsheet formula evaluator": {
+    intro:"A literal cell stores a number; a formula cell stores the names of other cells. Reading a formula follows those names to compute a number.",
+    estimate:"For a dependency tree, evaluation visits every referenced occurrence. A shared subtree may be reevaluated along several paths; per-evaluation memoization bounds visits to unique reachable cells and edges.",
+    scope:"The demo constructs formula objects directly. Parsing a formula string, formatting cells and handling very deep graphs are extensions.",
+    code: `from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Sum:
+    refs: tuple
+
+class Sheet:
+    def __init__(self):
+        self.cells = {}
+
+    def value(self, cell, path=frozenset()):
+        if cell in path:
+            raise ValueError("Circular reference")
+        content = self.cells.get(cell, 0)
+        if isinstance(content, Sum):
+            return sum(self.value(ref, path | {cell}) for ref in content.refs)
+        return content
+
+    def set(self, cell, content):
+        had_value = cell in self.cells
+        previous = self.cells.get(cell)
+        self.cells[cell] = content
+        try:
+            self.value(cell)
+        except ValueError:
+            if had_value:
+                self.cells[cell] = previous
+            else:
+                del self.cells[cell]
+            raise
+
+# Step 1: Represent C1 as a sum of references rather than storing the result 7.
+sheet = Sheet()
+sheet.set("A1", 3)
+sheet.set("B1", 4)
+sheet.set("C1", Sum(("A1", "B1")))
+print("C1:", sheet.value("C1"))
+# Step 2: Changing A1 to 6 changes C1 to 10 on its next read.
+sheet.set("A1", 6)
+print("C1 after edit:", sheet.value("C1"))
+# Step 3: Making A1 depend on C1 would form a loop. Reject and restore the old A1.
+try:
+    sheet.set("A1", Sum(("C1",)))
+except ValueError as error:
+    print(error, "| A1:", sheet.value("A1"))`,
+    output:"C1: 7\nC1 after edit: 10\nCircular reference | A1: 6",
+  },
+  "Design a feature flag evaluator": {
+    intro:"A feature flag answers a yes-or-no question for one user. For example, beta testers might see a new checkout while other users keep the current one.",
+    estimate:"Ten ordered rules take at most ten predicate checks per evaluation. Storing a new immutable snapshot can share existing immutable rules.",
+    scope:"Sequential in-memory example; simultaneous publishers require a lock or storage-level version comparison.",
+    code: `from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Rule:
+    field: str
+    equals: str
+    enabled: bool
+
+    def matches(self, attributes):
+        return attributes.get(self.field) == self.equals
+
+@dataclass(frozen=True)
+class Flag:
+    default: bool
+    rules: tuple
+
+    def evaluate(self, attributes):
+        for rule in self.rules:
+            if rule.matches(attributes):
+                return rule.enabled
+        return self.default
+
+class FlagStore:
+    def __init__(self):
+        self.flags = {}
+
+    def publish(self, key, expected_version, flag):
+        current, _ = self.flags.get(key, (0, None))
+        if current != expected_version:
+            raise ValueError("Stale change")
+        self.flags[key] = (current + 1, flag)
+
+    def enabled(self, key, attributes):
+        return self.flags[key][1].evaluate(attributes)
+
+# Step 1: Publish one complete ruleset. Suspended accounts take precedence over beta access.
+store = FlagStore()
+flag = Flag(False, (Rule("state", "suspended", False), Rule("group", "beta", True)))
+store.publish("checkout", 0, flag)
+# Step 2: Evaluate two accounts against the same snapshot; the first matching rule wins.
+print(store.enabled("checkout", {"group": "beta"}))
+print(store.enabled("checkout", {"group": "beta", "state": "suspended"}))
+# Step 3: Another editor submits an update based on version zero. Reject the stale write.
+try:
+    store.publish("checkout", 0, Flag(True, ()))
+except ValueError as error:
+    print(error)`,
+    output:"True\nFalse\nStale change",
+  },
+  "Design a warehouse batch allocator": {
+    intro:"A batch is a group of identical units with the same expiry date. One shipment can draw units from several batches.",
+    estimate:"Sorting B eligible batches costs O(B log B); scanning them to plan and commit is linear. A sorted index pays some of that cost when stock arrives.",
+    scope:"One product in memory with sequential allocations. Durable claims, returns and multi-product orders belong at a wider transaction boundary.",
+    code: `from dataclasses import dataclass
+
+@dataclass
+class Batch:
+    name: str
+    expiry: int
+    units: int
+
+@dataclass(frozen=True)
+class Allocation:
+    lines: tuple
+
+class Warehouse:
+    def __init__(self, batches):
+        self.batches = batches
+
+    def allocate(self, quantity, day):
+        if quantity <= 0:
+            raise ValueError("Positive quantity required")
+        available = sorted((b for b in self.batches if b.expiry > day),
+                           key=lambda b: (b.expiry, b.name))
+        remaining, plan = quantity, []
+        for batch in available:
+            take = min(batch.units, remaining)
+            if take:
+                plan.append((batch, take))
+                remaining -= take
+            if not remaining:
+                break
+        if remaining:
+            raise ValueError("Insufficient stock")
+        for batch, take in plan:
+            batch.units -= take
+        return Allocation(tuple((b.name, take) for b, take in plan))
+
+# Step 1: Day 3 excludes E, which expired at the start of today.
+lots = [Batch("E", 3, 9), Batch("A", 4, 2), Batch("B", 8, 4)]
+warehouse = Warehouse(lots)
+# Step 2: Allocate three units by taking two from A before taking one from B.
+print(warehouse.allocate(3, 3).lines)
+# Step 3: Four more units are unavailable. A failed plan leaves B with three.
+try:
+    warehouse.allocate(4, 3)
+except ValueError as error:
+    print(error, "| B:", lots[2].units)`,
+    output:"(('A', 2), ('B', 1))\nInsufficient stock | B: 3",
+  },
+  "Design a subscription renewal engine": {
+    intro:"A subscription describes a continuing agreement. A renewal produces a price snapshot for one period of that agreement.",
+    estimate:"One lookup retrieves a previous invoice. Storing 24 monthly invoices requires 24 price snapshots regardless of how many times renewal is retried.",
+    scope:"Periods are consecutive integers; invoices are created without charging a real card. Calendar billing rules and tax are outside the example.",
+    code: `from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Plan:
+    name: str
+    cents: int
+
+@dataclass(frozen=True)
+class Invoice:
+    period: int
+    plan: str
+    cents: int
+
+class Subscription:
+    def __init__(self, plan):
+        self.plan = plan
+        self.next_plan = None
+        self.invoices = {}
+
+    def renew(self, period):
+        if period in self.invoices:
+            return self.invoices[period]
+        if period != len(self.invoices) + 1:
+            raise ValueError("Unexpected period")
+        if self.next_plan:
+            self.plan, self.next_plan = self.next_plan, None
+        invoice = Invoice(period, self.plan.name, self.plan.cents)
+        self.invoices[period] = invoice
+        return invoice
+
+# Step 1: Period 1 starts on Basic. The first invoice freezes its price.
+sub = Subscription(Plan("Basic", 500))
+print(sub.renew(1))
+# Step 2: Schedule Pro for the next renewal. Retrying period 1 returns the Basic invoice.
+sub.next_plan = Plan("Pro", 900)
+print("Retry:", sub.renew(1).cents)
+# Step 3: Period 2 applies the pending change once and invoices 900 cents.
+print(sub.renew(2))`,
+    output:"Invoice(period=1, plan='Basic', cents=500)\nRetry: 500\nInvoice(period=2, plan='Pro', cents=900)",
+  },
+  "Design a dependency-aware workflow runner": {
+    intro:"A dependency means one task needs another task’s result. Build must finish before test can start, even if an executor is idle.",
+    estimate:"Validation visits each task and dependency once. This small implementation scans all tasks on each ready query; maintaining remaining prerequisite counts improves repeated polling.",
+    scope:"The demo drives completion by hand and validates ordering. A production executor would separate claiming, running, retrying and completing.",
+    code: `from dataclasses import dataclass
+
+@dataclass
+class Task:
+    name: str
+    requires: tuple
+    state: str = "pending"
+
+class Workflow:
+    def __init__(self, tasks):
+        self.tasks = {task.name: task for task in tasks}
+        if len(self.tasks) != len(tasks):
+            raise ValueError("Duplicate task")
+        seen, active = set(), set()
+        def visit(name):
+            if name not in self.tasks or name in active:
+                raise ValueError("Missing dependency or cycle")
+            if name in seen:
+                return
+            active.add(name)
+            for parent in self.tasks[name].requires:
+                visit(parent)
+            active.remove(name)
+            seen.add(name)
+        for name in self.tasks:
+            visit(name)
+
+    def ready(self):
+        return [t.name for t in self.tasks.values() if t.state == "pending"
+                and all(self.tasks[p].state == "done" for p in t.requires)]
+
+    def finish(self, name):
+        if name not in self.ready():
+            raise ValueError("Task blocked")
+        self.tasks[name].state = "done"
+
+# Step 1: Build must finish before either test or package can run.
+flow = Workflow([Task("build", ()), Task("test", ("build",)), Task("package", ("build",)),
+                 Task("release", ("test", "package"))])
+print(flow.ready())
+# Step 2: Completing build unlocks two independent tasks.
+flow.finish("build")
+print(flow.ready())
+# Step 3: Release waits for both, even if test completes first.
+flow.finish("test")
+flow.finish("package")
+print(flow.ready())`,
+    output:"['build']\n['test', 'package']\n['release']",
+  },
+  "Design a support ticket assignment service": {
+    intro:"A ticket is one customer request. Capacity measures how many unresolved tickets an agent can handle at once.",
+    estimate:"For 12 agents the simple router can check all 12 and select the minimum in one pass over eligible agents. A per-skill index can narrow larger searches.",
+    scope:"One service instance accepts sequential calls. Agent availability changes and concurrent assignments need explicit state transitions.",
+    code: `from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Ticket:
+    key: str
+    skill: str
+
+@dataclass
+class Agent:
+    name: str
+    skills: set
+    capacity: int
+    active: int = 0
+
+class Router:
+    def __init__(self, agents):
+        self.agents = agents
+        self.assignments = {}
+
+    def assign(self, ticket):
+        if ticket.key in self.assignments:
+            original, agent = self.assignments[ticket.key]
+            if original != ticket:
+                raise ValueError("Conflicting ticket")
+            return agent.name
+        eligible = [a for a in self.agents if ticket.skill in a.skills and a.active < a.capacity]
+        if not eligible:
+            raise ValueError("No eligible agent")
+        agent = min(eligible, key=lambda a: (a.active, a.name))
+        agent.active += 1
+        self.assignments[ticket.key] = (ticket, agent)
+        return agent.name
+
+# Step 1: Only Ben has billing as a skill; he has capacity for one open ticket.
+router = Router([Agent("Ana", {"returns"}, 2), Agent("Ben", {"billing"}, 1)])
+ticket = Ticket("T1", "billing")
+print("Assigned:", router.assign(ticket))
+# Step 2: Replaying the same ticket returns Ben without using a second capacity slot.
+print("Retry:", router.assign(ticket))
+# Step 3: T2 needs billing too, but Ben is full; leave the new ticket unassigned.
+try:
+    router.assign(Ticket("T2", "billing"))
+except ValueError as error:
+    print(error)`,
+    output:"Assigned: Ben\nRetry: Ben\nNo eligible agent",
+  },
+
 };
