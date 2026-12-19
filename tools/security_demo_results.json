@@ -1,0 +1,7 @@
+{
+  "19623d225e2a88301556dc68": "1 target(s) @99.5% → availability 99.50000% → 43.800 h/yr down\n2 target(s) @99.5% → availability 99.99750% → 0.219 h/yr down\n3 target(s) @99.5% → availability 99.99999% → 0.001 h/yr down",
+  "780c7271fa6fdd9a4aad744b": "a vs b (similar) {'cosine': 0.984, 'dot': 0.86, 'euclid': 0.173, 'manhattan': 0.3}\na vs c (different) {'cosine': 0.271, 'dot': 0.24, 'euclid': 1.136, 'manhattan': 1.7}\nunit vectors: ||a-b||² = 0.0327 | 2-2cos = 0.0327",
+  "c64e401e9982d7aa1d3fcb69": "one chat call: $0.000700\nchat         $0.00070/request → $210.00/month at 10k requests/day\nRAG answer   $0.00500/request → $1,500.05/month at 10k requests/day\n3-agent run  $0.01720/request → $5,160.00/month at 10k requests/day",
+  "dc23ece7cab09a084dc9cc70": "1305 chars → 3 chunks | formula: 3\noverlap check: True",
+  "e23aca9122b87c112d3dbe55": "MISS | What is a gateway?\nHIT | What is a gateway?\nMISS | what is a gateway?\nburst of 8 requests: [True, True, True, True, True, False, False, False]"
+}

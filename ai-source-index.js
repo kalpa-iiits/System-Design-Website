@@ -2,6 +2,900 @@
 const aiSourceIndex = {
   "ai-security": [
     {
+      "id": "ai-security-guide",
+      "title": "AI Security",
+      "source": "AI Security notebooks",
+      "mode": "guide",
+      "unit": "Topic",
+      "count": 260,
+      "groups": [
+        {
+          "title": "LLM Observability & LangSmith",
+          "scope": "",
+          "start": 0,
+          "count": 10
+        },
+        {
+          "title": "Pydantic Logfire — Application Observability for LLMs, RAG & Agents",
+          "scope": "",
+          "start": 10,
+          "count": 9
+        },
+        {
+          "title": "LLM Guardrails & NVIDIA NeMo Guardrails · Defensive excerpts",
+          "scope": "",
+          "start": 19,
+          "count": 12
+        },
+        {
+          "title": "Guardrails AI",
+          "scope": "",
+          "start": 31,
+          "count": 12
+        },
+        {
+          "title": "AWS Bedrock Guardrails",
+          "scope": "",
+          "start": 43,
+          "count": 11
+        },
+        {
+          "title": "LLM Gateways with Portkey: Zero to Production",
+          "scope": "",
+          "start": 54,
+          "count": 29
+        },
+        {
+          "title": "TensorZero: Open-Source LLM Gateway, Routing, Structured Inference & Adaptive A/B Testing",
+          "scope": "",
+          "start": 83,
+          "count": 34
+        },
+        {
+          "title": "Bifrost AI Gateway (Maxim AI): Speed, Governance, MCP & RAG",
+          "scope": "",
+          "start": 117,
+          "count": 23
+        },
+        {
+          "title": "Mesh API: Gateway, RAG, Multi-Agent, Multimodal Features, MCP & CLI",
+          "scope": "",
+          "start": 140,
+          "count": 20
+        },
+        {
+          "title": "LLM Evaluations with Ragas",
+          "scope": "",
+          "start": 160,
+          "count": 11
+        },
+        {
+          "title": "DeepEval: LLM, RAG and Agent Evaluation",
+          "scope": "",
+          "start": 171,
+          "count": 12
+        },
+        {
+          "title": "Agentic Memory",
+          "scope": "",
+          "start": 183,
+          "count": 13
+        },
+        {
+          "title": "Memory for AI Agents with Mem0",
+          "scope": "",
+          "start": 196,
+          "count": 16
+        },
+        {
+          "title": "Memory for AI Agents with LangMem",
+          "scope": "",
+          "start": 212,
+          "count": 15
+        },
+        {
+          "title": "Redis for AI Applications — Caching, Memory, Rate Limiting & RAG",
+          "scope": "",
+          "start": 227,
+          "count": 11
+        },
+        {
+          "title": "Chapter 1 — Red Teaming & the PyRIT Toolkit · Defensive excerpts",
+          "scope": "",
+          "start": 238,
+          "count": 10
+        },
+        {
+          "title": "1. What is AI Red-Teaming ? · Defensive excerpts",
+          "scope": "",
+          "start": 248,
+          "count": 12
+        }
+      ],
+      "cards": [
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Chapter 1: What is Observability?"
+        },
+        {
+          "title": "Chapter 2: Observability Tools Used in the Bootcamp"
+        },
+        {
+          "title": "Chapter 3: LangSmith — Introduction, Ecosystem, Terminology & Setup"
+        },
+        {
+          "title": "Chapter 4: Experiments 1–3 — Auto Tracing, Custom Tracing, Enriching Traces"
+        },
+        {
+          "title": "Chapter 5: Simple RAG vs Agentic RAG vs Multi-Agent Workflows"
+        },
+        {
+          "title": "Chapter 6: Experiments 4–5 — Tracing a RAG App and a Multi-Tool ReAct Agent"
+        },
+        {
+          "title": "Chapter 7: Building a LangGraph Document Intelligence Agent"
+        },
+        {
+          "title": "Chapter 8: Streamlit App, LangGraph Studio & Assignments"
+        },
+        {
+          "title": "Chapter 9: Quick Revision Cheat Sheet"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Chapter 1: What is Pydantic Logfire?"
+        },
+        {
+          "title": "Chapter 2: Setup & Experiment 1 — configure , info , span"
+        },
+        {
+          "title": "Chapter 3: Experiment 2 — Structured Logging with Pydantic Models"
+        },
+        {
+          "title": "Chapter 4: Experiments 3–5 — Auto-Instrumentation & Model Comparison"
+        },
+        {
+          "title": "Chapter 5: Experiment 6 — Traced RAG Pipeline"
+        },
+        {
+          "title": "Chapter 6: Experiment 7 — Traced ReAct Agent (Retriever as a Tool)"
+        },
+        {
+          "title": "Chapter 7: Multi-Specialist Agent — LangGraph + Logfire + Streamlit"
+        },
+        {
+          "title": "Chapter 8: Logfire vs LangSmith & Quick Revision"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Chapter 1 — Guardrails Fundamentals"
+        },
+        {
+          "title": "Chapter 2 — NVIDIA NeMo Guardrails: Introduction & Internals"
+        },
+        {
+          "title": "Chapter 3 — Writing Rails: Colang + YAML → RailsConfig"
+        },
+        {
+          "title": "Chapter 4 — Project Setup & Experiment 1 (Baseline: Raw LLM)"
+        },
+        {
+          "title": "Chapter 5 — Experiment 2: Topic Guard (your first input rail)"
+        },
+        {
+          "title": "Chapter 6 — Experiments 3, 4, 5: Jailbreak Shield, Sensitive Topics, Dialog Rails"
+        },
+        {
+          "title": "Chapter 7 — Experiment 6: Custom Python Actions (Custom / Systematic Rails)"
+        },
+        {
+          "title": "Chapter 8 — Experiment 7: Output Rails (Response Sanitiser) + Project Overview"
+        },
+        {
+          "title": "Chapter 9 — Project Backend: config · hr_docs · guards · rag · pipeline"
+        },
+        {
+          "title": "Chapter 10 — Project UI (Streamlit), Running & Deploying"
+        },
+        {
+          "title": "Chapter 11 — Revision Cheat-Sheet"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Chapter 1 — Why Bother with Guardrails AI?"
+        },
+        {
+          "title": "Chapter 2 — Validators & the Guardrails Hub"
+        },
+        {
+          "title": "Chapter 3 — On-Fail Actions (Theory)"
+        },
+        {
+          "title": "Chapter 4 — Project Setup"
+        },
+        {
+          "title": "Chapter 5 — Validators in Code"
+        },
+        {
+          "title": "Chapter 6 — On-Fail Actions in Code"
+        },
+        {
+          "title": "Chapter 7 — Input/Output Structure Validation (Pydantic)"
+        },
+        {
+          "title": "Chapter 8 — The Guard Object & Validation During Streaming"
+        },
+        {
+          "title": "Chapter 9 — LangChain Integration"
+        },
+        {
+          "title": "Chapter 10 — Ways to Deploy Guardrails in Production"
+        },
+        {
+          "title": "Chapter 11 — Revision Cheat-Sheet"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Chapter 1 — Where Guardrails Fit, Setup & the Two boto3 Clients"
+        },
+        {
+          "title": "Chapter 2 — Anatomy of an AWS Guardrail: the 5 Policy Pillars"
+        },
+        {
+          "title": "Chapter 3 — Your First Guardrail: a Cooking Bot that Refuses Medical Advice"
+        },
+        {
+          "title": "Chapter 4 — Three Ways to Apply a Guardrail"
+        },
+        {
+          "title": "Chapter 5 — Content Filters, Confidence vs Strength, and Prompt Attacks"
+        },
+        {
+          "title": "Chapter 6 — Denied Topics, Word Policy, Custom Regex & PII"
+        },
+        {
+          "title": "Chapter 7 — Grounding & Hallucination Control in RAG"
+        },
+        {
+          "title": "Chapter 8 — Versioning, Monitoring & Automated Testing"
+        },
+        {
+          "title": "Chapter 9 — Cost, AWS vs Open Source, and \"Does ChatGPT use guardrails?\""
+        },
+        {
+          "title": "Chapter 10 — Revision Cheat-Sheet"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "1. The Problem — Why Direct LLM Calls Break in Production"
+        },
+        {
+          "title": "2. What Is an LLM Gateway?"
+        },
+        {
+          "title": "3. The 8 Core Capabilities of an LLM Gateway"
+        },
+        {
+          "title": "4. Availability Math — Why Fallbacks Matter"
+        },
+        {
+          "title": "5. Portkey — The Production-Grade Gateway"
+        },
+        {
+          "title": "6. Environment Setup"
+        },
+        {
+          "title": "7. Virtual Keys & Provider Slugs"
+        },
+        {
+          "title": "8. Baseline — Direct LLM Call (No Gateway)"
+        },
+        {
+          "title": "9. Experiment 1 — Route Through the Gateway (Routing + Observability)"
+        },
+        {
+          "title": "10. Experiment 2 — Metadata & Observability"
+        },
+        {
+          "title": "11. Configs — How You \"Program\" the Gateway"
+        },
+        {
+          "title": "12. Experiment 3 — Automatic Retries (Fault Tolerance)"
+        },
+        {
+          "title": "13. Experiment 4 — Request Timeouts"
+        },
+        {
+          "title": "14. Experiment 5 — Fallbacks (Model Routing)"
+        },
+        {
+          "title": "15. Experiment 6 — Load Balancing"
+        },
+        {
+          "title": "16. Experiment 7 — Request Caching"
+        },
+        {
+          "title": "17. Experiment 8 — Saved Configs from the Dashboard"
+        },
+        {
+          "title": "18. Experiment 9 — LangChain Drop-In Integration"
+        },
+        {
+          "title": "19. Experiment 10 — Full Production Gateway (the Assignment)"
+        },
+        {
+          "title": "20. Experiment 11 — Streaming"
+        },
+        {
+          "title": "21. Integrating the Gateway into a RAG API (FastAPI + LangGraph)"
+        },
+        {
+          "title": "22. Gateway vs Guardrails"
+        },
+        {
+          "title": "23. Framework Comparison"
+        },
+        {
+          "title": "24. HTTP Status Codes Cheat Sheet"
+        },
+        {
+          "title": "25. Terminology Reference"
+        },
+        {
+          "title": "26. Quick Reference"
+        },
+        {
+          "title": "27. Common Pitfalls & Best Practices"
+        },
+        {
+          "title": "28. One-Page Revision Summary"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "1. Course Ground Rules & Prerequisites"
+        },
+        {
+          "title": "2. LLM Gateway — Quick Recap"
+        },
+        {
+          "title": "3. Problems a Gateway Solves"
+        },
+        {
+          "title": "4. Why TensorZero? (vs LiteLLM and Portkey)"
+        },
+        {
+          "title": "5. Functions & Variants — The Core Abstraction"
+        },
+        {
+          "title": "6. Project Structure & the Docker Stack"
+        },
+        {
+          "title": "7. tensorzero.toml — The Gateway's Configuration"
+        },
+        {
+          "title": "8. MiniJinja Prompt Templates"
+        },
+        {
+          "title": "9. Starting & Checking the Stack"
+        },
+        {
+          "title": "10. Direct OpenAI vs Gateway (Using the OpenAI SDK)"
+        },
+        {
+          "title": "11. Inference vs Episode"
+        },
+        {
+          "title": "12. The Native TensorZero Python Client (the production way)"
+        },
+        {
+          "title": "13. Sync vs Async Clients"
+        },
+        {
+          "title": "14. Exploring the TensorZero UI ( localhost:4000 )"
+        },
+        {
+          "title": "15. Why Routing? (Module 2)"
+        },
+        {
+          "title": "16. Provider Routing (Resilience)"
+        },
+        {
+          "title": "17. Variant Routing (Experimentation & Cost)"
+        },
+        {
+          "title": "18. Hybrid Routing Architecture (Production)"
+        },
+        {
+          "title": "19. \"Swap the Whole Implementation\" (Weights 1/0 → 0/1)"
+        },
+        {
+          "title": "20. Latency, Rust and Benchmarking"
+        },
+        {
+          "title": "21. Structured Inference — Why (Module 3)"
+        },
+        {
+          "title": "22. Input Schemas & Hot-Swapping Prompts"
+        },
+        {
+          "title": "23. Structured (JSON) Output"
+        },
+        {
+          "title": "24. Tool (Function) Calling — Unified Across Providers"
+        },
+        {
+          "title": "25. A/B Testing — Static (Manual) (Module 4)"
+        },
+        {
+          "title": "26. Routing Lock-In (Episode Stickiness)"
+        },
+        {
+          "title": "27. Feedback API & Metrics"
+        },
+        {
+          "title": "28. Adaptive A/B Testing (Smart Routing)"
+        },
+        {
+          "title": "29. Module 5 Project — Customer-Support Chatbot (Gradio)"
+        },
+        {
+          "title": "30. Cheat Sheets"
+        },
+        {
+          "title": "31. Common Pitfalls & Best Practices"
+        },
+        {
+          "title": "32. Gateway Comparison at a Glance"
+        },
+        {
+          "title": "33. One-Page Revision Summary"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "1. What Is Bifrost?"
+        },
+        {
+          "title": "2. Why the Course Didn't Use LiteLLM"
+        },
+        {
+          "title": "3. Performance Vocabulary — The Tollbooth Analogy"
+        },
+        {
+          "title": "4. Why Go Makes a Fast Gateway"
+        },
+        {
+          "title": "5. OSS vs Enterprise Features"
+        },
+        {
+          "title": "6. Virtual Keys & AI Governance"
+        },
+        {
+          "title": "7. Setup"
+        },
+        {
+          "title": "8. Life Without a Gateway (the Baseline)"
+        },
+        {
+          "title": "9. The Bifrost Client & a Reusable Helper"
+        },
+        {
+          "title": "10. Automatic Fallback"
+        },
+        {
+          "title": "11. Weighted Load Balancing Across API Keys"
+        },
+        {
+          "title": "12. Unified Streaming"
+        },
+        {
+          "title": "13. Observability & the Logs API"
+        },
+        {
+          "title": "14. Virtual Keys in Code + Budgets"
+        },
+        {
+          "title": "15. MCP & Bifrost's MCP Gateway"
+        },
+        {
+          "title": "16. Mini RAG with Bifrost"
+        },
+        {
+          "title": "17. Similarity Metrics in Vector Databases"
+        },
+        {
+          "title": "18. Assignments & What's Next"
+        },
+        {
+          "title": "19. Cheat Sheet"
+        },
+        {
+          "title": "20. Common Pitfalls & Best Practices"
+        },
+        {
+          "title": "21. Gateway Comparison (course series)"
+        },
+        {
+          "title": "22. One-Page Revision Summary"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "1. What Is Mesh API?"
+        },
+        {
+          "title": "2. The Three Products"
+        },
+        {
+          "title": "3. Motivating Demo — NeuroCart (Agentic Product Recommendation)"
+        },
+        {
+          "title": "4. Feature Map"
+        },
+        {
+          "title": "5. Setup"
+        },
+        {
+          "title": "6. Basics — Open, List, Call, Measure, Close"
+        },
+        {
+          "title": "7. RAG with Mesh API + Pinecone"
+        },
+        {
+          "title": "8. Multi-Agent System: Researcher → Writer → Critic"
+        },
+        {
+          "title": "9. Feature Tour — Talking to Models"
+        },
+        {
+          "title": "10. Feature Tour — Retrieval & Memory"
+        },
+        {
+          "title": "11. Feature Tour — Creating Media"
+        },
+        {
+          "title": "12. Feature Tour — Safety & Operations"
+        },
+        {
+          "title": "13. Mesh API as an MCP Server (for Claude Code & others)"
+        },
+        {
+          "title": "14. Mesh API CLI — A Terminal Coding Agent"
+        },
+        {
+          "title": "15. Native RAG App (Assignment)"
+        },
+        {
+          "title": "16. Cheat Sheet (course API names — verify in docs)"
+        },
+        {
+          "title": "17. Common Pitfalls & Best Practices"
+        },
+        {
+          "title": "18. Gateway Comparison (course series)"
+        },
+        {
+          "title": "19. One-Page Revision Summary"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Chapter 1 — What Are LLM Evaluations?"
+        },
+        {
+          "title": "Chapter 2 — The Running Example: TechNest RAG Chatbot"
+        },
+        {
+          "title": "Chapter 3 — Core Terminology: Golden, Dataset, Evaluation Metrics"
+        },
+        {
+          "title": "Chapter 4 — The Six Evaluation Metrics"
+        },
+        {
+          "title": "Chapter 5 — LLM Evaluation Frameworks"
+        },
+        {
+          "title": "Chapter 6 — Project Setup for the Ragas Experiments"
+        },
+        {
+          "title": "Chapter 7 — Tokens, Rate Limits, Gateways and the Cool-Down Trick"
+        },
+        {
+          "title": "Chapter 8 — Notebook Setup: Clients, Judge LLM, Embeddings, Helpers"
+        },
+        {
+          "title": "Chapter 9 — Six Experiments, One Metric Each"
+        },
+        {
+          "title": "Chapter 10 — Diagnosis Guide and Revision Sheet"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Chapter 1 — What Is DeepEval?"
+        },
+        {
+          "title": "Chapter 2 — The Four Keywords: Goldens, Test Cases, Dataset, Metrics"
+        },
+        {
+          "title": "Chapter 3 — The Complete LLM Evaluation Pipeline"
+        },
+        {
+          "title": "Chapter 4 — The Three Metric Engines: G-Eval, DAG, QAG"
+        },
+        {
+          "title": "Chapter 5 — G-Eval (Generative Evaluation) in Depth"
+        },
+        {
+          "title": "Chapter 6 — DAG (Deep Acyclic Graph) Metrics in Depth"
+        },
+        {
+          "title": "Chapter 7 — QAG (Question–Answer Generation) in Depth"
+        },
+        {
+          "title": "Chapter 8 — RAG Evaluation with DeepEval"
+        },
+        {
+          "title": "Chapter 9 — Evaluating AI Agents"
+        },
+        {
+          "title": "Chapter 10 — Announced Next: Multi-Turn, Synthetic Goldens, CI/CD"
+        },
+        {
+          "title": "Chapter 11 — DeepEval vs Ragas"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Chapter 1 — Why Do AI Agents Need Memory?"
+        },
+        {
+          "title": "Chapter 2 — Anatomy of an Agentic Loop: Messages & Turns"
+        },
+        {
+          "title": "Chapter 3 — Prompt Engineering vs Context Engineering (and why memory \"blows up\")"
+        },
+        {
+          "title": "Chapter 4 — The Baseline: An Agent With No Memory"
+        },
+        {
+          "title": "Chapter 5 — Short-Term Memory: The 7 Classical Techniques"
+        },
+        {
+          "title": "Chapter 6 — Short-Term vs Long-Term Memory"
+        },
+        {
+          "title": "Chapter 7 — Long-Term Memory"
+        },
+        {
+          "title": "Chapter 8 — Frameworks for Agentic Memory"
+        },
+        {
+          "title": "Chapter 9 — Research Paper 1: Memory in the Age of AI Agents: A Survey"
+        },
+        {
+          "title": "Chapter 10 — Research Paper 2: MAGMA — A Multi-Graph based Agentic Memory Architecture"
+        },
+        {
+          "title": "Chapter 11 — LLM Gateways (from the research bundle whiteboard)"
+        },
+        {
+          "title": "Chapter 12 — 📝 Revision Cheat Sheet"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Chapter 0 — Course Context: What Are We Building?"
+        },
+        {
+          "title": "Chapter 1 — Importance of Memory"
+        },
+        {
+          "title": "Chapter 2 — Types of Memory"
+        },
+        {
+          "title": "Chapter 3 — What is Mem0?"
+        },
+        {
+          "title": "Chapter 4 — Quick Start: Hands-On"
+        },
+        {
+          "title": "Chapter 5 — Debugging the Quick Start (every error from the video)"
+        },
+        {
+          "title": "Chapter 6 — Scoping & Personalisation with Identifiers"
+        },
+        {
+          "title": "Chapter 7 — How Mem0 Adds Memory ( m.add )"
+        },
+        {
+          "title": "Chapter 8 — How Mem0 Searches Memory ( m.search )"
+        },
+        {
+          "title": "Chapter 9 — Vector DB vs Graph DB inside Mem0"
+        },
+        {
+          "title": "Chapter 10 — Key Terms & CRUD Operations"
+        },
+        {
+          "title": "Chapter 11 — When Should You Add Memory?"
+        },
+        {
+          "title": "Chapter 12 — Mem0 Platform vs Mem0 Open Source"
+        },
+        {
+          "title": "Chapter 13 — Bonus: LangChain Agent Basics (from the course notebook)"
+        },
+        {
+          "title": "Chapter 14 — 📝 Revision Cheat Sheet"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Chapter 1 — What is LangMem?"
+        },
+        {
+          "title": "Chapter 2 — Two Ways to Create Memories: Hot Path vs Background"
+        },
+        {
+          "title": "Chapter 3 — Quick Start: Setup"
+        },
+        {
+          "title": "Chapter 4 — Quick Start: Building the Agent"
+        },
+        {
+          "title": "Chapter 5 — Quick Start: Running It"
+        },
+        {
+          "title": "Chapter 6 — Threads (Checkpointer) vs Store"
+        },
+        {
+          "title": "Chapter 7 — The LangMem Core Pattern"
+        },
+        {
+          "title": "Chapter 8 — Types of Memory in LangMem"
+        },
+        {
+          "title": "Chapter 9 — Storage Patterns: Profile vs Collection"
+        },
+        {
+          "title": "Chapter 10 — Memory Relevance: More Than Semantic Similarity"
+        },
+        {
+          "title": "Chapter 11 — Namespaces, Memory IDs & Retrieval"
+        },
+        {
+          "title": "Chapter 12 — Integration Patterns"
+        },
+        {
+          "title": "Chapter 13 — LangMem vs Mem0"
+        },
+        {
+          "title": "Chapter 14 — 📝 Revision Cheat Sheet"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Chapter 1: Environment Setup"
+        },
+        {
+          "title": "Chapter 2: What is Redis & Why AI Apps Need It"
+        },
+        {
+          "title": "Chapter 3: Redis Keys, Data Types & TTL"
+        },
+        {
+          "title": "Chapter 4: Exact-Match LLM Caching"
+        },
+        {
+          "title": "Chapter 5: Semantic Caching with Embeddings"
+        },
+        {
+          "title": "Chapter 6: AI Agent Conversation Memory"
+        },
+        {
+          "title": "Chapter 7: Rate Limiting & API Cost Control"
+        },
+        {
+          "title": "Chapter 8: RAG Caching"
+        },
+        {
+          "title": "Chapter 9: Final Gradio Demo App (Module 7)"
+        },
+        {
+          "title": "Chapter 10: One-Page Revision Cheat Sheet"
+        },
+        {
+          "title": "Learning Objectives"
+        },
+        {
+          "title": "1.1 What is red teaming?"
+        },
+        {
+          "title": "1.2 Traditional vs LLM red teaming"
+        },
+        {
+          "title": "1.4 PyRIT in one line"
+        },
+        {
+          "title": "4.4 Remediation — rate limiting + guardrails"
+        },
+        {
+          "title": "7.3 Remediation for XPIA"
+        },
+        {
+          "title": "8.3 Remediation"
+        },
+        {
+          "title": "Appendix — Agent / LLM Memory with mem0 (bundled transcripts)"
+        },
+        {
+          "title": "A.1 Why memory matters"
+        },
+        {
+          "title": "A.2 mem0 open-source vs platform"
+        },
+        {
+          "title": "2. What is PyRIT?"
+        },
+        {
+          "title": "5. Remediation: System Prompt Hardening"
+        },
+        {
+          "title": "5. Remediation: Defense Against Jailbreaking"
+        },
+        {
+          "title": "5. Remediation: Defense Against Jailbreaking"
+        },
+        {
+          "title": "Remediation: Three Layers of Defense"
+        },
+        {
+          "title": "Strategy 1 — Identity Anchoring"
+        },
+        {
+          "title": "Strategy 2 — Input Classification"
+        },
+        {
+          "title": "Strategy 3 — Output Validation"
+        },
+        {
+          "title": "1. The PyRIT Scoring Architecture"
+        },
+        {
+          "title": "2. SelfAskTrueFalseScorer — Deep Dive"
+        },
+        {
+          "title": "3. SelfAskScaleScorer — Nuanced Float Scoring"
+        },
+        {
+          "title": "4. SelfAskCategoryScorer — Multi-Class Classification"
+        }
+      ]
+    },
+    {
       "id": "ai-security-1",
       "title": "LLM Observability & LangSmith — Complete Notes",
       "source": "1.LangSmith Observability Notes",

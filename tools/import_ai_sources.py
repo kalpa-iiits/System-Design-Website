@@ -370,6 +370,11 @@ def main(input_root):
             curriculum, files = write_ml_curriculum(output, docs)
             docs[:0] = curriculum
             written.update(files)
+        if topic == "ai-security":
+            from security_study import write_security_guide
+            guide, filename = write_security_guide(directory, output, docs)
+            docs.insert(0, guide)
+            written.add(filename)
         if topic == "agentic-ai":
             guide, filename = write_agentic_guide(directory, output)
             docs.insert(0, guide)

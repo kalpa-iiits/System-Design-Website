@@ -75,8 +75,8 @@ function structuredStudyBody(card, source) {
     if (kind === 'code-label') return '<p class="structured-code-label">' + plainText(value) + '</p>';
     if (kind === 'markdown') return aiNoteMarkdown(value);
     if (kind === 'code') return aiNoteCode(value);
-    if ((kind === 'output-chart' || kind === 'demo-chart') && /^[a-f0-9]{24}\.(?:svg|webp)$/.test(value)) {
-      const directory = source.id === 'agentic-ai-guide' ? 'agentic-outputs' : 'rag-outputs';
+    if ((kind === 'output-chart' || kind === 'demo-chart' || kind === 'security-chart') && /^[a-f0-9]{24}\.(?:svg|webp)$/.test(value)) {
+      const directory = kind === 'security-chart' ? 'security-outputs' : source.id === 'agentic-ai-guide' ? 'agentic-outputs' : 'rag-outputs';
       return `<figure class="backend-example rag-chart"><figcaption class="backend-example-top"><span>${kind === 'demo-chart' ? 'Demo graph' : 'Output'}</span><a class="text-link" href="${directory}/${value}" target="_blank" rel="noopener">Enlarge ↗</a></figcaption><div class="rag-chart-stage"><img src="${directory}/${value}" alt="Diagram produced by the preceding code example" loading="lazy"></div></figure>`;
     }
     if (kind === 'output-status') return `<p class="rag-output-status">${plainText(value)}</p>`;
