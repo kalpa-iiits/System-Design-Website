@@ -170,10 +170,7 @@ function backendQuestion(chapter, index) {
       </div>
       <div class="chapter-fragment" role="region" aria-labelledby="backend-question-title" tabindex="0">
         <h2 id="backend-question-title">${plainText(title)}</h2>
-        <details class="backend-answer">
-          <summary>Reveal answer</summary>
-          <div class="backend-answer-content" data-read-lesson>${backendAnswer(blocks)}</div>
-        </details>
+        <div class="backend-answer-content" data-read-lesson>${backendAnswer(blocks)}</div>
       </div>
     </section>
     <footer class="revision-footer">
