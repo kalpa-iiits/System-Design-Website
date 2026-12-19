@@ -551,3 +551,6 @@ main .section-with-reset > .field { width:100%; }
 }
 .reset-section:is(:hover,:focus-visible) { background:var(--surface-hover); color:var(--text); }
 .reset-feedback { grid-column:1 / -1; justify-self:end; font-size:var(--type-caption); color:var(--mint); }
+
+.chapter-equation { margin:.65rem 0; padding:.65rem .85rem; overflow-x:auto; background:var(--surface); border-inline-start:2px solid var(--mint); }
+.chapter-equation math { display:block math; width:max-content; font-size:1.1em; color:var(--text); }

@@ -36,10 +36,17 @@ function chapterBlocks(topic) {
         flush();
         blocks.push({page,section,kind:'diagram',lines:[]});
       }
-      const raw = lines[line] ?? '';
+      const raw = (lines[line] ?? '').replace(/^\\geq\s+c\s+\.$/, '≥ c.');
       const text = raw.trim();
       if (!text) {
         flush();
+        continue;
+      }
+      const equation = Object.hasOwn(hldEquations, text) && hldEquations[text];
+      if (equation) {
+        flush();
+        blocks.push({page, section, kind:'equation', markup:equation[1]});
+        line += equation[0] - 1;
         continue;
       }
       const table = tables.get(line);
@@ -126,7 +133,7 @@ function chapterProse(lines) {
   }).join('');
 }
 
-const chapterCodeLine = /^(?:(?:\{|\[)(?:\s*["{}\]]|\s*$)|[}\]][,;]?\s*$|"[^"]+"\s*:|(?:Request|Response|Payload|Body)\s*:\s*[\[{]|(?:curl|CREATE TABLE|SELECT|INSERT INTO|UPDATE|DELETE FROM|FROM|WHERE|ORDER BY)\s|.*\\(?:approx|times|frac|text)\b)/;
+const chapterCodeLine = /^(?:(?:\{|\[)(?:\s*["{}\]]|\s*$)|[}\]][,;]?\s*$|"[^"]+"\s*:|(?:Request|Response|Payload|Body)\s*:\s*[\[{]|(?:curl|CREATE TABLE|SELECT|INSERT INTO|UPDATE|DELETE FROM|FROM|WHERE|ORDER BY)\s)/;
 const chapterCodeLabel = /^(?:Request|Response|Payload|Body|Example(?: request| response)?)\b[^{}\[\]]{0,45}:?$/i;
 
 function chapterCodeBlock(lines) {
@@ -185,7 +192,8 @@ function chapterCardPanel(topic, card) {
     }
     previousTable = null;
     if (kind === 'section-title') continue; // The card header already names this section.
-    if (kind === 'diagram') pageBlocks.push(`<div class="chapter-inline-diagram">${walkthroughMarkup(topic, 3)}</div>`);
+    if (kind === 'equation') pageBlocks.push(`<div class="chapter-equation">${block.markup}</div>`);
+    else if (kind === 'diagram') pageBlocks.push(`<div class="chapter-inline-diagram">${walkthroughMarkup(topic, 3)}</div>`);
     else if (kind === 'heading') {
       if (lines[0].trim() !== card.title) pageBlocks.push(chapterHeading(lines[0].trim()));
     } else if (lead) {
