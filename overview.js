@@ -119,24 +119,104 @@ function overviewResume() {
   </section>`;
 }
 
+const studyPicker = {section:null, choices:{}};
+const studyModes = [
+  {id:'resume', title:'Finish a topic', action:'Pick up here', empty:'Your unfinished topics will appear here.'},
+  {id:'review', title:'Test your recall', action:'Revisit topic', empty:'Complete a topic to add it to your recall pool.'},
+  {id:'explore', title:'Try something new', action:'Explore topic', empty:'You’ve explored every topic in this section.'},
+];
+
+function studyCandidates(section) {
+  const pools = {resume:[], review:[], explore:[]};
+  const recent = readingPositions.get('study:last')?.href;
+  function collect(node, trail) {
+    if (!node.href) {
+      for (const child of node.children || []) collect(child, [...trail, node.title]);
+      return;
+    }
+    const chapter = /^#topic\/(\d+)$/.exec(node.href);
+    const started = node.done || node.inProgress || node.children?.some(child => child.inProgress) ||
+      recent === node.href || readingPositions.has('position:' + node.href) ||
+      (chapter && (readingPositions.has('card:' + chapter[1]) || sourceHeadings.some((_,i) =>
+        readingPositions.has('position:' + node.href + '/' + i))));
+    const mode = node.done === node.total ? 'review' : started ? 'resume' : 'explore';
+    const isHldQuestion = node.href.startsWith('#topic/');
+    pools[mode].push({
+      title:isHldQuestion ? trail[trail.length - 1] : node.title,
+      context:isHldQuestion ? (chapter ? 'Chapter cards' : 'Interview questions') : trail[trail.length - 1],
+      href:node.href,
+    });
+  }
+  for (const child of section.children) collect(child, []);
+  return pools;
+}
+
+function studyPickerBody() {
+  const section = overviewTree.find(item => item.id === studyPicker.section);
+  const pools = studyCandidates(section);
+  return studyModes.map(mode => {
+    const items = pools[mode.id];
+    const key = section.id + '/' + mode.id;
+    const current = items.find(item => item.href === studyPicker.choices[key]) || items[0];
+    return `<article class="study-pick pick-${mode.id}">
+      <header><h3>${mode.title}</h3>${items.length > 1 ? `<button type="button" data-another="${mode.id}" aria-label="Another pick for ${mode.title.toLowerCase()}" title="Another pick">↻</button>` : ''}</header>
+      ${current ? `<p class="pick-context">${plainText(current.context || section.title)}</p>
+        <strong>${plainText(current.title)}</strong><a class="back" href="${plainText(current.href)}">${mode.action} →</a>` :
+        `<p class="pick-empty">${mode.empty}</p>`}
+    </article>`;
+  }).join('');
+}
+
+function studyPickerView() {
+  return `<section class="study-picker" aria-labelledby="study-picker-title">
+    <h2 id="study-picker-title">What do you want to study next?</h2>
+    <div class="pick-sections" role="group" aria-label="Choose a study section">${navigation.slice(1).map(([id,title]) =>
+      `<button type="button" data-pick-section="${id}" aria-pressed="${studyPicker.section === id}">${plainText(title)}</button>`).join('')}</div>
+    <div class="pick-grid" aria-live="polite">${studyPickerBody()}</div></section>`;
+}
+
+document.querySelector('#main').addEventListener('click', event => {
+  const control = event.target.closest('[data-pick-section],[data-another]');
+  if (!control) return;
+  const picker = control.closest('.study-picker');
+  const mode = control.dataset.another;
+  if (mode) {
+    const section = overviewTree.find(item => item.id === studyPicker.section);
+    const items = studyCandidates(section)[mode];
+    const key = section.id + '/' + mode;
+    const index = Math.max(0, items.findIndex(item => item.href === studyPicker.choices[key]));
+    studyPicker.choices[key] = items[(index + 1) % items.length].href;
+  } else {
+    studyPicker.section = control.dataset.pickSection;
+    for (const button of picker.querySelectorAll('[data-pick-section]')) button.setAttribute('aria-pressed', String(button === control));
+  }
+  picker.querySelector('.pick-grid').innerHTML = studyPickerBody();
+  if (mode) picker.querySelector('[data-another="' + mode + '"]')?.focus({preventScroll:true});
+});
+
 function overview() {
   const expanded = new Set(Array.from(document.querySelectorAll('details[data-progress-path][open]'), el => el.dataset.progressPath));
   overviewTree = overviewSections();
+  if (!studyPicker.section) {
+    const lastSection = readingPositions.get('study:last')?.href.split('/')[0];
+    studyPicker.section = overviewTree.find(section => section.href === lastSection)?.id || 'topics';
+  }
   const total = combinedProgress(overviewTree);
   const percent = total.total ? number.format(100 * total.done / total.total) : '0';
   const started = overviewTree.filter(section => section.done > 0).length;
-  return `${heading('Overview','Your progress across all study sections.')}
+  return `${heading('Overview','Resume your last topic or choose your next study session.')}
     ${overviewResume()}
+    ${studyPickerView()}
     <section class="metrics" aria-label="Workspace progress">
       ${[[percent+'%','Overall completion'],[number.format(total.done)+' / '+number.format(total.total),'Study items completed'],
         [started+' / '+overviewTree.length,'Sections with progress']].map(([value,label]) =>
           `<div class="metric"><div><strong>${value}</strong><small>${label}</small></div></div>`).join('')}
     </section>
-    <section class="overview-progress panel" aria-labelledby="overview-section-heading">
-      <h2 id="overview-section-heading">Progress by section</h2>
+    <details class="overview-progress panel" ${document.querySelector("details.overview-progress")?.open ? "open" : ""}>
+      <summary>Detailed progress by section</summary>
       <p>Expand a section to see its topics. Each reviewed card, lesson, or answer and each solved problem counts once.</p>
       <ul>${overviewTree.map((node,i) => overviewNode(node,String(i),expanded)).join('')}</ul>
-    </section>`;
+    </details>`;
 }
 
 // Create a branch's rows when opened. Large catalogs can stay collapsed without
