@@ -13,7 +13,7 @@ System Atlas is a system design interview revision site built with HTML, CSS, an
 - **Interview questions** give each topic 50 multiple-choice questions with answers you can reveal after making a selection.
 - **Backend** adds 190 reveal-answer cards across Python, Django, DRF, PostgreSQL, Redis, Celery, APIs, scalability, debugging, and supplemental practice.
 - **DSA** adds 385 Python practice problems across 13 topics, with 613 built-in tests. The editor supports syntax highlighting, autocomplete, method argument hints, and custom tests.
-- **AI Security, Agentic AI, ML, RAG, and MCP** each have a dedicated tab with revision cards and reveal-answer questions. The cards are searchable from the site search.
+- **AI Security, Agentic AI, ML, RAG, and MCP** each have a dedicated tab with full study notes, revision cards, and reveal-answer questions. Site search can find both documents and cards by title.
 
 ## Run locally
 
@@ -47,4 +47,5 @@ Vercel deploys the live site automatically when changes are pushed to `main`.
 | `dsa.js`, `dsa-autocomplete.js`, `dsa-runner.js`, `dsa.css` | DSA practice interface, Python editor, and test runner |
 | `dsa-data.js`, `dsa-practice.js`, `dsa-edge-tests.js` | DSA problems and test cases |
 | `ai-study-data.js`, `ai-study.js`, `ai-study.css` | Revision cards for the five AI and ML topics |
+| `ai-source-index.js`, `ai-source-reader.js`, `ai-notes/` | Full-text notes, document navigation, and extracted source content |
 | `tools/` | Scripts that generate study assets from local input files |

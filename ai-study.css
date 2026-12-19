@@ -9,6 +9,15 @@ main:has(.ai-study-card){
 }
 .ai-study-index a:hover,.ai-study-index a:focus-visible{color:var(--mint)}
 .ai-study-index a span{color:var(--mint)}
+.ai-study-index a small{display:block;color:var(--muted);font-size:var(--type-caption)}
+.ai-study-heading{margin:20px 0 8px;font-size:var(--type-subheading)}
+.ai-note-fragment .source-pre{margin:10px 0;tab-size:4}
+.ai-note-fragment .ai-note-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-note-markdown{max-width:85ch;margin-block:10px;color:var(--study-ink);overflow-wrap:anywhere}
+.ai-note-markdown :is(h1,h2,h3,h4,h5,h6){font-size:var(--type-subheading);color:var(--mint)}
+.ai-note-markdown table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
+.ai-note-markdown :is(th,td){border:1px solid var(--study-border);padding:5px 8px;text-align:left}
+.ai-note-markdown pre{overflow:auto;padding:9px;background:var(--surface);border:1px solid var(--study-border);border-radius:7px}
 .ai-study-points{
   max-width:76ch;margin:4px 0 18px;padding-inline-start:1.4em;
   color:var(--study-ink);line-height:var(--leading-body)
