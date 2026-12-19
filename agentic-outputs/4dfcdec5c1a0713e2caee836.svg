@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="856.8pt" height="194.446758pt" viewBox="0 0 856.8 194.446758" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 194.446758 
+L 856.8 194.446758 
+L 856.8 0 
+L 0 0 
+z
+" style="fill: #192233"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 21.24 144.080918 
+L 140.58 144.080918 
+Q 146.196 144.080918 146.196 137.44002 
+L 146.196 54.428789 
+Q 146.196 47.787891 140.58 47.787891 
+L 21.24 47.787891 
+Q 15.624 47.787891 15.624 54.428789 
+L 15.624 137.44002 
+Q 15.624 144.080918 21.24 144.080918 
+z
+" clip-path="url(#p145a640a4c)" style="fill: #343639; stroke: #80d6c2; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 189.72 144.080918 
+L 309.06 144.080918 
+Q 314.676 144.080918 314.676 137.44002 
+L 314.676 54.428789 
+Q 314.676 47.787891 309.06 47.787891 
+L 189.72 47.787891 
+Q 184.104 47.787891 184.104 54.428789 
+L 184.104 137.44002 
+Q 184.104 144.080918 189.72 144.080918 
+z
+" clip-path="url(#p145a640a4c)" style="fill: #303741; stroke: #99b6f0; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 386.28 144.080918 
+L 505.62 144.080918 
+Q 511.236 144.080918 511.236 137.44002 
+L 511.236 54.428789 
+Q 511.236 47.787891 505.62 47.787891 
+L 386.28 47.787891 
+Q 380.664 47.787891 380.664 54.428789 
+L 380.664 137.44002 
+Q 380.664 144.080918 386.28 144.080918 
+z
+" clip-path="url(#p145a640a4c)" style="fill: #2d383c; stroke: #80d6c2; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 568.8 144.080918 
+L 688.14 144.080918 
+Q 693.756 144.080918 693.756 137.44002 
+L 693.756 54.428789 
+Q 693.756 47.787891 688.14 47.787891 
+L 568.8 47.787891 
+Q 563.184 47.787891 563.184 54.428789 
+L 563.184 137.44002 
+Q 563.184 144.080918 568.8 144.080918 
+z
+" clip-path="url(#p145a640a4c)" style="fill: #303741; stroke: #99b6f0; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 730.26 144.080918 
+L 849.6 144.080918 
+Q 855.216 144.080918 855.216 137.44002 
+L 855.216 54.428789 
+Q 855.216 47.787891 849.6 47.787891 
+L 730.26 47.787891 
+Q 724.644 47.787891 724.644 54.428789 
+L 724.644 137.44002 
+Q 724.644 144.080918 730.26 144.080918 
+z
+" clip-path="url(#p145a640a4c)" style="fill: #343639; stroke: #80d6c2; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 142.580511 95.934404 
+Q 165.150441 95.934404 186.602336 95.934404 
+" clip-path="url(#p145a640a4c)" style="fill: none; stroke: #9aafcb; stroke-linecap: round"/>
+    <path d="M 180.602336 92.934404 
+L 186.602336 95.934404 
+L 180.602336 98.934404 
+" clip-path="url(#p145a640a4c)" style="fill: none; stroke: #9aafcb; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 311.063082 95.934404 
+Q 347.673026 95.934404 383.164935 95.934404 
+" clip-path="url(#p145a640a4c)" style="fill: none; stroke: #9aafcb; stroke-linecap: round"/>
+    <path d="M 377.164935 92.934404 
+L 383.164935 95.934404 
+L 377.164935 98.934404 
+" clip-path="url(#p145a640a4c)" style="fill: none; stroke: #9aafcb; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 507.621368 95.934404 
+Q 537.211827 95.934404 565.684251 95.934404 
+" clip-path="url(#p145a640a4c)" style="fill: none; stroke: #9aafcb; stroke-linecap: round"/>
+    <path d="M 559.684251 92.934404 
+L 565.684251 95.934404 
+L 559.684251 98.934404 
+" clip-path="url(#p145a640a4c)" style="fill: none; stroke: #9aafcb; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 690.137512 95.934404 
+Q 709.197163 95.934404 727.13878 95.934404 
+" clip-path="url(#p145a640a4c)" style="fill: none; stroke: #9aafcb; stroke-linecap: round"/>
+    <path d="M 721.13878 92.934404 
+L 727.13878 95.934404 
+L 721.13878 98.934404 
+" clip-path="url(#p145a640a4c)" style="fill: none; stroke: #9aafcb; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #eef4ff" transform="translate(57.268125 93.211748)">Streamlit UI</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #eef4ff" transform="translate(57.605 102.813936)">(text_input)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #eef4ff" transform="translate(207.440625 93.211748)">ChatPromptTemplate</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #eef4ff" transform="translate(208.6325 102.813936)">(system + question)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #eef4ff" transform="translate(422.6 93.211748)">Ollama LLM</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #eef4ff" transform="translate(419.96 102.813936)">(runs locally)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #eef4ff" transform="translate(596.30625 93.211436)">StrOutputParser</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #eef4ff" transform="translate(606.434375 102.813623)">(plain text)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #eef4ff" transform="translate(766.288125 93.211748)">Streamlit UI</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #eef4ff" transform="translate(771.829375 102.813936)">(st.write)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #eef4ff" x="428.4" y="15.224297" transform="rotate(-0 428.4 15.224297)">chain = prompt | Ollama(model=...) | output_parser  —  fully local, no API key</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p145a640a4c">
+   <rect x="7.2" y="21.224297" width="842.4" height="166.022461"/>
+  </clipPath>
+ </defs>
+</svg>

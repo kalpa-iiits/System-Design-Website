@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="496.8pt" height="136.558125pt" viewBox="0 0 496.8 136.558125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 136.558125 
+L 496.8 136.558125 
+L 496.8 0 
+L 0 0 
+z
+" style="fill: #192233"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 37.35 107.950125 
+L 133.83 107.950125 
+Q 139.86 107.950125 139.86 102.598125 
+L 139.86 49.078125 
+Q 139.86 43.726125 133.83 43.726125 
+L 37.35 43.726125 
+Q 31.32 43.726125 31.32 49.078125 
+L 31.32 102.598125 
+Q 31.32 107.950125 37.35 107.950125 
+z
+" clip-path="url(#p86a1ffbfd2)" style="fill: #31363e; stroke: #80d6c2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 218.25 107.950125 
+L 314.73 107.950125 
+Q 320.76 107.950125 320.76 102.598125 
+L 320.76 49.078125 
+Q 320.76 43.726125 314.73 43.726125 
+L 218.25 43.726125 
+Q 212.22 43.726125 212.22 49.078125 
+L 212.22 102.598125 
+Q 212.22 107.950125 218.25 107.950125 
+z
+" clip-path="url(#p86a1ffbfd2)" style="fill: #2c3541; stroke: #99b6f0; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 399.15 107.950125 
+L 495.63 107.950125 
+Q 501.66 107.950125 501.66 102.598125 
+L 501.66 49.078125 
+Q 501.66 43.726125 495.63 43.726125 
+L 399.15 43.726125 
+Q 393.12 43.726125 393.12 49.078125 
+L 393.12 102.598125 
+Q 393.12 107.950125 399.15 107.950125 
+z
+" clip-path="url(#p86a1ffbfd2)" style="fill: #31363e; stroke: #80d6c2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #eef4ff" x="85.59" y="78.695547" transform="rotate(-0 85.59 78.695547)">START</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #eef4ff" x="266.49" y="78.695547" transform="rotate(-0 266.49 78.695547)">agent</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #eef4ff" x="447.39" y="78.695547" transform="rotate(-0 447.39 78.695547)">END</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 135.83178 75.838125 
+Q 176.041096 75.838125 214.573361 75.838125 
+" style="fill: none; stroke: #98aecc; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 210.573361 73.838125 
+L 214.573361 75.838125 
+L 210.573361 77.838125 
+" style="fill: none; stroke: #98aecc; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 316.73178 75.838125 
+Q 356.941096 75.838125 395.473361 75.838125 
+" style="fill: none; stroke: #98aecc; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 391.473361 73.838125 
+L 395.473361 75.838125 
+L 391.473361 77.838125 
+" style="fill: none; stroke: #98aecc; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #eef4ff" x="248.4" y="16.318125" transform="rotate(-0 248.4 16.318125)">Workflow 1: Simple Chatbot Graph</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p86a1ffbfd2">
+   <rect x="7.2" y="22.318125" width="482.4" height="107.04"/>
+  </clipPath>
+ </defs>
+</svg>

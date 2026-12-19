@@ -4,11 +4,14 @@ import hashlib
 import json
 import re
 
+from pathlib import Path
+
 from rag_notebooks import output_format, result_image
 from structured_study_cards import literal_list_output
 
 
 def build_agentic_guide(directory, destination, markdown, redact):
+    examples = json.loads(Path(__file__).with_name("agentic_example_results.json").read_text())
     cards, groups = [], []
     for path in sorted(directory.glob("*.ipynb"), key=lambda p: int(p.name.split(".", 1)[0])):
         start = len(cards)
@@ -62,6 +65,12 @@ def build_agentic_guide(directory, destination, markdown, redact):
                         if text:
                             add("output", redact(re.sub(r"\x1b\[[0-9;]*m", "", text)))
                 if not outputs:
+                    fingerprint = hashlib.sha256(source.strip().encode()).hexdigest()[:24]
+                    sample = examples.get(path.name.split(".", 1)[0], {}).get(fingerprint)
+                    if sample is not None:
+                        for kind, value in sample:
+                            add(kind, redact(value))
+                        continue
                     result = literal_list_output(source)
                     if result:
                         add("output", redact(result))

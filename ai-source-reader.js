@@ -19,7 +19,7 @@ function loadAiSource(source) {
       };
       script.onload = () => finish(aiSourceContent.get(source.id));
       script.onerror = () => finish();
-      const version = source.id === 'mcp-1' ? '6' : source.id.startsWith('rag-') ? '8' : source.mode ? '3' : '2';
+      const version = source.id === 'mcp-1' ? '6' : source.id.startsWith('rag-') ? '8' : source.id === 'agentic-ai-guide' ? '4' : source.mode ? '3' : '2';
       script.src = 'ai-notes/' + source.id + '.js?v=' + version;
       document.head.append(script);
     }).finally(() => aiSourceLoads.delete(source.id));

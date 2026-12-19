@@ -1,0 +1,1204 @@
+{
+  "1": {
+    "51f78c5e3bf8d58b967eac45": [
+      [
+        "output",
+        "langchain\npython-dotenv"
+      ]
+    ],
+    "2b96cd18b76cbfa8051d2ff9": [
+      [
+        "output-chart",
+        "2b96cd18b76cbfa8051d2ff9.svg"
+      ]
+    ],
+    "67cd6f756fa6840147647ca6": [
+      [
+        "output",
+        "Similarity(query, relevant chunk)   = 0.994\nSimilarity(query, irrelevant chunk) = 0.096"
+      ],
+      [
+        "output-chart",
+        "67cd6f756fa6840147647ca6.svg"
+      ]
+    ],
+    "15e9f88f74626e1f38e8153e": [
+      [
+        "output",
+        "langchain\nlangchain_community\npython-dotenv\npypdf\nbs4\narxiv\npymupdf\nwikipedia"
+      ]
+    ],
+    "f7433dcf584f3ab7ae93728f": [
+      [
+        "demo-output",
+        "OpenAI key loaded: True\nLangChain (LangSmith) key loaded: True\nLangSmith project: study-demo"
+      ]
+    ],
+    "79c44461759fbe6214c8a9ef": [
+      [
+        "demo-output",
+        "[Document(metadata={'source': 'data_ingestion/speech.txt'}, page_content='The world must be made safe for democracy.')]"
+      ]
+    ],
+    "01936eec2842b89a6cc5c622": [
+      [
+        "demo-output",
+        "<class 'list'>\n<class 'langchain_core.documents.base.Document'>\n2\n{'source': 'attention.pdf', 'page': 1}"
+      ]
+    ],
+    "5e6fea09ef43d61d66a7cea8": [
+      [
+        "demo-output",
+        "Home  |  Posts  |  Archive\nLLM Powered Autonomous Agents\nAn agent combines planning, memory, and tools."
+      ]
+    ],
+    "05b61eb6b7a257939c25871e": [
+      [
+        "demo-output",
+        "LLM Powered Autonomous Agents\nAn agent combines planning, memory, and tools."
+      ]
+    ],
+    "f19a34d1e2b7f40eeb3cedca": [
+      [
+        "demo-output",
+        "1\n{'Title': 'Attention Is All You Need', 'Published': '2017-06-12'}\nThe Transformer uses attention to model relationships between tokens."
+      ]
+    ],
+    "f07bbce12dc9c4d086d2fcf7": [
+      [
+        "demo-output",
+        "2\nGenerative artificial intelligence -> https://en.wikipedia.org/wiki/Generative_artificial_intelligence\nLanguage model -> https://en.wikipedia.org/wiki/Language_model"
+      ]
+    ],
+    "ff78070b1c4f8efda42f262d": [
+      [
+        "demo-output",
+        "Attention relates each token to the rest of the sequence.\nMultiple heads can learn different token relationships."
+      ]
+    ],
+    "3675f71ed0f4633907e21354": [
+      [
+        "demo-output",
+        "<class 'langchain_core.documents.base.Document'>\nThe world must be made safe for democracy. We seek a peace built on the rights of free peoples.\nof free peoples. Every nation deserves a voice."
+      ]
+    ],
+    "6c1e6ded4a12a46e77469084": [
+      [
+        "demo-output",
+        "The world must be made safe for democracy.\n---\nEvery nation deserves a voice in lasting peace.\n---"
+      ]
+    ],
+    "5c73df0a00a87b40d196669e": [
+      [
+        "demo-output",
+        "{'Header 1': 'Foo'} -> Some intro text about Foo.\n{'Header 1': 'Foo', 'Header 2': 'Bar main section'} -> Some intro text about Bar.\n{'Header 1': 'Foo', 'Header 2': 'Bar main section', 'Header 3': 'Bar subsection 1'} -> Some text about the first subject.\n{'Header 1': 'Foo', 'Header 2': 'Bar main section', 'Header 3': 'Bar subsection 2'} -> Some text about the second subject."
+      ]
+    ],
+    "90cd834b7445b2854124ef3b": [
+      [
+        "demo-output",
+        "2\npage_content='Kurt Gödel worked on mathematical logic.' metadata={'Header 1': 'Kurt Gödel'}"
+      ]
+    ],
+    "3e071f786bece1dde5e965d3": [
+      [
+        "demo-output",
+        "{'info': {'title': 'Demo API'}}\n{'paths': {'/runs': {'get': {}}}}\npage_content='{\"info\": {\"title\": \"Demo API\"}}'\npage_content='{\"paths\": {\"/runs\": {\"get\": {}}}}'\n{\"info\": {\"title\": \"Demo API\"}}\n{\"paths\": {\"/runs\": {\"get\": {}}}}"
+      ]
+    ]
+  },
+  "2": {
+    "988d0e8a72a2a409513160c0": [
+      [
+        "output-chart",
+        "988d0e8a72a2a409513160c0.svg"
+      ]
+    ],
+    "67f920b71455b5418af89d1c": [
+      [
+        "demo-output",
+        "OpenAI key loaded: True"
+      ]
+    ],
+    "95d76030fc35da830d2526e5": [
+      [
+        "demo-output",
+        "3072\n[0.0128, -0.0341, 0.0057, 0.0214, -0.0089]"
+      ]
+    ],
+    "e0c4bb88119f26deeef0dc5c": [
+      [
+        "demo-output",
+        "1024"
+      ]
+    ],
+    "03f15dc104697f77b56b042d": [
+      [
+        "demo-output",
+        "<langchain_chroma.vectorstores.Chroma object at 0x1000>"
+      ]
+    ],
+    "e293ab9e4b5c33882cc08fa1": [
+      [
+        "demo-output",
+        "The world must be made safe for democracy."
+      ]
+    ],
+    "5f56f5ae78151ea9ceacc810": [
+      [
+        "demo-output",
+        "2\n2048"
+      ]
+    ],
+    "623cce79ff686f3744e62b18": [
+      [
+        "demo-output",
+        "2048"
+      ]
+    ],
+    "9460835b91f837a820a71ded": [
+      [
+        "demo-output",
+        "1024"
+      ]
+    ],
+    "3a279ddb967c14b40cd1a596": [
+      [
+        "demo-output",
+        "Hugging Face token loaded: True"
+      ]
+    ],
+    "a7321b68a9f9a005dde72a66": [
+      [
+        "demo-output",
+        "384"
+      ]
+    ],
+    "cfaba3fef53d19b628ba0c6f": [
+      [
+        "demo-output",
+        "2\n384"
+      ]
+    ]
+  },
+  "3": {
+    "ee234b32f9497ca127170cd6": [
+      [
+        "demo-output",
+        "<langchain_community.vectorstores.faiss.FAISS object at 0x1000>"
+      ]
+    ],
+    "751f0d3cb7890b8cb028c285": [
+      [
+        "demo-output",
+        "The world must be made safe for democracy."
+      ]
+    ],
+    "3a9d8e8fa37bd028c50ec7a3": [
+      [
+        "demo-output",
+        "The world must be made safe for democracy."
+      ]
+    ],
+    "7531898f6997fc6ff2a4cbc0": [
+      [
+        "demo-output",
+        "The world must be made safe for democracy."
+      ]
+    ],
+    "cee2788fbf8b073fdee49cc7": [
+      [
+        "demo-output",
+        "The world must be made safe for democracy."
+      ]
+    ],
+    "d31d36d355cab651f8002004": [
+      [
+        "demo-output",
+        "The world must be made safe for democracy."
+      ]
+    ],
+    "cd8bbfb5d0c790724b60873c": [
+      [
+        "demo-output",
+        "The world must be made safe for democracy."
+      ]
+    ],
+    "1762ff25f4ea58b049cb88a5": [
+      [
+        "demo-output",
+        "The world must be made safe for democracy."
+      ]
+    ],
+    "dda33d344c7fd0d711162fc3": [
+      [
+        "demo-output",
+        "The world must be made safe for democracy."
+      ]
+    ],
+    "6ba27cbdc2e3c446751b4adf": [
+      [
+        "demo-output",
+        "score=0.1842 | The world must be made safe for democracy....\nscore=0.6173 | We seek a peace built on the rights of free peoples...."
+      ]
+    ],
+    "7a396942c63f0d253a216495": [
+      [
+        "demo-output",
+        "score=0.1842 | The world must be made safe for democracy....\nscore=0.6173 | We seek a peace built on the rights of free peoples...."
+      ]
+    ],
+    "86b1b5f2a53586820307285f": []
+  },
+  "4": {
+    "74a59fe9242dca94bfa76eb7": [
+      [
+        "output",
+        "Install via terminal: pip install -r requirements.txt"
+      ]
+    ],
+    "4ff98dd25f6e7ce464e24656": [
+      [
+        "output-chart",
+        "4ff98dd25f6e7ce464e24656.svg"
+      ]
+    ],
+    "5bda1d611f8c975ab3ae93d3": [
+      [
+        "demo-output",
+        "Environment variables loaded."
+      ]
+    ],
+    "82377925456792bd7ff69f3c": [
+      [
+        "demo-output",
+        "model_name='gpt-3.5-turbo' temperature=0.7"
+      ]
+    ],
+    "9e91187d94e199d8163f3f5d": [
+      [
+        "demo-output",
+        "model_name='gpt-4' temperature=0.7"
+      ]
+    ],
+    "bbd357830189708a30b22343": [
+      [
+        "demo-output",
+        "AIMessage(content='Generative AI learns patterns from examples and uses them to create new text, images, or audio.')\n<class 'langchain_core.messages.ai.AIMessage'>"
+      ]
+    ],
+    "28afe1da647bfae01625f3e0": [
+      [
+        "demo-output",
+        "Generative AI learns patterns from examples and uses them to create new text, images, or audio."
+      ]
+    ],
+    "4923b701f43104b1a1b07f9a": [
+      [
+        "demo-output",
+        "input_variables=['input']\nmessages=[System: You are an expert AI engineer. Provide me answers based on the question., Human: {input}]"
+      ]
+    ],
+    "42b87cfcb4fa1ba01357b558": [
+      [
+        "demo-output",
+        "AIMessage(content='LangSmith lets you trace each step of an LLM application and compare its answers on a test dataset.')\n<class 'langchain_core.messages.ai.AIMessage'>"
+      ]
+    ],
+    "d269224b4b2ffdd09d5380a1": [
+      [
+        "demo-output",
+        "LangSmith lets you trace each step of an LLM application and compare its answers on a test dataset.\n<class 'str'>"
+      ]
+    ]
+  },
+  "5": {
+    "dcc80a69c0740940b1879262": [
+      [
+        "output-chart",
+        "dcc80a69c0740940b1879262.svg"
+      ]
+    ],
+    "4495906eda2b9b2df5ff6658": [
+      [
+        "output",
+        "Similarity to relevant chunk: 0.992\nSimilarity to unrelated chunk: 0.0"
+      ],
+      [
+        "output-chart",
+        "4495906eda2b9b2df5ff6658.svg"
+      ]
+    ],
+    "7d362e25fa1de0f173f6e583": [
+      [
+        "demo-output",
+        "Keys loaded."
+      ]
+    ],
+    "2e6edabad57ff1b961c86ac8": [
+      [
+        "demo-output",
+        "<WebBaseLoader>\n[Document(metadata={'source': 'https://docs.smith.langchain.com/tutorials/manage_spend'}, page_content='LangSmith has two usage limits: total traces and extended retention traces.')]"
+      ]
+    ],
+    "79041297ca33542903482349": [
+      [
+        "demo-output",
+        "[Document(page_content='LangSmith has two usage limits: total traces and extended retention traces.')]\nNumber of chunks: 1"
+      ]
+    ],
+    "40bc2f6cabdfcefc6283fdfa": [
+      [
+        "demo-output",
+        "model='text-embedding-ada-002'"
+      ]
+    ],
+    "aa2b75f2433b6ef36d7b1027": [
+      [
+        "demo-output",
+        "<langchain_community.vectorstores.faiss.FAISS object at 0x1000>"
+      ]
+    ],
+    "423a44395053cd3de66dbe69": [
+      [
+        "demo-output",
+        "Ingested 1 chunks into the vector store."
+      ]
+    ]
+  },
+  "6": {
+    "e7a3f758cc3433adfcc8d707": [
+      [
+        "output-chart",
+        "e7a3f758cc3433adfcc8d707.svg"
+      ]
+    ],
+    "eca80934e20067f368d89311": [
+      [
+        "demo-output",
+        "LangSmith has two usage limits: total traces and extended retention traces."
+      ]
+    ],
+    "b4086a2743aff3938a554d9e": [
+      [
+        "demo-output",
+        "model_name='gpt-4o'"
+      ]
+    ],
+    "b1a0a9744ab573b244b9715d": [
+      [
+        "demo-output",
+        "input_variables=['context']\nAnswer the following question based only on the provided context:\n<context>\n{context}\n</context>"
+      ]
+    ],
+    "a3d6f90618522098d607af8b": [
+      [
+        "demo-output",
+        "format_inputs | ChatPromptTemplate | ChatOpenAI | StrOutputParser"
+      ]
+    ],
+    "047e0a5105e0cc93c94a1b43": [
+      [
+        "demo-output",
+        "LangSmith has two usage limits: total traces and extended retention traces."
+      ]
+    ],
+    "6c8b0a570d52fa739fadf52d": [
+      [
+        "demo-output",
+        "VectorStoreRetriever(vectorstore=FAISS, search_kwargs={})"
+      ]
+    ],
+    "9fd9e560f8b3b0c9194b6c86": [
+      [
+        "demo-output",
+        "assign(context=retriever) | assign(answer=document_chain)"
+      ]
+    ],
+    "6dc293181ebdde2d70179a12": [
+      [
+        "demo-output",
+        "LangSmith has two usage limits: total traces and extended retention traces."
+      ]
+    ],
+    "796f01917b27b507d88a6a50": [
+      [
+        "demo-output",
+        "{'input': 'LangSmith has two usage limits: total traces and extended', 'context': ['LangSmith has two usage limits: total traces and extended retention traces.'], 'answer': 'LangSmith has two usage limits: total traces and extended retention traces.'}\n[Document(page_content='LangSmith has two usage limits: total traces and extended retention traces.')]"
+      ]
+    ],
+    "47275a99284b625c8b6daa90": [
+      [
+        "demo-output",
+        "Set limits for total traces and extended retention traces in the usage settings."
+      ]
+    ]
+  },
+  "7": {
+    "d86c1e55b5ba931b1559210c": [
+      [
+        "output",
+        "Run in terminal: ollama run llama3"
+      ]
+    ],
+    "bb889f4e309f89f8bd298131": [
+      [
+        "output",
+        "Run in terminal: ollama run gemma:2b"
+      ]
+    ],
+    "86c541d8726fef1399876327": [
+      [
+        "output",
+        "Run in terminal: streamlit run app.py"
+      ]
+    ],
+    "4dfcdec5c1a0713e2caee836": [
+      [
+        "output-chart",
+        "4dfcdec5c1a0713e2caee836.svg"
+      ]
+    ],
+    "f496e1eb9afd7d0b29c31a52": [
+      [
+        "demo-output",
+        "Imports ready."
+      ]
+    ],
+    "7d9e783a4fcf26e448f3a8de": [
+      [
+        "demo-output",
+        "input_variables=['question']\nSystem: You are a helpful assistant. Please respond to the question asked.\nHuman: Question: {question}"
+      ]
+    ],
+    "e8109c7a6370b10fd1897ad4": [
+      [
+        "demo-output",
+        "Langchain Demo With Gemma Model\nWhat question do you have in mind?"
+      ]
+    ],
+    "fe0dcf33c1158984b68a5809": [
+      [
+        "demo-output",
+        "model='gemma:2b'"
+      ]
+    ],
+    "cdc1c304a3af3f0eeba837ee": [
+      [
+        "demo-output",
+        "Question: What is a vector?\nA vector is an ordered sequence of numbers, such as [2, 4]."
+      ]
+    ],
+    "9fd736013dcc86384da22b0b": [
+      [
+        "demo-output",
+        "Question: What is a vector?\nA vector is an ordered sequence of numbers, such as [2, 4]."
+      ]
+    ]
+  },
+  "8": {
+    "5247f57e07796f82dee88089": [
+      [
+        "output-chart",
+        "5247f57e07796f82dee88089.svg"
+      ]
+    ],
+    "0c26cdff8f47e61c680ace71": [
+      [
+        "output-chart",
+        "0c26cdff8f47e61c680ace71.svg"
+      ]
+    ],
+    "e5504ea9ff8eaea33755376a": [
+      [
+        "demo-output",
+        "ChatGroq(model_name='Gemma2-9b-It')"
+      ]
+    ],
+    "a0a92f32e6362d52287bd84c": [
+      [
+        "demo-output",
+        "AIMessage(content='Bonjour, comment allez-vous ?')"
+      ]
+    ],
+    "098bf294ae62b5be2c587b29": [
+      [
+        "demo-output",
+        "Bonjour, comment allez-vous ?"
+      ]
+    ],
+    "608d2b19f1781d9a7d82249e": [
+      [
+        "demo-output",
+        "Bonjour, comment allez-vous ?"
+      ]
+    ],
+    "cb7e6639f136d1138973230b": [
+      [
+        "demo-output",
+        "[SystemMessage(content='Translate the following into French:'), HumanMessage(content='Hello')]"
+      ]
+    ],
+    "038b3e45ff0ce3c767818401": [
+      [
+        "demo-output",
+        "Bonjour"
+      ]
+    ],
+    "0ff7cf914326659f6270a953": [
+      [
+        "demo-output",
+        "Requirement already satisfied: langchain in ./venv/lib/python3.11/site-packages\nRequirement already satisfied: langchain_core in ./venv/lib/python3.11/site-packages\nRequirement already satisfied: langchain_groq in ./venv/lib/python3.11/site-packages\nRequirement already satisfied: python-dotenv in ./venv/lib/python3.11/site-packages"
+      ]
+    ]
+  },
+  "9": {
+    "30cfa2e74bc5c4ca84082e15": [
+      [
+        "output-chart",
+        "30cfa2e74bc5c4ca84082e15.svg"
+      ]
+    ],
+    "69e87e42a78e1b86abfddf1b": [
+      [
+        "demo-output",
+        "Uvicorn running on http://127.0.0.1:8000"
+      ]
+    ],
+    "bfddd556827444514c996fb5": [
+      [
+        "demo-output",
+        "{\"output\": \"Salut\", \"metadata\": {\"run_id\": \"00000000-0000-4000-8000-000000000001\"}}"
+      ]
+    ],
+    "24a31917029d694fde19fa18": [
+      [
+        "demo-output",
+        "Requirement already satisfied: fastapi in ./venv/lib/python3.11/site-packages\nRequirement already satisfied: uvicorn in ./venv/lib/python3.11/site-packages\nRequirement already satisfied: langserve in ./venv/lib/python3.11/site-packages\nRequirement already satisfied: sse_starlette in ./venv/lib/python3.11/site-packages"
+      ]
+    ],
+    "f821f5cae9f6b202ed8cc96a": []
+  },
+  "10": {
+    "eb3e7bb98dd720e58305abef": [
+      [
+        "output-chart",
+        "eb3e7bb98dd720e58305abef.svg"
+      ]
+    ],
+    "ac15ec0150744c039b997016": [
+      [
+        "output-chart",
+        "ac15ec0150744c039b997016.svg"
+      ]
+    ],
+    "40ca9ad9c2e008eef71bb540": [
+      [
+        "demo-output",
+        "ChatGroq(model_name='Gemma2-9b-It')"
+      ]
+    ],
+    "2c01daf1356f25a9355aa5f6": [
+      [
+        "demo-output",
+        "AIMessage(content='Hello, Chris! What are you working on as Chief AI Engineer?')"
+      ]
+    ],
+    "bc3e06470ac61a6071871586": [
+      [
+        "demo-output",
+        "AIMessage(content='Your name is Chris, and you are a Chief AI Engineer.')"
+      ]
+    ],
+    "a37fd2b0ffd61762206a0c0a": [
+      [
+        "demo-output",
+        "Nice to meet you, Chris!"
+      ]
+    ],
+    "cf94294e50f3bbbdd52de65c": [
+      [
+        "demo-output",
+        "AIMessage(content='Your name is Chris.')"
+      ]
+    ],
+    "c217ee79878f5cf391409e2b": [
+      [
+        "demo-output",
+        "You haven’t told me your name in this chat yet."
+      ]
+    ],
+    "f1376d2e8467e3e16f2ead99": [
+      [
+        "demo-output",
+        "Nice to meet you, John!"
+      ]
+    ],
+    "d4e0de4560c002c0e921710b": [
+      [
+        "demo-output",
+        "Your name is John."
+      ]
+    ],
+    "61159049fdecac27e1e26bf1": [
+      [
+        "demo-output",
+        "AIMessage(content='Hi, Chris!')"
+      ]
+    ],
+    "eb0a82c365849e1b64b72806": [
+      [
+        "demo-output",
+        "AIMessage(content='Hi, Chris!')"
+      ]
+    ],
+    "52992361816407a0d7c93658": [
+      [
+        "demo-output",
+        "Your name is Chris."
+      ]
+    ],
+    "8ad8d985add8f21565a67cf6": [
+      [
+        "demo-output",
+        "नमस्ते क्रिस!"
+      ]
+    ],
+    "efb7450657e2e66e0b55ddf3": [
+      [
+        "demo-output",
+        "नमस्ते क्रिस!"
+      ]
+    ],
+    "2b7a20dfbf1888229f945f6e": [
+      [
+        "demo-output",
+        "आपका नाम क्रिस है।"
+      ]
+    ],
+    "cd6bd3f79ad23bfcb1facf1f": [
+      [
+        "demo-output",
+        "[SystemMessage(content=\"you're a good assistant\"), HumanMessage(content=\"what's 2 + 2\"), AIMessage(content=\"4\"), HumanMessage(content=\"thanks\")]"
+      ]
+    ],
+    "ead62bb8888c2499fe1cb6ba": [
+      [
+        "demo-output",
+        "I don’t see an ice cream flavor in the messages I received."
+      ]
+    ],
+    "518c15fc7c4132ee4dead08c": [
+      [
+        "demo-output",
+        "You asked what 2 + 2 is."
+      ]
+    ],
+    "ca3f3dc957f2c10384d1dbdb": [
+      [
+        "demo-output",
+        "I don't see your name in the recent messages."
+      ]
+    ],
+    "07bd7b32dab8cc557e2672e0": [
+      [
+        "demo-output",
+        "[Document(metadata={'source': 'mammal-pets-doc'}, page_content='Dogs are great companions, known for their loyalty and friendliness.'),\n Document(metadata={'source': 'mammal-pets-doc'}, page_content='Cats are independent pets that often enjoy their own space.'),\n Document(metadata={'source': 'fish-pets-doc'}, page_content='Goldfish are popular pets for beginners, requiring relatively simple care.'),\n Document(metadata={'source': 'bird-pets-doc'}, page_content='Parrots are intelligent birds capable of mimicking human speech.')]"
+      ]
+    ],
+    "58bafac7555418a4c67c62af": [
+      [
+        "demo-output",
+        "ChatGroq(model_name='Llama3-8b-8192')"
+      ]
+    ],
+    "031b20d4f5a9f8c91dfa4b52": [
+      [
+        "demo-output",
+        "model_name='all-MiniLM-L6-v2'"
+      ]
+    ],
+    "5eeb5af1afb3b906a060b080": [
+      [
+        "demo-output",
+        "<langchain_chroma.vectorstores.Chroma object at 0x1000>"
+      ]
+    ],
+    "818ef9c550688484b0c16d85": [
+      [
+        "demo-output",
+        "[Document(metadata={'source': 'mammal-pets-doc'}, page_content='Cats are independent pets that often enjoy their own space.'),\n Document(metadata={'source': 'mammal-pets-doc'}, page_content='Dogs are great companions, known for their loyalty and friendliness.'),\n Document(metadata={'source': 'fish-pets-doc'}, page_content='Goldfish are popular pets for beginners, requiring relatively simple care.'),\n Document(metadata={'source': 'bird-pets-doc'}, page_content='Parrots are intelligent birds capable of mimicking human speech.')]"
+      ]
+    ],
+    "ffdfa3736a144d125e4aebe2": [
+      [
+        "demo-output",
+        "[Document(metadata={'source': 'mammal-pets-doc'}, page_content='Cats are independent pets that often enjoy their own space.'),\n Document(metadata={'source': 'mammal-pets-doc'}, page_content='Dogs are great companions, known for their loyalty and friendliness.'),\n Document(metadata={'source': 'fish-pets-doc'}, page_content='Goldfish are popular pets for beginners, requiring relatively simple care.'),\n Document(metadata={'source': 'bird-pets-doc'}, page_content='Parrots are intelligent birds capable of mimicking human speech.')]"
+      ]
+    ],
+    "537f584d4cbdfdaaa2a3f3d6": [
+      [
+        "demo-output",
+        "[(Document(metadata={'source': 'mammal-pets-doc'}, page_content='Cats are independent pets that often enjoy their own space.'), 0.93),\n (Document(metadata={'source': 'mammal-pets-doc'}, page_content='Dogs are great companions, known for their loyalty and friendliness.'), 1.57),\n (Document(metadata={'source': 'fish-pets-doc'}, page_content='Goldfish are popular pets for beginners, requiring relatively simple care.'), 1.72),\n (Document(metadata={'source': 'bird-pets-doc'}, page_content='Parrots are intelligent birds capable of mimicking human speech.'), 1.86)]"
+      ]
+    ],
+    "04081199cab8f1cc115acecc": [
+      [
+        "demo-output",
+        "[[Document(metadata={'source': 'mammal-pets-doc'}, page_content='Cats are independent pets that often enjoy their own space.')], [Document(metadata={'source': 'mammal-pets-doc'}, page_content='Dogs are great companions, known for their loyalty and friendliness.')]]"
+      ]
+    ],
+    "b91a437636a1dcf9a044f101": [
+      [
+        "demo-output",
+        "[[Document(metadata={'source': 'mammal-pets-doc'}, page_content='Cats are independent pets that often enjoy their own space.')], [Document(metadata={'source': 'mammal-pets-doc'}, page_content='Dogs are great companions, known for their loyalty and friendliness.')]]"
+      ]
+    ],
+    "112a954b546347997318cce2": [
+      [
+        "demo-output",
+        "Dogs are loyal, friendly companions."
+      ]
+    ],
+    "846915696eadfa85bd815089": [
+      [
+        "demo-output",
+        "Requirement already satisfied: langchain_community in ./venv/lib/python3.11/site-packages"
+      ]
+    ],
+    "b7878dafd3855b933bdd4d75": [
+      [
+        "demo-output",
+        "Requirement already satisfied: langchain_huggingface in ./venv/lib/python3.11/site-packages"
+      ]
+    ]
+  },
+  "11": {
+    "fc04292fee3a27ee4bd63a88": [
+      [
+        "output-chart",
+        "fc04292fee3a27ee4bd63a88.svg"
+      ]
+    ],
+    "d2edf1ec96f6e918f7c67d2e": [
+      [
+        "output-chart",
+        "d2edf1ec96f6e918f7c67d2e.svg"
+      ]
+    ],
+    "e2ebb58fa30d3baab1ff291d": [
+      [
+        "output",
+        "{'dependencies': ['.'], 'graphs': {'openai_agent': './openai_agent.py:agent'}, 'env': '../.env'}"
+      ]
+    ]
+  },
+  "12": {
+    "dbd0be32b84bd73885788a6e": [
+      [
+        "output-chart",
+        "dbd0be32b84bd73885788a6e.svg"
+      ]
+    ],
+    "7d4b2a5d45f813e3593aa39e": [
+      [
+        "output-chart",
+        "7d4b2a5d45f813e3593aa39e.svg"
+      ]
+    ],
+    "9e0f765e4fc461cb0fc41258": [
+      [
+        "demo-output",
+        "AIMessage(content='Hello! How can I help?')"
+      ]
+    ],
+    "53d66bda4330caaffa66b8e6": [
+      [
+        "demo-output",
+        "{'topic': 'Agentic AI Systems', 'story': 'A repair agent discovers that the station clock is losing one minute each day.', 'improved_story': 'Under the amber glow of the station clock, a repair agent tracks each missing minute to an empty platform.', 'final_story': 'On the empty platform it finds its future self, borrowing minutes to hold the last train for one passenger.'}"
+      ]
+    ],
+    "cbb3e407eec90176082b4a77": [
+      [
+        "demo-output",
+        "Improved Story\nUnder the amber glow of the station clock, a repair agent tracks each missing minute to an empty platform.\nPolished Story\nOn the empty platform it finds its future self, borrowing minutes to hold the last train for one passenger."
+      ]
+    ],
+    "daba6405db3ae77932db6612": [
+      [
+        "demo-chart",
+        "7d4b2a5d45f813e3593aa39e.svg"
+      ]
+    ]
+  },
+  "13": {
+    "e4d6ac4ae2f0f695a6c9c620": [
+      [
+        "output-chart",
+        "e4d6ac4ae2f0f695a6c9c620.svg"
+      ]
+    ],
+    "db5a0cac7d78af0a2a1fee8b": [
+      [
+        "output-chart",
+        "db5a0cac7d78af0a2a1fee8b.svg"
+      ]
+    ],
+    "9e0f765e4fc461cb0fc41258": [
+      [
+        "demo-output",
+        "AIMessage(content='Hello! How can I help?')"
+      ]
+    ],
+    "a724762193a98b9b5a8f7310": [
+      [
+        "demo-output",
+        "Mira stepped off the midnight train onto the same platform she had left thirty years ago. Her ticket was dated tomorrow."
+      ]
+    ],
+    "4a01e46b15f64fe5c9963405": [
+      [
+        "demo-chart",
+        "db5a0cac7d78af0a2a1fee8b.svg"
+      ]
+    ],
+    "309a9de31711b490f36728bc": [
+      [
+        "demo-output",
+        "<langgraph.graph.state.StateGraph object at 0x1000>"
+      ]
+    ]
+  },
+  "14": {
+    "c22a0f6e06dd14e5c2d932d9": [
+      [
+        "output-chart",
+        "c22a0f6e06dd14e5c2d932d9.svg"
+      ]
+    ],
+    "9cc0cd4c2a7a7b7e99d2087a": [
+      [
+        "output-chart",
+        "9cc0cd4c2a7a7b7e99d2087a.svg"
+      ]
+    ],
+    "9e0f765e4fc461cb0fc41258": [
+      [
+        "demo-output",
+        "AIMessage(content='Hello! How can I help?')"
+      ]
+    ],
+    "869e9a0fe979ac9e1317a59a": [
+      [
+        "demo-output",
+        "Why did the AI agent miss its meeting? It delegated the reminder to an agent that was still planning."
+      ]
+    ],
+    "48630b92ed8d65e08245ab6d": [
+      [
+        "demo-chart",
+        "9cc0cd4c2a7a7b7e99d2087a.svg"
+      ]
+    ]
+  },
+  "15": {
+    "ae421923e58729f13ad903ca": [
+      [
+        "output-chart",
+        "ae421923e58729f13ad903ca.svg"
+      ]
+    ],
+    "7e757d860af02e3fb502af0e": [
+      [
+        "output-chart",
+        "7e757d860af02e3fb502af0e.svg"
+      ]
+    ],
+    "9e0f765e4fc461cb0fc41258": [
+      [
+        "demo-output",
+        "AIMessage(content='Hello! How can I help?')"
+      ]
+    ],
+    "52608a625a2726fd107ca4f0": [
+      [
+        "demo-output",
+        "## Retrieval\nA planner splits a question into searches. Each worker returns a passage and its source.\n\n---\n\n## Synthesis\nThe agent compares the passages, requests missing evidence, and cites the sources in its answer."
+      ]
+    ],
+    "04c9960c5bc01319c0fa666f": [
+      [
+        "demo-chart",
+        "7e757d860af02e3fb502af0e.svg"
+      ]
+    ]
+  },
+  "16": {
+    "cfb656dc9c3877c63c050139": [
+      [
+        "output-chart",
+        "cfb656dc9c3877c63c050139.svg"
+      ]
+    ],
+    "0de053f7275abc614ad707fa": [
+      [
+        "output-chart",
+        "0de053f7275abc614ad707fa.svg"
+      ]
+    ],
+    "9e0f765e4fc461cb0fc41258": [
+      [
+        "demo-output",
+        "AIMessage(content='Hello! How can I help?')"
+      ]
+    ],
+    "bd58308e65fc2135d02dc928": [
+      [
+        "demo-output",
+        "My agent spent an hour optimizing its to-do list. Its first task is still “start.”"
+      ]
+    ],
+    "e23e05bc2568243db5bd2472": [
+      [
+        "demo-chart",
+        "0de053f7275abc614ad707fa.svg"
+      ]
+    ]
+  },
+  "17": {
+    "1612bb38391bc00dc6be515b": [
+      [
+        "output-chart",
+        "1612bb38391bc00dc6be515b.svg"
+      ]
+    ],
+    "1ad24cd2813bc0a1f05ef28e": [
+      [
+        "output-chart",
+        "1ad24cd2813bc0a1f05ef28e.svg"
+      ]
+    ],
+    "ffdac15e2c909cc25667ae1a": [
+      [
+        "output-chart",
+        "ffdac15e2c909cc25667ae1a.svg"
+      ]
+    ],
+    "c3a9fa1477a10aa97a241ce5": [
+      [
+        "demo-output",
+        "AIMessage(content='Hello! How can I help?')"
+      ]
+    ],
+    "5a8952a737111b214eae3b82": [
+      [
+        "demo-output",
+        "[<function add>, <function multiply>, <function divide>]"
+      ]
+    ],
+    "a836c5e7c114e1412ec76d12": [
+      [
+        "demo-output",
+        "bound_tools=['add', 'multiply', 'divide']"
+      ]
+    ],
+    "74ed4d98db97da0c99bf1609": [
+      [
+        "demo-output",
+        "Human: Multiply 2 and 3"
+      ]
+    ],
+    "3e130b884a7b91b5d39f403c": [
+      [
+        "demo-output",
+        "('assistant',)"
+      ]
+    ],
+    "5977354d5418c2dd3f025a8f": [
+      [
+        "demo-output",
+        "<generator object for checkpoint history>"
+      ]
+    ],
+    "4ba69735ca53765ed6a709ed": [
+      [
+        "demo-output",
+        "StateSnapshot(values={'messages': [HumanMessage(content='Multiply 2 and 3')]}, next=('assistant',))"
+      ]
+    ],
+    "d1ae9ed238aad47169aef53c": [
+      [
+        "demo-output",
+        "AI tool call: multiply(a=2, b=3)\nTool: 6"
+      ]
+    ],
+    "018d67a322ae89a6ae33edec": [
+      [
+        "demo-output",
+        "Tool: 6\nAI: 2 × 3 = 6."
+      ]
+    ],
+    "0b508f2ac49c6244e4237f6e": [
+      [
+        "demo-output",
+        "Human: Multiply 2 and 3"
+      ]
+    ],
+    "a02b44420ba748577b58721c": [
+      [
+        "demo-output",
+        "('assistant',)"
+      ]
+    ],
+    "814cda1cbe0253edd707d367": [
+      [
+        "demo-output",
+        "Human: Multiply 2 and 3\nHuman: No, please multiply 15 and 6"
+      ]
+    ],
+    "2b1d1053f78ba6d195ac329f": [
+      [
+        "demo-output",
+        "Tool: 90\nAI: 15 × 6 = 90."
+      ]
+    ],
+    "74aa0146fa57ae4392b9d4c2": [
+      [
+        "demo-output",
+        "Human: Multiply 2 and 3\nTell me how you want to update the state: Multiply 4 and 5 instead.\nAI tool call: multiply(a=4, b=5)\nTool: 20"
+      ]
+    ],
+    "2c70c51ec8b1acd2aa21f18f": [
+      [
+        "demo-output",
+        "AI: 4 × 5 = 20."
+      ]
+    ],
+    "3bea32d55db0134818f48794": [
+      [
+        "demo-chart",
+        "1ad24cd2813bc0a1f05ef28e.svg"
+      ]
+    ],
+    "5adec06a5d3db9638805993e": [
+      [
+        "demo-chart",
+        "ffdac15e2c909cc25667ae1a.svg"
+      ]
+    ],
+    "fd4494d6375fabf6dd7106a0": [
+      [
+        "demo-output",
+        "{'configurable': {'thread_id': '1', 'checkpoint_ns': '', 'checkpoint_id': 'demo-checkpoint-02'}}"
+      ]
+    ]
+  },
+  "18": {
+    "4691d0fdd2a1e5e160c9cdbf": [
+      [
+        "output",
+        "langchain\nlanggraph\nlangchain_community\nlangchain_core\nlangchain_groq\nlangchain_openai\nfaiss-cpu\nstreamlit\ntavily-python"
+      ]
+    ],
+    "b2b6be75c790a7fc97e79b3f": [
+      [
+        "output-chart",
+        "b2b6be75c790a7fc97e79b3f.svg"
+      ]
+    ],
+    "02094ab6e4961a38f6efc863": [
+      [
+        "output",
+        "[DEFAULT]\nPAGE_TITLE = LangGraph: Build Stateful Agentic AI graph\nLLM_OPTIONS = Groq\nUSECASE_OPTIONS = Basic Chatbot\nGROQ_MODEL_OPTIONS = llama3-8b-8192, llama3-70b-8192, gemma2-9b-it"
+      ]
+    ],
+    "3ae41e8c6df7ecb72407cb1f": [
+      [
+        "output",
+        "user: hi\nassistant: hello! how can I help?\nuser: what's 2+2?"
+      ]
+    ],
+    "ba84cef33129300b1ebbdcde": [
+      [
+        "output-chart",
+        "ba84cef33129300b1ebbdcde.svg"
+      ]
+    ]
+  },
+  "19": {
+    "f5d4daf604d1a477df6cf23e": [
+      [
+        "output-chart",
+        "f5d4daf604d1a477df6cf23e.svg"
+      ]
+    ],
+    "4b13baf3d5c06b50e8f62e4c": [
+      [
+        "output",
+        "{'messages': ['recent AI news', \"[{'title': 'AI News Roundup', 'content': 'Top stories related to: recent AI news'}, {'title': 'Recent Model Releases', 'content': 'Latest updates mentioning: recent AI news'}]\"]}"
+      ]
+    ],
+    "14c5388fd5c7592708961d14": [
+      [
+        "output",
+        "Q: What is machine learning?\n -> routed to: END\n -> response: {'role': 'assistant', 'content': '(answered from existing knowledge) What is machine learning?'}\n\nQ: Provide me the recent AI news\n -> routed to: tools\n -> response: {'role': 'assistant', 'tool_call': {'name': 'mock_web_search', 'args': {'query': 'Provide me the recent AI news'}}}"
+      ]
+    ]
+  },
+  "21": {
+    "298fe26362ac06610b21b726": [
+      [
+        "output",
+        "['Plan next action']"
+      ]
+    ],
+    "a90d279ee0e4e477dc2f9ea1": [
+      [
+        "output",
+        "3.075"
+      ]
+    ],
+    "2cf5307c931d68fdfaf9e71d": [
+      [
+        "output",
+        "{'permissions': {'allow': ['Bash(npm test:*)', 'Bash(npm run:*)'], 'deny': ['Bash(rm -rf:*)']}, 'hooks': {'PostToolUse': [{'matcher': 'Write|Edit', 'hooks': [{'type': 'command', 'command': 'prettier --write $FILE'}]}]}, 'env': {'MY_LOCAL_API_URL': 'http://localhost:8000'}, 'model': 'sonnet'}"
+      ]
+    ],
+    "070a0334eb9359cd05d5dc07": [
+      [
+        "output",
+        "Naive (no compaction), 20 turns: 40000\nWith compaction every 5 turns: 165000"
+      ]
+    ],
+    "f6e02a772df15b65b85c1761": [
+      [
+        "output",
+        "---\nname: generate-report\ndescription: Scans the codebase, finds TODOs, and writes a status report. Use when asked to generate a project/status report.\nargument-hint: [source_dir] [output_dir]\n---\n\n## Steps\n1. Scan the codebase (default: src/, or $1 if provided)\n2. Search for TODO / FIXME / HACK comments\n3. Summarize findings\n4. Write report to reports/ (or $2 if provided)\n5. Confirm completion: files scanned, TODOs found, report path"
+      ]
+    ],
+    "41f7abd101d2ea7dc7a87c44": [
+      [
+        "output",
+        "BLOCKED: dangerous command detected\nExit code: 2"
+      ]
+    ],
+    "71c051b5737a7edea91b781b": [
+      [
+        "output",
+        "{'mcpServers': {'tavily': {'command': 'npx', 'args': ['-y', 'tavily-mcp'], 'env': {'TAVILY_API_KEY': '${TAVILY_API_KEY}'}}}}"
+      ]
+    ],
+    "638a0e062bea7844b3155159": [
+      [
+        "output",
+        "---\nname: code-reviewer\ndescription: Reviews code for quality, security, and best practices. Use proactively after code changes.\ntools: [Read, Grep, Glob, Bash]\ndisallowed-tools: [Write, Edit]\nmodel: sonnet\ncolor: blue\n---\n\nYou are a senior code reviewer. Review the target files for:\n- Security issues (hardcoded secrets, injection risks)\n- Code quality and best practices\n- Missing error handling\n\nReport findings; do not modify files."
+      ]
+    ],
+    "b7e1ae6dfbf09d77b4297233": [
+      [
+        "output",
+        "0 9 * * 1-5 cd /path/to/project && claude -p \"generate morning standup from git log\" --allowedTools Read,Bash >> standup.log 2>&1"
+      ]
+    ]
+  }
+}

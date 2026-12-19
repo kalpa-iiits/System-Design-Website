@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="640.8pt" height="223.200859pt" viewBox="0 0 640.8 223.200859" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 223.200859 
+L 640.8 223.200859 
+L 640.8 0 
+L 0 0 
+z
+" style="fill: #192233"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 32.256 149.890383 
+L 170.064 149.890383 
+Q 175.0752 149.890383 175.0752 144.705247 
+L 175.0752 66.928216 
+Q 175.0752 61.743081 170.064 61.743081 
+L 32.256 61.743081 
+Q 27.2448 61.743081 27.2448 66.928216 
+L 27.2448 144.705247 
+Q 27.2448 149.890383 32.256 149.890383 
+z
+" clip-path="url(#pf1eb0159e8)" style="fill: #2c3541; stroke: #99b6f0; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 251.496 149.890383 
+L 389.304 149.890383 
+Q 394.3152 149.890383 394.3152 144.705247 
+L 394.3152 66.928216 
+Q 394.3152 61.743081 389.304 61.743081 
+L 251.496 61.743081 
+Q 246.4848 61.743081 246.4848 66.928216 
+L 246.4848 144.705247 
+Q 246.4848 149.890383 251.496 149.890383 
+z
+" clip-path="url(#pf1eb0159e8)" style="fill: #2c3541; stroke: #99b6f0; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 470.736 149.890383 
+L 608.544 149.890383 
+Q 613.5552 149.890383 613.5552 144.705247 
+L 613.5552 66.928216 
+Q 613.5552 61.743081 608.544 61.743081 
+L 470.736 61.743081 
+Q 465.7248 61.743081 465.7248 66.928216 
+L 465.7248 144.705247 
+Q 465.7248 149.890383 470.736 149.890383 
+z
+" clip-path="url(#pf1eb0159e8)" style="fill: #2c3541; stroke: #99b6f0; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #eef4ff" transform="translate(72.612422 102.753392)">Super-step 1</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #eef4ff" transform="translate(63.293203 113.555853)">(node: assistant)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #eef4ff" x="101.16" y="179.190781" transform="rotate(-0 101.16 179.190781)">checkpoint saved</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 101.16 149.942918 
+Q 101.16 154.425916 101.16 157.790881 
+" style="fill: none; stroke: #98aecc; stroke-linecap: round"/>
+    <path d="M 103.16 153.790881 
+L 101.16 157.790881 
+L 99.16 153.790881 
+" style="fill: none; stroke: #98aecc; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #eef4ff" transform="translate(291.852422 102.753392)">Super-step 2</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #eef4ff" transform="translate(291.846094 113.555853)">(node: tools)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #eef4ff" x="320.4" y="179.190781" transform="rotate(-0 320.4 179.190781)">checkpoint saved</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 320.4 149.942918 
+Q 320.4 154.425916 320.4 157.790881 
+" style="fill: none; stroke: #98aecc; stroke-linecap: round"/>
+    <path d="M 322.4 153.790881 
+L 320.4 157.790881 
+L 318.4 153.790881 
+" style="fill: none; stroke: #98aecc; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #eef4ff" transform="translate(511.092422 102.753392)">Super-step 3</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #eef4ff" transform="translate(501.773203 113.555853)">(node: assistant)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #eef4ff" x="539.64" y="179.190781" transform="rotate(-0 539.64 179.190781)">checkpoint saved</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 539.64 149.942918 
+Q 539.64 154.425916 539.64 157.790881 
+" style="fill: none; stroke: #98aecc; stroke-linecap: round"/>
+    <path d="M 541.64 153.790881 
+L 539.64 157.790881 
+L 537.64 153.790881 
+" style="fill: none; stroke: #98aecc; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 172.066997 105.816732 
+Q 210.780394 105.816732 247.816741 105.816732 
+" style="fill: none; stroke: #98aecc; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 243.816741 103.816732 
+L 247.816741 105.816732 
+L 243.816741 107.816732 
+" style="fill: none; stroke: #98aecc; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 391.306997 105.816732 
+Q 430.020394 105.816732 467.056741 105.816732 
+" style="fill: none; stroke: #98aecc; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 463.056741 103.816732 
+L 467.056741 105.816732 
+L 463.056741 107.816732 
+" style="fill: none; stroke: #98aecc; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #eef4ff" x="320.4" y="15.558281" transform="rotate(-0 320.4 15.558281)">Each super-step produces one checkpoint in the thread</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf1eb0159e8">
+   <rect x="7.2" y="21.558281" width="626.4" height="194.442578"/>
+  </clipPath>
+ </defs>
+</svg>
