@@ -5,7 +5,10 @@ function structuredStudyLink(topic, mode, card) {
 }
 
 function structuredStudyHome(topic) {
-  const [guide, interview] = aiSourceIndex[topic.id];
+  const sources = aiSourceIndex[topic.id];
+  const guide = sources.find(source => source.mode === 'guide');
+  const interview = sources.find(source => source.mode === 'interview');
+  if (!interview) return structuredStudyCollection(topic, guide, true);
   return `${heading(plainText(topic.title), plainText(topic.summary))}
     <div class="topic-grid revision-grid structured-study-library">
       <article class="topic-card tone-${topic.tone}">
@@ -62,12 +65,12 @@ function structuredStudyEntries(topic, source, query = '') {
   </section>`).join('');
 }
 
-function structuredStudyCollection(topic, source) {
+function structuredStudyCollection(topic, source, home = false) {
   const interview = source.mode === 'interview';
   const title = plainText(topic.nav) + (interview ? ' interview questions' : ' study topics');
   const description = interview
     ? `${source.count} ${source.practice ? 'practice ' : ''}questions with answers.` : `${source.count} topic cards.`;
-  return `${heading(title, description, `<a class="back" href="#${topic.id}">← ${plainText(topic.nav)}</a>`)}
+  return `${heading(title, description, home ? '' : `<a class="back" href="#${topic.id}">← ${plainText(topic.nav)}</a>`)}
     <label class="field backend-search">
       <span aria-hidden="true">⌕</span>
       <input type="search" data-structured-study-search="${source.mode}" data-study-topic="${topic.id}" aria-label="Search ${title}" placeholder="Search ${interview ? 'interview questions' : 'study topics'}…" aria-controls="structured-study-results">
@@ -108,7 +111,8 @@ function structuredStudyBody(card, source) {
     if (kind === 'markdown') return aiNoteMarkdown(value);
     if (kind === 'code') return aiNoteCode(value);
     if (kind === 'output-chart' && /^[a-f0-9]{24}\.(?:svg|webp)$/.test(value)) {
-      return `<figure class="backend-example rag-chart"><figcaption class="backend-example-top"><span>Output</span><a class="text-link" href="rag-outputs/${value}" target="_blank" rel="noopener">Enlarge ↗</a></figcaption><div class="rag-chart-stage"><img src="rag-outputs/${value}" alt="Diagram produced by the preceding code example" loading="lazy"></div></figure>`;
+      const directory = source.id === 'agentic-ai-guide' ? 'agentic-outputs' : 'rag-outputs';
+      return `<figure class="backend-example rag-chart"><figcaption class="backend-example-top"><span>Output</span><a class="text-link" href="${directory}/${value}" target="_blank" rel="noopener">Enlarge ↗</a></figcaption><div class="rag-chart-stage"><img src="${directory}/${value}" alt="Diagram produced by the preceding code example" loading="lazy"></div></figure>`;
     }
     if (kind === 'output-status') return `<p class="rag-output-status">${plainText(value)}</p>`;
     if (kind === 'output-format' || kind === 'output-example') return `<div class="backend-example"><div class="backend-example-top"><span class="backend-code-language">${kind === 'output-example' ? 'Example output from the notes' : 'Output format · varies by run'}</span></div><pre class="backend-code" tabindex="0">${plainText(value)}</pre></div>`;
@@ -194,7 +198,7 @@ function structuredStudyCard(topic, source, index) {
 
 function structuredStudyView(topic, area, position) {
   if (!area) return structuredStudyHome(topic);
-  const source = aiSourceIndex[topic.id].find(entry => entry.mode === area || 'notes-' + entry.id === area);
+  const source = aiSourceIndex[topic.id].find(entry => entry.mode && (entry.mode === area || 'notes-' + entry.id === area));
   if (!source) return null;
   if (area.startsWith('notes-')) {
     const page = Number(position) || 1;

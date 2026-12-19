@@ -126,6 +126,903 @@ const aiSourceIndex = {
   ],
   "agentic-ai": [
     {
+      "id": "agentic-ai-guide",
+      "title": "Agentic AI",
+      "source": "Agentic AI notebooks",
+      "mode": "guide",
+      "unit": "Topic",
+      "count": 253,
+      "cards": [
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Chapter 1: Getting Started — LangChain, LangSmith & OpenAI Setup"
+        },
+        {
+          "title": "Chapter 2: Core Components of LangChain — Anatomy of a RAG Application"
+        },
+        {
+          "title": "Chapter 3: Data Ingestion in Practice — Document Loaders"
+        },
+        {
+          "title": "Chapter 4: Data Transformation — Text Splitting Techniques"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Chapter 1: Embeddings with OpenAI"
+        },
+        {
+          "title": "Chapter 2: Open-Source Embeddings with Ollama"
+        },
+        {
+          "title": "Chapter 3: Open-Source Embeddings with Hugging Face"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Chapter 1: FAISS (Facebook AI Similarity Search)"
+        },
+        {
+          "title": "Chapter 2: ChromaDB"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Learning Objectives"
+        },
+        {
+          "title": "1. Recap: Loading Environment Variables"
+        },
+        {
+          "title": "2. Installing the Required Libraries"
+        },
+        {
+          "title": "3. Creating the LLM Object with ChatOpenAI"
+        },
+        {
+          "title": "4. Choosing a Model"
+        },
+        {
+          "title": "5. Invoking the LLM Directly"
+        },
+        {
+          "title": "6. Understanding the AIMessage Response Object"
+        },
+        {
+          "title": "7. LangSmith: Tracing and Observability"
+        },
+        {
+          "title": "8. ChatPromptTemplate: Giving the LLM a Role"
+        },
+        {
+          "title": "9. Building a Chain with the Pipe Operator"
+        },
+        {
+          "title": "10. Output Parsers: StrOutputParser"
+        },
+        {
+          "title": "11. Putting It All Together"
+        },
+        {
+          "title": "12. Chapter Summary — Key Takeaways"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Learning Objectives"
+        },
+        {
+          "title": "1. The Big Picture: What Are We Building?"
+        },
+        {
+          "title": "2. Quick Recap: Loading Keys"
+        },
+        {
+          "title": "3. Step 1 — Loading Data from a Website"
+        },
+        {
+          "title": "4. Understanding the Document Object"
+        },
+        {
+          "title": "5. Step 2 — Why We Split Text into Chunks"
+        },
+        {
+          "title": "6. Step 3 — Converting Text into Vector Embeddings"
+        },
+        {
+          "title": "7. The Math Behind Semantic Search: Cosine Similarity"
+        },
+        {
+          "title": "8. Step 4 — Storing Vectors in a Vector Store"
+        },
+        {
+          "title": "9. Putting It All Together"
+        },
+        {
+          "title": "10. Chapter Summary — Key Takeaways"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Learning Objectives"
+        },
+        {
+          "title": "1. Step 1 — Querying the Vector Store with Similarity Search"
+        },
+        {
+          "title": "2. Step 2 — The Document Chain (create_stuff_document_chain)"
+        },
+        {
+          "title": "3. Testing the Document Chain in Isolation"
+        },
+        {
+          "title": "4. Step 3 — The Retriever"
+        },
+        {
+          "title": "5. Step 4 — The Retrieval Chain (create_retrieval_chain)"
+        },
+        {
+          "title": "6. Invoking the Retrieval Chain"
+        },
+        {
+          "title": "7. Visualizing the Full Retrieval + Generation Flow"
+        },
+        {
+          "title": "8. End-to-End Recap: The Complete RAG Application"
+        },
+        {
+          "title": "9. Chapter Summary — Key Takeaways"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Learning Objectives"
+        },
+        {
+          "title": "1. What Is Ollama, and Why Use It?"
+        },
+        {
+          "title": "2. Installing Ollama"
+        },
+        {
+          "title": "3. Downloading and Running a Model from the Command Line"
+        },
+        {
+          "title": "4. Popular Open-Source Models Supported by Ollama"
+        },
+        {
+          "title": "5. Building a Generative AI App with Ollama + Streamlit"
+        },
+        {
+          "title": "6. Defining the Prompt Template"
+        },
+        {
+          "title": "7. Building the Streamlit UI"
+        },
+        {
+          "title": "8. Creating the Local LLM with Ollama"
+        },
+        {
+          "title": "9. Output Parser and Chain"
+        },
+        {
+          "title": "10. Running the Streamlit App"
+        },
+        {
+          "title": "11. Full app.py, End to End"
+        },
+        {
+          "title": "12. Visualizing the Flow"
+        },
+        {
+          "title": "13. Chapter Summary — Key Takeaways"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Learning Objectives"
+        },
+        {
+          "title": "1. Recap: Where This Fits in the LangChain Pipeline"
+        },
+        {
+          "title": "2. What Is LCEL?"
+        },
+        {
+          "title": "3. Choosing an LLM Provider: Paid vs. Open-Source"
+        },
+        {
+          "title": "4. Understanding Groq and the LPU"
+        },
+        {
+          "title": "5. Setting Up API Keys and Environment Variables"
+        },
+        {
+          "title": "6. Installing the Required Libraries"
+        },
+        {
+          "title": "7. Initializing the Chat Model"
+        },
+        {
+          "title": "8. Messages: SystemMessage and HumanMessage"
+        },
+        {
+          "title": "9. Reading the Model's Response and Its Metadata"
+        },
+        {
+          "title": "10. Output Parsers: Extracting Clean Text"
+        },
+        {
+          "title": "11. Chaining with LCEL: model | parser"
+        },
+        {
+          "title": "12. Prompt Templates: Reusable, Parameterized Prompts"
+        },
+        {
+          "title": "13. The Full Pipeline: prompt | model | parser"
+        },
+        {
+          "title": "14. Summary — Key Components at a Glance"
+        },
+        {
+          "title": "15. What Comes Next"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Learning Objectives"
+        },
+        {
+          "title": "1. Recap: The Chain Being Deployed"
+        },
+        {
+          "title": "2. What Is LangServe?"
+        },
+        {
+          "title": "3. Installing the Required Libraries"
+        },
+        {
+          "title": "4. A Quick Note: FastAPI vs. Flask"
+        },
+        {
+          "title": "5. Building the Server: serve.py"
+        },
+        {
+          "title": "6. The App Definition"
+        },
+        {
+          "title": "7. add_routes(): Turning a Chain into an API"
+        },
+        {
+          "title": "8. Running the Server"
+        },
+        {
+          "title": "9. Auto-Generated Endpoints"
+        },
+        {
+          "title": "10. Testing the API — Swagger UI"
+        },
+        {
+          "title": "11. Testing the API — Postman"
+        },
+        {
+          "title": "12. Building a Client: Streamlit + requests"
+        },
+        {
+          "title": "13. End-to-End Architecture"
+        },
+        {
+          "title": "14. Summary — Key Components at a Glance"
+        },
+        {
+          "title": "15. What Comes Next"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Learning Objectives"
+        },
+        {
+          "title": "1. Recap: From a Single Call to a Conversation"
+        },
+        {
+          "title": "2. Baseline: A Model With No Memory"
+        },
+        {
+          "title": "3. Message History: Making the Model Stateful"
+        },
+        {
+          "title": "4. Prompt Templates + Message History"
+        },
+        {
+          "title": "5. Managing Conversation History: Trimming"
+        },
+        {
+          "title": "6. Summary — Chatbot Components at a Glance"
+        },
+        {
+          "title": "7. What Is a Document in LangChain?"
+        },
+        {
+          "title": "8. Vector Stores: Storing Embeddings"
+        },
+        {
+          "title": "9. Querying a Vector Store: Similarity Search"
+        },
+        {
+          "title": "10. From Vector Store to Retriever"
+        },
+        {
+          "title": "11. Building a Simple RAG Chain"
+        },
+        {
+          "title": "12. Summary — Vector Store & Retriever Components at a Glance"
+        },
+        {
+          "title": "13. What Comes Next"
+        },
+        {
+          "title": "Learning Objectives"
+        },
+        {
+          "title": "1. Quick Recap: Where We Left Off"
+        },
+        {
+          "title": "2. What Is LangGraph Studio?"
+        },
+        {
+          "title": "3. Project Setup"
+        },
+        {
+          "title": "4. Defining State and the Model"
+        },
+        {
+          "title": "5. Workflow 1 — A Minimal Single-Node Chatbot"
+        },
+        {
+          "title": "6. The langgraph.json Config File"
+        },
+        {
+          "title": "7. Running LangGraph Studio Locally"
+        },
+        {
+          "title": "8. Debugging Inside the Studio UI"
+        },
+        {
+          "title": "9. Workflow 2 — A Tool-Calling (ReAct-Style) Agent"
+        },
+        {
+          "title": "10. Comparing the Two Workflows"
+        },
+        {
+          "title": "11. Interrupts (Preview)"
+        },
+        {
+          "title": "12. Key Takeaways"
+        },
+        {
+          "title": "Learning Objectives"
+        },
+        {
+          "title": "1. What Is Prompt Chaining?"
+        },
+        {
+          "title": "2. The Generic Pattern"
+        },
+        {
+          "title": "3. How Prompt Chaining Works with LangGraph (General Recipe)"
+        },
+        {
+          "title": "4. Real-World Use Case: Story Generation"
+        },
+        {
+          "title": "5. Step 1 — Load the LLM"
+        },
+        {
+          "title": "6. Step 2 — Define State and Nodes"
+        },
+        {
+          "title": "7. Step 3 — Build the Graph"
+        },
+        {
+          "title": "8. Step 4 — Run the Graph"
+        },
+        {
+          "title": "9. Benefits of Prompt Chaining with LangGraph"
+        },
+        {
+          "title": "10. Key Takeaways"
+        },
+        {
+          "title": "Learning Objectives"
+        },
+        {
+          "title": "1. What Is Parallelization?"
+        },
+        {
+          "title": "2. The Generic Pattern (Fan-out / Fan-in)"
+        },
+        {
+          "title": "3. Real-World Use Case: Story-Element Generation"
+        },
+        {
+          "title": "4. Step 1 — Load the LLM"
+        },
+        {
+          "title": "5. Step 2 — Define State"
+        },
+        {
+          "title": "6. Step 3 — Define the Nodes"
+        },
+        {
+          "title": "7. Step 4 — Build the Graph"
+        },
+        {
+          "title": "8. Step 5 — Run the Graph"
+        },
+        {
+          "title": "9. Key Benefits"
+        },
+        {
+          "title": "10. Key Takeaways"
+        },
+        {
+          "title": "Learning Objectives"
+        },
+        {
+          "title": "1. What Is Routing?"
+        },
+        {
+          "title": "2. The Generic Pattern"
+        },
+        {
+          "title": "3. Real-World Use Case: Story / Joke / Poem Router"
+        },
+        {
+          "title": "4. Step 1 — Load the LLM"
+        },
+        {
+          "title": "5. Step 2 — Force a Structured Decision with Pydantic"
+        },
+        {
+          "title": "6. Step 3 — Define State"
+        },
+        {
+          "title": "7. Step 4 — Define the Nodes"
+        },
+        {
+          "title": "8. Step 5 — The Condition Function"
+        },
+        {
+          "title": "9. Step 6 — Build the Graph"
+        },
+        {
+          "title": "10. Step 7 — Run the Graph"
+        },
+        {
+          "title": "11. Routing vs. Parallelization vs. Prompt Chaining"
+        },
+        {
+          "title": "12. Key Takeaways"
+        },
+        {
+          "title": "Learning Objectives"
+        },
+        {
+          "title": "1. What Is the Orchestrator-Worker Workflow?"
+        },
+        {
+          "title": "2. The Generic Pattern"
+        },
+        {
+          "title": "3. Real-World Use Case: Dynamic Report Generation"
+        },
+        {
+          "title": "4. Step 1 — Load the LLM"
+        },
+        {
+          "title": "5. Step 2 — Structured Output for the Plan"
+        },
+        {
+          "title": "6. Creating Workers Dynamically — the Send API"
+        },
+        {
+          "title": "7. Step 3 — Define the Nodes"
+        },
+        {
+          "title": "8. Step 4 — Build the Graph"
+        },
+        {
+          "title": "9. Step 5 — Run the Graph"
+        },
+        {
+          "title": "10. Comparing All Four Workflows So Far"
+        },
+        {
+          "title": "11. Key Takeaways"
+        },
+        {
+          "title": "Learning Objectives"
+        },
+        {
+          "title": "1. What Is the Evaluator-Optimizer Workflow?"
+        },
+        {
+          "title": "2. The Generic Pattern"
+        },
+        {
+          "title": "3. Real-World Use Case: Joke Generation with Feedback"
+        },
+        {
+          "title": "4. Step 1 — Load the LLM and Define State"
+        },
+        {
+          "title": "5. Step 2 — Structured Output for Evaluation"
+        },
+        {
+          "title": "6. Step 3 — Define the Nodes"
+        },
+        {
+          "title": "7. Step 4 — Build the Graph"
+        },
+        {
+          "title": "8. Step 5 — Run the Graph"
+        },
+        {
+          "title": "9. Comparing All Five Workflows So Far"
+        },
+        {
+          "title": "10. Key Takeaways"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Learning Objectives"
+        },
+        {
+          "title": "1. What Is Human-in-the-Loop?"
+        },
+        {
+          "title": "2. Why Do We Need HITL?"
+        },
+        {
+          "title": "3. Core Concepts You Need First"
+        },
+        {
+          "title": "4. Setting Up the Environment and LLM"
+        },
+        {
+          "title": "5. Creating Custom Tools and Binding Them to the LLM"
+        },
+        {
+          "title": "6. Building the First HITL Graph — Approval Before the Assistant"
+        },
+        {
+          "title": "7. Running the Graph and Observing the Interrupt"
+        },
+        {
+          "title": "8. Inspecting State — get_state() and get_state_history()"
+        },
+        {
+          "title": "9. Continuing Execution (Approve Without Changes)"
+        },
+        {
+          "title": "10. Editing Human Feedback Mid-Execution — update_state()"
+        },
+        {
+          "title": "11. Making the Graph Wait for Live User Input"
+        },
+        {
+          "title": "12. Comparing the Three HITL Patterns"
+        },
+        {
+          "title": "13. Key Takeaways"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Learning Objectives"
+        },
+        {
+          "title": "Chapter 1: Why Modular, End-to-End Projects?"
+        },
+        {
+          "title": "Chapter 2: Environment and Project Setup"
+        },
+        {
+          "title": "Chapter 3: The Three-Layer Architecture"
+        },
+        {
+          "title": "Chapter 4: Modular Folder Structure"
+        },
+        {
+          "title": "Chapter 5: Configuration Management (ConfigParser)"
+        },
+        {
+          "title": "Chapter 6: Building the Streamlit Frontend (LoadStreamlitUI)"
+        },
+        {
+          "title": "Chapter 7: LLM Integration Layer (GroqLLM)"
+        },
+        {
+          "title": "Chapter 8: State Management in LangGraph"
+        },
+        {
+          "title": "Chapter 9: Building the Graph (GraphBuilder)"
+        },
+        {
+          "title": "Chapter 10: Node Implementation (BasicChatbotNode)"
+        },
+        {
+          "title": "Chapter 11: Orchestration — Wiring Everything Together in main.py"
+        },
+        {
+          "title": "Chapter 12: Displaying Results (DisplayResultStreamlit)"
+        },
+        {
+          "title": "Chapter 13: Running the App End-to-End"
+        },
+        {
+          "title": "Chapter 14: Summary & What's Next"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Learning Objectives"
+        },
+        {
+          "title": "Chapter 1: From \"Basic Chatbot\" to \"Chatbot With Tools\""
+        },
+        {
+          "title": "Chapter 2: Architecture of the Tool-Calling Graph"
+        },
+        {
+          "title": "Chapter 3: Defining the Tool — search_tool.py"
+        },
+        {
+          "title": "Chapter 4: Extending GraphBuilder — Adding the Conditional Graph"
+        },
+        {
+          "title": "Chapter 5: The Chatbot Node — Binding Tools to the LLM"
+        },
+        {
+          "title": "Chapter 6: Shared State — state.py"
+        },
+        {
+          "title": "Chapter 7: Streamlit Front End — Making the New Use Case Selectable"
+        },
+        {
+          "title": "Chapter 8: Rendering the Conversation — display_result.py"
+        },
+        {
+          "title": "Chapter 9: End-to-End Walkthrough"
+        },
+        {
+          "title": "Chapter 10: Summary Cheat-Sheet"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Learning Objectives"
+        },
+        {
+          "title": "1. Where This Project Fits In"
+        },
+        {
+          "title": "2. Core LangGraph Concepts Used Here"
+        },
+        {
+          "title": "3. Designing the Graph — graph_builder.py"
+        },
+        {
+          "title": "4. Node Implementation — the AINewsNode class"
+        },
+        {
+          "title": "5. Wiring the Streamlit Front End"
+        },
+        {
+          "title": "6. Debugging Log — Real Errors Hit While Building This"
+        },
+        {
+          "title": "7. Key Takeaways"
+        },
+        {
+          "title": "Overview"
+        },
+        {
+          "title": "Chapter 1 — What Claude Code Actually Is"
+        },
+        {
+          "title": "Chapter 2 — Installation & Setup"
+        },
+        {
+          "title": "Chapter 3 — Slash Commands, Models, Cost & Context"
+        },
+        {
+          "title": "Chapter 4 — Permission Modes"
+        },
+        {
+          "title": "Chapter 5 — The .claude Directory"
+        },
+        {
+          "title": "Chapter 6 — CLAUDE.md: The Project Brain"
+        },
+        {
+          "title": "Chapter 7 — Context Management (\"Context Rot\")"
+        },
+        {
+          "title": "Chapter 8 — Skills"
+        },
+        {
+          "title": "Chapter 9 — Hooks"
+        },
+        {
+          "title": "Chapter 10 — MCP (Model Context Protocol)"
+        },
+        {
+          "title": "Chapter 11 — Sub-Agents"
+        },
+        {
+          "title": "Chapter 12 — Agent Teams (Experimental)"
+        },
+        {
+          "title": "Chapter 13 — Plugins & Marketplaces"
+        },
+        {
+          "title": "Chapter 14 — Scheduling & Automation"
+        },
+        {
+          "title": "Chapter 15 — Capstone Project: \"Daily Pulse\" (Architecture Summary)"
+        },
+        {
+          "title": "Appendix — Quick-Reference Cheat Sheet"
+        }
+      ],
+      "groups": [
+        {
+          "title": "LangChain with OpenAI — Foundations & Core Components",
+          "scope": "",
+          "start": 0,
+          "count": 5
+        },
+        {
+          "title": "Embedding Techniques in LangChain — OpenAI, Ollama & Hugging Face",
+          "scope": "",
+          "start": 5,
+          "count": 4
+        },
+        {
+          "title": "Vector Store Databases in LangChain — FAISS & Chroma",
+          "scope": "",
+          "start": 9,
+          "count": 3
+        },
+        {
+          "title": "LangChain Fundamentals — Environment Setup, Prompt Templates, Chains & Output Parsers",
+          "scope": "",
+          "start": 12,
+          "count": 14
+        },
+        {
+          "title": "Building a Simple RAG Data Ingestion Pipeline with LangChain",
+          "scope": "",
+          "start": 26,
+          "count": 12
+        },
+        {
+          "title": "Retrieval Chains: Querying, Document Chains & End-to-End RAG",
+          "scope": "",
+          "start": 38,
+          "count": 11
+        },
+        {
+          "title": "Open-Source LLMs Locally with Ollama + LangChain + Streamlit",
+          "scope": "",
+          "start": 49,
+          "count": 15
+        },
+        {
+          "title": "Building a Simple LLM Application with LangChain Expression Language (LCEL)",
+          "scope": "",
+          "start": 64,
+          "count": 17
+        },
+        {
+          "title": "Deploying LCEL Chains as REST APIs with LangServe",
+          "scope": "",
+          "start": 81,
+          "count": 17
+        },
+        {
+          "title": "Building Chatbots with LangChain: Message History, Prompt Templates, Trimming, and Vector Store Retrievers",
+          "scope": "",
+          "start": 98,
+          "count": 15
+        },
+        {
+          "title": "LangGraph Studio: Debugging Complex Workflows",
+          "scope": "",
+          "start": 113,
+          "count": 13
+        },
+        {
+          "title": "LangGraph Workflows: Prompt Chaining",
+          "scope": "",
+          "start": 126,
+          "count": 11
+        },
+        {
+          "title": "LangGraph Workflows: Parallelization",
+          "scope": "",
+          "start": 137,
+          "count": 11
+        },
+        {
+          "title": "LangGraph Workflows: Routing",
+          "scope": "",
+          "start": 148,
+          "count": 13
+        },
+        {
+          "title": "LangGraph Workflows: Orchestrator-Worker",
+          "scope": "",
+          "start": 161,
+          "count": 12
+        },
+        {
+          "title": "LangGraph Workflows: Evaluator-Optimizer",
+          "scope": "",
+          "start": 173,
+          "count": 11
+        },
+        {
+          "title": "Human-in-the-Loop (HITL) in LangGraph",
+          "scope": "",
+          "start": 184,
+          "count": 15
+        },
+        {
+          "title": "Building an End-to-End Agentic AI Chatbot with LangGraph",
+          "scope": "",
+          "start": 199,
+          "count": 16
+        },
+        {
+          "title": "Chatbot With Tools (Web Search) — LangGraph Agentic AI Project",
+          "scope": "",
+          "start": 215,
+          "count": 12
+        },
+        {
+          "title": "AI News Summarizer — Agentic AI with LangGraph",
+          "scope": "",
+          "start": 227,
+          "count": 9
+        },
+        {
+          "title": "Claude Code — Complete Expert Notes",
+          "scope": "",
+          "start": 236,
+          "count": 17
+        }
+      ]
+    },
+    {
       "id": "agentic-ai-1",
       "title": "LangChain with OpenAI — Foundations & Core Components",
       "source": "1.LangChain Foundations Notes",

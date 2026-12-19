@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 390" role="img" aria-label="Evolution of the three LangGraph projects" style="background:#192338"><title>Evolution of the three LangGraph projects</title><defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a7bbdf"/></marker></defs><style>text{font-family:Inter,Avenir,system-ui,sans-serif;fill:#f0f4ff}</style>
+<text x="130" y="32" text-anchor="middle" font-size="17">Basic chatbot</text>
+<rect x="58.0" y="56" width="144" height="42" rx="9" fill="#21314a" stroke="#82efce"/><text x="130" y="82.0" text-anchor="middle" font-size="15">START</text>
+<path d="M130 98v33" stroke="#a7bbdf" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+<text x="402" y="32" text-anchor="middle" font-size="17">Chatbot + web search</text>
+<rect x="330.0" y="56" width="144" height="42" rx="9" fill="#21314a" stroke="#82efce"/><text x="402" y="82.0" text-anchor="middle" font-size="15">START</text>
+<path d="M402 98v33" stroke="#a7bbdf" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+<text x="684" y="32" text-anchor="middle" font-size="17">AI news summarizer</text>
+<rect x="612.0" y="56" width="144" height="42" rx="9" fill="#21314a" stroke="#82efce"/><text x="684" y="82.0" text-anchor="middle" font-size="15">START</text>
+<path d="M684 98v33" stroke="#a7bbdf" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+<rect x="58.0" y="132" width="144" height="42" rx="9" fill="#21314a" stroke="#8fbaff"/><text x="130" y="158.0" text-anchor="middle" font-size="15">chatbot (LLM)</text>
+<path d="M130 174v139" stroke="#a7bbdf" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+<rect x="58.0" y="314" width="144" height="42" rx="9" fill="#21314a" stroke="#82efce"/><text x="130" y="340.0" text-anchor="middle" font-size="15">END</text>
+<rect x="330.0" y="132" width="144" height="42" rx="9" fill="#21314a" stroke="#8fbaff"/><text x="402" y="158.0" text-anchor="middle" font-size="15">chatbot (LLM)</text>
+<path d="M382 174v139" stroke="#a7bbdf" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+<rect x="330.0" y="314" width="144" height="42" rx="9" fill="#21314a" stroke="#82efce"/><text x="402" y="340.0" text-anchor="middle" font-size="15">END</text>
+<rect x="414.0" y="216" width="144" height="42" rx="9" fill="#21314a" stroke="#b7a8ff"/><text x="486" y="242.0" text-anchor="middle" font-size="15">tools (Tavily)</text>
+<path d="M428 174Q430 200 475 214" stroke="#a7bbdf" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+<path d="M510 216Q510 185 464 168" stroke="#a7bbdf" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+<text x="486" y="200" text-anchor="middle" font-size="12">tool condition</text>
+<rect x="612.0" y="132" width="144" height="42" rx="9" fill="#21314a" stroke="#8fbaff"/><text x="684" y="158.0" text-anchor="middle" font-size="15">fetch_news</text>
+<path d="M684 174v18" stroke="#a7bbdf" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+<rect x="612.0" y="193" width="144" height="42" rx="9" fill="#21314a" stroke="#8fbaff"/><text x="684" y="219.0" text-anchor="middle" font-size="15">summarize_news</text>
+<path d="M684 235v18" stroke="#a7bbdf" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+<rect x="612.0" y="254" width="144" height="42" rx="9" fill="#21314a" stroke="#8fbaff"/><text x="684" y="280.0" text-anchor="middle" font-size="15">save_result</text>
+<path d="M684 296v18" stroke="#a7bbdf" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+<rect x="612.0" y="315" width="144" height="42" rx="9" fill="#21314a" stroke="#82efce"/><text x="684" y="341.0" text-anchor="middle" font-size="15">END</text>
+</svg>

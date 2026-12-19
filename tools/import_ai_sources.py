@@ -235,6 +235,17 @@ def restore_rag_notebooks(sections, directory, mode):
         build_notebook_cards(sections, notebooks, markdown, redact, ROOT / "rag-outputs", mode == "interview")
 
 
+def write_agentic_guide(directory, output):
+    from agentic_study import build_agentic_guide
+    cards, groups = build_agentic_guide(directory, ROOT / "agentic-outputs", markdown, redact)
+    identifier = "agentic-ai-guide"
+    filename = output / (identifier + ".js")
+    filename.write_text(f"aiSourceContent.set({json.dumps(identifier)}, {json.dumps(cards, ensure_ascii=False)});\n")
+    return {"id": identifier, "title": "Agentic AI", "source": "Agentic AI notebooks", "mode": "guide",
+            "unit": "Topic", "count": len(cards), "cards": [{"title": card["title"]} for card in cards],
+            "groups": groups}, filename
+
+
 def main(input_root):
     output = ROOT / "ai-notes"
     output.mkdir(exist_ok=True)
@@ -311,6 +322,10 @@ def main(input_root):
                     encoding="utf-8",
                 )
                 written.add(filename)
+        if topic == "agentic-ai":
+            guide, filename = write_agentic_guide(directory, output)
+            docs.insert(0, guide)
+            written.add(filename)
         print(f"{folder}: {len(docs)} documents, {sum(item['count'] for item in docs)} sections/pages")
     for stale in output.glob("*.js"):
         if stale not in written:
