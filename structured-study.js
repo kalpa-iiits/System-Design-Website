@@ -75,8 +75,34 @@ function structuredStudyCollection(topic, source) {
     <div id="structured-study-results">${structuredStudyEntries(topic, source)}</div>`;
 }
 
-function structuredStudyBody(card) {
-  const body = card.blocks.map(([kind, value]) => {
+function mcpReadingBlocks(blocks) {
+  // The walkthrough already provides the figure title and clickable component names.
+  const caption = /^Figure \d+(?:\.\d+)*:\s*/i;
+  const genericTitle = /^(?:(?:final |system )?architecture|strategy|workflow|complete flow) diagram$/i;
+  function cleanCaption(text) {
+    if (!caption.test(text)) return text;
+    const description = text.replace(caption, '');
+    return /^diagram[.]?$/i.test(description) ? '' : description;
+  }
+  return blocks.flatMap(([kind, value]) => {
+    if (kind === 'verified-image-text') return [];
+    if (kind === 'list' || kind === 'numbered') {
+      const items = value.map(cleanCaption).filter(Boolean);
+      return items.length ? [[kind, items]] : [];
+    }
+    if (kind === 'heading' || kind === 'paragraph') {
+      const text = cleanCaption(value);
+      const title = text.replace(/^\d+(?:\.\d+)+\s+/, '');
+      if (!text || genericTitle.test(title)) return [];
+      return [[kind, kind === 'heading' ? title : text]];
+    }
+    return [[kind, value]];
+  });
+}
+
+function structuredStudyBody(card, source) {
+  const blocks = source.id === 'mcp-1' ? mcpReadingBlocks(card.blocks) : card.blocks;
+  const body = blocks.map(([kind, value]) => {
     if (kind === 'heading') return '<h3 class="backend-section-label">' + backendInline(value) + '</h3>';
     if (kind === 'code-label') return '<p class="structured-code-label">' + plainText(value) + '</p>';
     if (kind === 'code') return aiNoteCode(value);
@@ -122,7 +148,7 @@ function structuredStudyCard(topic, source, index) {
     };
     loadAiSource(source).then(cards => {
       const element = destination();
-      if (element) element.innerHTML = structuredStudyBody(cards[index]);
+      if (element) element.innerHTML = structuredStudyBody(cards[index], source);
     }).catch(() => {
       const element = destination();
       if (element) element.textContent = 'These notes could not be loaded. Reload this page to try again.';
@@ -132,7 +158,7 @@ function structuredStudyCard(topic, source, index) {
     ? `<a class="btn" href="${structuredStudyLink(topic, source.mode, index + offset)}" aria-label="${label}">${arrow}</a>`
     : `<button class="btn" type="button" aria-label="${label}" disabled>${arrow}</button>`;
   const cardBody = `<div class="backend-answer-content structured-card-body" data-structured-card="${key}">
-    ${content ? structuredStudyBody(content[index]) : '<p role="status">Loading notes…</p>'}
+    ${content ? structuredStudyBody(content[index], source) : '<p role="status">Loading notes…</p>'}
   </div>`;
   return `<article class="revision-card ai-study-card tone-${interview ? 'blue' : topic.tone}">
     <header class="revision-header">
