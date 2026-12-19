@@ -2,6 +2,77 @@
 
 // Keep the order stable: reading positions and completed lessons use each card's index.
 {
+  const solidExamples = [
+    ['S · Single Responsibility', 'Separate rules that change for different reasons. Here the pricing team can change how a total is calculated, and the receipt writer can change its wording independently.', `def total_cents(items):
+    return sum(price * quantity for price, quantity in items)
+
+def receipt(total):
+    return f"Amount due: {total} cents"
+
+print(receipt(total_cents([(250, 2), (100, 1)])))`, 'Amount due: 600 cents'],
+    ['O · Open/Closed', 'Let checkout accept a pricing rule. Adding a member discount then requires one new function; the checkout algorithm already knows how to apply it.', `def amount_due(subtotal, pricing_rule):
+    return pricing_rule(subtotal)
+
+def regular(cents):
+    return cents
+
+def member(cents):
+    return cents * 90 // 100
+
+print(amount_due(2000, regular), amount_due(2000, member))`, '2000 1800'],
+    ['L · Liskov Substitution', 'Every implementation must honor the guarantees its callers rely on. For these payment quotes, any nonnegative price is valid and the result must lie between zero and that price. A coupon must still work when its face value exceeds the purchase.', `class FullPrice:
+    def quote(self, cents):
+        return cents
+
+class Coupon(FullPrice):
+    def quote(self, cents):
+        return max(0, cents - 500)
+
+def check_contract(policy):
+    for cents in (0, 300, 1000):
+        assert 0 <= policy.quote(cents) <= cents
+
+for policy in (FullPrice(), Coupon()):
+    check_contract(policy)
+    print(policy.quote(300))`, '300\n0'],
+    ['I · Interface Segregation', 'A receipt screen only needs to look up payment status. A small read interface lets a read-only archive serve that screen without implementing charge or refund operations.', `from typing import Protocol
+
+class StatusReader(Protocol):
+    def status(self, payment_id: str) -> str: ...
+
+class ReceiptArchive:
+    def __init__(self, records):
+        self.records = records
+
+    def status(self, payment_id: str) -> str:
+        return self.records[payment_id]
+
+def receipt_status(reader: StatusReader, payment_id: str):
+    return reader.status(payment_id)
+
+print(receipt_status(ReceiptArchive({"p42": "paid"}), "p42"))`, 'paid'],
+    ['D · Dependency Inversion', 'Checkout defines the authorization contract it needs. Supply a concrete adapter when assembling the application. In a test, a fake can return a decline or an unknown outcome without contacting a provider.', `from typing import Protocol
+
+class PaymentPort(Protocol):
+    def authorize(self, cents: int) -> str: ...
+
+class Checkout:
+    def __init__(self, payments: PaymentPort):
+        self.payments = payments
+
+    def pay(self, cents):
+        return self.payments.authorize(cents)
+
+class FakeGateway:
+    def authorize(self, cents: int) -> str:
+        return "approved" if cents <= 5000 else "declined"
+
+checkout = Checkout(FakeGateway())
+print(checkout.pay(1200), checkout.pay(6000))`, 'approved declined'],
+  ].flatMap(([title, explanation, code, output]) => [
+    ['heading', title], ['paragraph', explanation], ['code', code], ['output', output],
+  ]);
+
   const lessons = [
     ['Modeling objects and behavior', [
       ['From requirements to objects', 'Start with one user action and trace it through the model. Give each rule to the object that has enough information to enforce it.', 'For a library checkout, Book describes a title, Copy identifies a physical item, and Loan records who borrowed that copy. Two copies of the same title can have different due dates.', 'Trace a second checkout of the same copy. Which object or storage constraint rejects it?'],
@@ -10,7 +81,7 @@
       ['Class and sequence diagrams', 'Use a class diagram to show ownership and cardinality. Use a sequence diagram to show which object calls which operation for one scenario. Draw failure paths as well as success.', 'A reservation owns one or more seat holds. During checkout the service asks the reservation to confirm, persists its new state, then schedules a receipt after commit.', 'If persistence fails, can a receipt still be sent? Show the commit boundary in the sequence.'],
     ]],
     ['Interfaces and design patterns', [
-      ['SOLID through a checkout example', 'Separate calculation, persistence, and delivery when they change for different reasons. Keep interfaces small and express them in the language of their callers.', 'Checkout asks a PaymentPort to authorize an amount. A provider adapter translates the request and maps provider errors to approved, declined, or unknown. Tests can supply a fake port.', 'A timeout is an unknown outcome. Does every implementation preserve that distinction?'],
+      ['SOLID through a checkout example', 'Separate calculation, persistence, and delivery when they change for different reasons. Keep interfaces small and express them in the language of their callers.', 'Checkout asks a PaymentPort to authorize an amount. A provider adapter translates the request and maps provider errors to approved, declined, or unknown. Tests can supply a fake port.', 'A timeout is an unknown outcome. Does every implementation preserve that distinction?', solidExamples],
       ['Strategy, Factory and Adapter', 'Strategy selects how an operation works. A factory builds the selected implementation. An adapter translates between incompatible interfaces.', 'For a parcel quote, a rate strategy computes the price. A factory selects the carrier integration. An adapter converts grams to the units expected by that carrier.', 'Add a carrier with a different weight unit. Which existing classes need to change?'],
       ['State machines and legal transitions', 'Name each state, allowed transition, and guard. Make invalid transitions explicit, and decide how repeated commands behave.', 'An order can move from draft to paid to shipped. Canceling a paid order starts a refund. Canceling a shipped order requires a separate return workflow.', 'Enumerate every state for cancel(). Test duplicate cancel and cancel racing with dispatch.'],
       ['Observer, Command and event delivery', 'A command asks one owner to do something. An event records something that already happened. Observers react without becoming owners of the original change.', 'PlaceOrder reserves stock once. OrderPlaced can trigger a receipt and analytics independently. Consumers record processed event IDs so retries do not send duplicate receipts.', 'If one observer fails, should another observer or the order itself be rolled back?'],
@@ -78,8 +149,8 @@
   }
 
   aiSourceIndex.lld = [
-    collection('guide', lessons, ([idea, example, check]) => [
-      ['paragraph',idea], ['heading','Worked example'], ['paragraph',example], ['heading','Check your design'], ['paragraph',check],
+    collection('guide', lessons, ([idea, example, check, examples = []]) => [
+      ['paragraph',idea], ['heading','Worked example'], ['paragraph',example], ...examples, ['heading','Check your design'], ['paragraph',check],
     ]),
     collection('interview', exercises, ([objects, flow, tests]) => [
       ['heading','Classes and responsibilities'], ['paragraph',objects],
