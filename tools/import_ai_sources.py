@@ -18,6 +18,10 @@ TOPICS = {
     "rag": "RAG",
     "mcp": "MCP",
 }
+RAG_SOURCES = (
+    ("RAG_1.pdf", "rag-8", "RAG 1"),
+    ("interview_questions.pdf", "rag-1", "Interview Questions"),
+)
 STUDY_FORMATS = {".ipynb", ".pdf", ".html", ".md", ".txt"}
 CREDENTIALS = (
     re.compile(r"(?<!\w)(?:sk-(?:proj-|ant-)?[A-Za-z0-9_-]{24,}|(?:gsk|gh[pousr]|hf|tvly|lsv2)[_-][A-Za-z0-9_-]{20,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[A-Z0-9]{16}|AIza[0-9A-Za-z_-]{35}|xox[baprs]-[0-9A-Za-z-]{20,}|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{12,})(?!\w)"),
@@ -206,6 +210,16 @@ def source_paths(directory):
         yield path
 
 
+def study_sources(topic, directory):
+    if topic == "rag":
+        # Keep existing source IDs so saved links still open at the same page.
+        return [(directory / filename, doc_id, title) for filename, doc_id, title in RAG_SOURCES]
+    paths = sorted(source_paths(directory), key=lambda path: [
+        (0, int(part)) if part.isdigit() else (1, part.casefold()) for part in re.split(r"(\d+)", str(path))
+    ])
+    return [(path, None, None) for path in paths]
+
+
 def main(input_root):
     output = ROOT / "ai-notes"
     output.mkdir(exist_ok=True)
@@ -214,19 +228,17 @@ def main(input_root):
     for topic, folder in TOPICS.items():
         directory = input_root / folder
         docs = manifest[topic] = []
-        paths = sorted(source_paths(directory), key=lambda path: [
-            (0, int(part)) if part.isdigit() else (1, part.casefold()) for part in re.split(r"(\d+)", str(path))
-        ])
-        if not paths:
+        sources = study_sources(topic, directory)
+        if not sources:
             raise ValueError(f"No study documents found in {directory}")
-        for path in paths:
+        for path, doc_id, title in sources:
             blocks, sections, unit = read_document(path)
             if not sections:
                 continue
-            doc_id = f"{topic}-{len(docs) + 1}"
+            doc_id = doc_id or f"{topic}-{len(docs) + 1}"
             relative = path.relative_to(directory)
             item = {
-                "id": doc_id, "title": title_for(path, relative, blocks),
+                "id": doc_id, "title": title or title_for(path, relative, blocks),
                 "source": str(relative.with_suffix("")).replace("_", " "),
                 "count": len(sections), "unit": unit,
             }
@@ -239,7 +251,7 @@ def main(input_root):
                 encoding="utf-8",
             )
             written.add(filename)
-        image_paths = [
+        image_paths = [] if topic == "rag" else [
             path for path in sorted(directory.rglob("*"))
             if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES
             and not any(part.startswith(".") for part in path.relative_to(directory).parts)

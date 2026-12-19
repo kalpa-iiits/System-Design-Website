@@ -627,55 +627,6 @@ const aiSourceIndex = {
   ],
   "rag": [
     {
-      "id": "rag-1",
-      "title": "interview questions",
-      "source": "interview questions",
-      "count": 124,
-      "unit": "Page"
-    },
-    {
-      "id": "rag-2",
-      "title": "Running Evaluations for a Chatbot with LangSmith (LLM-as-a-Judge)",
-      "source": "old/ipynb/1 final",
-      "count": 17,
-      "unit": "Section"
-    },
-    {
-      "id": "rag-3",
-      "title": "Vector Store vs. Vector Database: What's the Difference?",
-      "source": "old/ipynb/2 final",
-      "count": 10,
-      "unit": "Section"
-    },
-    {
-      "id": "rag-4",
-      "title": "Other Vector Stores: InMemoryVectorStore",
-      "source": "old/ipynb/3 final",
-      "count": 33,
-      "unit": "Section"
-    },
-    {
-      "id": "rag-5",
-      "title": "Introduction to LangGraph",
-      "source": "old/ipynb/4 final",
-      "count": 11,
-      "unit": "Section"
-    },
-    {
-      "id": "rag-6",
-      "title": "Chapter: Agents Deep Dive — The ReAct Architecture",
-      "source": "old/ipynb/5 final",
-      "count": 33,
-      "unit": "Section"
-    },
-    {
-      "id": "rag-7",
-      "title": "AI Engineer Interview Kit — RAG Notes",
-      "source": "old/ipynb/interview questions",
-      "count": 30,
-      "unit": "Section"
-    },
-    {
       "id": "rag-8",
       "title": "RAG 1",
       "source": "RAG 1",
@@ -683,39 +634,11 @@ const aiSourceIndex = {
       "unit": "Page"
     },
     {
-      "id": "rag-9",
-      "title": "Running Evaluations for a Chatbot with LangSmith (LLM-as-a-Judge)",
-      "source": "Updated/1",
-      "count": 19,
-      "unit": "Section"
-    },
-    {
-      "id": "rag-10",
-      "title": "Vector Store vs. Vector Database: What's the Difference?",
-      "source": "Updated/2 final no learning objects summary",
-      "count": 9,
-      "unit": "Section"
-    },
-    {
-      "id": "rag-11",
-      "title": "Other Vector Stores: InMemoryVectorStore",
-      "source": "Updated/3 final no learning objects summary",
-      "count": 31,
-      "unit": "Section"
-    },
-    {
-      "id": "rag-12",
-      "title": "Introduction to LangGraph",
-      "source": "Updated/4 final no learning objects summary",
-      "count": 11,
-      "unit": "Section"
-    },
-    {
-      "id": "rag-13",
-      "title": "Chapter: Agents Deep Dive — The ReAct Architecture",
-      "source": "Updated/5 final no learning objects summary",
-      "count": 33,
-      "unit": "Section"
+      "id": "rag-1",
+      "title": "Interview Questions",
+      "source": "interview questions",
+      "count": 124,
+      "unit": "Page"
     }
   ],
   "mcp": [
