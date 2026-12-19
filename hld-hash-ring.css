@@ -1,0 +1,15 @@
+hld-hash-ring { display:block; margin:1rem 0; }
+.ring-panel { padding:clamp(.7rem,2vw,1.25rem); }
+.ring-controls { display:flex; flex-wrap:wrap; gap:.4rem; }
+.ring-controls [aria-pressed=true], .ring-marker[aria-pressed=true] { outline:2px solid #82ead4; outline-offset:1px; }
+.ring-layout { display:grid; grid-template-columns:minmax(0, 25rem) minmax(12rem, 1fr); gap:1rem; align-items:center; }
+.ring-plot { position:relative; width:100%; aspect-ratio:1; color:#f6f8ff; }
+.ring-plot svg { display:block; width:100%; height:100%; }
+.ring-plot text { fill:currentColor; font-family:inherit; font-size:12px; }
+.ring-owner-A { stroke:#82ead4; }
+.ring-owner-B { stroke:#96b9ff; }
+.ring-owner-C { stroke:#c2a0ff; }
+.ring-marker { position:absolute; transform:translate(-50%,-50%); font:inherit; font-size:clamp(.7rem,1.4vw,.875rem); font-weight:600; color:#f1f5ff; background:#1a2334; border:1px solid #77839c; border-radius:.45rem; padding:.15rem .28rem; cursor:pointer; }
+.ring-key { border-style:dashed; }
+.ring-marker:focus-visible,.ring-controls button:focus-visible { outline:3px solid white; outline-offset:3px; }
+@media (max-width:780px) { .ring-layout { grid-template-columns:1fr; gap:0; } .ring-plot { max-width:24rem; margin:auto; } }

@@ -370,9 +370,73 @@ const hldLessonGroups = [
       followUp: ["How would you summarize your design in one minute?", "Name the user promise, the authoritative state, the busiest path, the most damaging failure, and the first metric that would justify revisiting the design."],
     },
   ]],
+  ['Partitioning, caching and storage internals', [
+    {
+      id: 51, title: 'Consistent hashing, hash rings and virtual nodes', caseTitle: 'Distributed Cache',
+      idea: 'To route a key, map both keys and server tokens into the same numbered space. Treat the highest position as adjacent to zero. Starting at the key, walk clockwise to the first token at or after it. The physical server holding that token owns the key. All clients need the same mapping rules and membership version.',
+      example: 'The diagram uses fixed hash positions from 0 to 99 so you can follow them by eye. A holds tokens 10 and 60; B holds 35 and 85. Each token is a virtual node: one physical machine can own several separate ranges. K18 initially reaches B at 35, while K95 wraps around to A at 10.',
+      tradeoff: 'With hash(key) modulo the server count, changing the divisor can remap keys throughout the cluster. On this ring, adding a token transfers only the interval after its predecessor through the new token. Removing it hands that interval to its successor. More well-distributed virtual nodes generally smooth ownership and can weight larger machines, at the cost of a larger routing map and more ranges to migrate. One popular key still routes to one primary owner.',
+      followUp: ['Does joining the ring automatically transfer data or create replicas?', 'The ring decides placement. A durable store still has to copy the affected ranges, catch up writes, switch the routing version and retire the old owner safely. A cache can refill on misses, but it must protect the origin during that refill. Replication is a separate policy and should choose distinct physical failure domains.'],
+    },
+    {
+      id: 52, title: 'Hot keys, cache stampedes and request coalescing', caseTitle: 'Distributed Cache',
+      idea: 'A hot key is one item that receives disproportionately many requests. A stampede happens when many misses trigger redundant loads. Adding shards spreads different keys, but cannot split a single key’s read traffic by itself.',
+      example: 'A popular product page expires. At 8,000 reads per second and a 100 ms origin fetch, about 800 requests can arrive before the first refresh returns. Coalescing lets one loader fetch the page while the others wait with a deadline or receive an explicitly permitted stale copy.',
+      tradeoff: 'An in-process loader coordinates only that process. With 20 replicas you might still send 20 loads. Staggering expiration across different keys helps synchronized expiry but does little for one viral key. Consider replicated reads or an edge cache; keep authorization and freshness requirements in the cache key and serving policy.',
+      followUp: ['What if the refresh worker dies?', 'Bound the claim lifetime and waiting time. Allow another loader to take over after expiry, prevent an old refresh from overwriting newer data, and cap total origin traffic. Track origin QPS and oldest stale age, not only cache hit rate.'],
+    },
+    {
+      id: 53, title: 'Bloom filters and negative lookups', caseTitle: 'In-Memory Key-Value Store',
+      idea: 'A Bloom filter is a compact membership test. In a correctly maintained insert-only filter, an unset bit proves absence from the represented set. All required bits being set means “possibly present”; a lookup still has to check the real data.',
+      example: 'Imagine eight bits numbered 0–7. Key A sets bits 1 and 4, and B sets 4 and 6. A lookup needing 2 and 6 can skip this file because bit 2 is clear. An absent key needing 1 and 6 gets a false positive and pays for an ordinary file lookup.',
+      tradeoff: 'In an LSM storage engine, a filter per immutable sorted file can save disk reads on misses. More bits per key usually reduce false positives but consume memory. If almost every request finds its key in the first file, the extra filtering work may buy little.',
+      followUp: ['Can deleting A clear bits 1 and 4?', 'Clearing bit 4 would damage B’s membership test. Rebuild the filter when replacing the immutable file, or use a deletion-capable design with the necessary bookkeeping. A stale filter must never be treated as proof that a newly written key is absent from the entire database.'],
+    },
+  ]],
+  ['Pagination, stream time and data recovery', [
+    {
+      id: 54, title: 'Cursor pagination and stable ordering', caseTitle: 'Social Media Feed',
+      idea: 'Define a total order and resume strictly after the final item returned. A cursor carries the boundary values. An offset carries a row count, which can shift as new items arrive.',
+      example: 'Sort newest first by (created_at, id). Page one ends at (10:00, 42). Request rows with an earlier timestamp, or the same timestamp and an ID below 42, in the same descending order. A new 10:01 post cannot shift the cursor. A post at (10:00, 41) is still eligible.',
+      tradeoff: 'A matching composite index supports an efficient seek. Bind the cursor to the active filter and sort definition, and enforce access checks on every page. Mutable ranking scores can move a row across the boundary; use a versioned snapshot if users require a fixed view.',
+      followUp: ['What if the item at the boundary was deleted?', 'A cursor carrying the sort values still defines a comparison. The query does not need to find the deleted row. Treat an expired snapshot or a cursor for a different filter as an explicit restart condition.'],
+    },
+    {
+      id: 55, title: 'Event time, watermarks and late data', caseTitle: 'Ad Click Analytics',
+      idea: 'Event time describes when an action happened; processing time describes when your worker saw it. A watermark is an estimate of event-time progress used to decide when to emit results. It is not proof that every earlier event has arrived.',
+      example: 'Count clicks for [10:00, 10:05). A click generated at 10:04:58 reaches the system at 10:07. It belongs to the earlier window. If that window already emitted 120 and still accepts late updates, deduplicate the click and publish a revised total of 121.',
+      tradeoff: 'Longer allowed lateness improves completeness but keeps state longer. Set the deadline for discarding window state and decide whether later arrivals go to a correction stream or a batch reconciliation. The result consumer must distinguish replacement totals from increments.',
+      followUp: ['If a dashboard receives 120 and then 121, should it add them?', 'No if these are revisions of the same window total. Upsert by window and revision. If the producer instead publishes deltas, deduplicate each delta before applying it. State the contract at both ends.'],
+    },
+    {
+      id: 56, title: 'Change data capture and snapshot-to-stream handoff', caseTitle: 'Search Indexing Pipeline',
+      idea: 'Change data capture (CDC) derives updates from the source database’s committed changes. To bootstrap a new index, combine a consistent snapshot with a log position so no write disappears between copying old rows and applying new events.',
+      example: 'Take a database-supported snapshot aligned with position 100 and retain the following log. The snapshot has item P priced at 10. While copying, P changes to 12 at 101 and is deleted at 102. Load the snapshot, replay both updates in order, and verify P is absent before switching readers.',
+      tradeoff: 'Checkpoint after durable application or make repeats safe by versioning sink writes. Keep enough log history for the slowest snapshot and replay. Switch the index alias only after checking lag, deletes and sampled records. The exact snapshot and log-position protocol depends on the source database.',
+      followUp: ['Why not start capturing changes after the full table scan?', 'The scan could miss a change to a row it has already passed. If instead an older snapshot row is written after a newer stream update, it can resurrect stale data. Coordinate the boundary and preserve ordering or enforce source versions at the sink.'],
+    },
+  ]],
 ];
 
 const hldCalculations = {
+  51: [`from bisect import bisect_left
+
+def owner(position, ring):
+    tokens = sorted(ring)
+    index = bisect_left(tokens, position) % len(tokens)
+    return ring[tokens[index]]
+
+initial = {10: "A", 60: "A", 35: "B", 85: "B"}
+joined = {**initial, 22: "C", 73: "C"}
+after_leave = {token: server for token, server in joined.items() if server != "B"}
+keys = [5, 18, 30, 49, 67, 80, 95]
+
+for event, old, new in [("Join C", initial, joined), ("Leave B", joined, after_leave)]:
+    for key in keys:
+        before, after = owner(key, old), owner(key, new)
+        if before != after:
+            print(f"{event}: K{key} {before} -> {after}")`,
+    'Join C: K18 B -> C\nJoin C: K67 B -> C\nLeave B: K30 B -> A\nLeave B: K80 B -> A'],
   3: [`daily_requests = 8_640_000
 average_qps = daily_requests / 86_400
 peak_qps = average_qps * 20
@@ -413,12 +477,18 @@ print("Minimum workers before headroom:", ceil((arrivals + catch_up) / 40))`,
 };
 
 const hldReferences = {
+  51: ['Apache Cassandra · Consistent hashing and virtual nodes', 'https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html'],
+  53: ['RocksDB · Bloom filters', 'https://github.com/meta/rocksdb/wiki/RocksDB-Bloom-Filter'],
+  55: ['Apache Beam · Watermarks and late data', 'https://beam.apache.org/documentation/programming-guide/#watermarks-and-late-data'],
+  56: ['Debezium · PostgreSQL snapshots and streaming', 'https://debezium.io/documentation/reference/stable/connectors/postgresql.html'],
   2: ['Google SRE · Service level objectives', 'https://sre.google/sre-book/service-level-objectives/'],
   16: ['Azure Architecture Center · Cache-aside', 'https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside'],
   19: ['PostgreSQL · Transaction isolation', 'https://www.postgresql.org/docs/current/transaction-iso.html'],
   41: ['AWS Builders’ Library · Timeouts, retries and backoff', 'https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/'],
   48: ['OWASP · Authorization', 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html'],
 };
+
+const hldDeepDives = {5:[54], 16:[52], 18:[51], 20:[53], 31:[55,56], 34:[56]};
 
 function buildHldStudySource() {
   const cards = [];
@@ -430,6 +500,7 @@ function buildHldStudySource() {
       const reference = hldReferences[lesson.id];
       cards.push({title:lesson.title, blocks:[
         ['paragraph',lesson.idea], ['heading','Worked example'], ['paragraph',lesson.example],
+        ...(lesson.id === 51 ? [['hash-ring']] : []),
         ...(calculation ? [['code',calculation[0]], ['output',calculation[1]]] : []),
         ['heading','Design trade-off'], ['paragraph',lesson.tradeoff],
         ['heading',caseStudy.title + ' architecture'], ['hld-walkthrough',caseStudy.id],
@@ -441,6 +512,10 @@ function buildHldStudySource() {
     }
     return {title,start,count:lessons.length};
   });
+  for (const [intro, deeper] of Object.entries(hldDeepDives)) {
+    cards[intro - 1].blocks.push(['heading','Explore in depth'], ['study-links',
+      deeper.map(id => ({title:cards[id - 1].title, href:'#topics/guide/' + id}))]);
+  }
   aiSourceContent.set('hld-guide', cards);
   return {id:'hld-guide', mode:'guide', title:'HLD study topics', groups, count:cards.length,
     cards:cards.map(({title}) => ({title}))};

@@ -93,6 +93,7 @@ function structuredStudyBody(card, source) {
     }
     if (kind === 'output-status') return `<p class="rag-output-status">${plainText(value)}</p>`;
     if (kind === 'output-format' || kind === 'output-example') return `<div class="backend-example"><div class="backend-example-top"><span class="backend-code-language">${kind === 'output-example' ? 'Example output from the notes' : 'Output format · varies by run'}</span></div><pre class="backend-code" tabindex="0">${plainText(value)}</pre></div>`;
+    if (kind === 'hash-ring') return '<hld-hash-ring></hld-hash-ring>';
     if (kind === 'hld-walkthrough') return walkthroughMarkup(topics[value - 1], 3);
     if (kind === 'hld-reference') return `<p><a class="text-link" href="${plainText(value[1])}" target="_blank" rel="noopener">${plainText(value[0])} ↗</a></p>`;
     if (kind === 'interview-follow-up' || kind === 'lld-follow-up') return `<details class="backend-answer"><summary>Follow-up: ${plainText(value[0])}</summary><p>${plainText(value[1])}</p></details>`;
