@@ -42,11 +42,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .nav a[aria-current=page]{color:var(--mint);border-color:#284640;background:#1a2d30}
 .nav-icon{width:20px;text-align:center;font:19px/1 var(--sans)}
 .sidebar-foot{margin-top:auto}
-.source-note{border:1px solid var(--border);border-radius:10px;padding:12px 10px;display:flex;align-items:center;gap:10px;background:#151b27}
-.source-note strong{display:block;font-size:var(--type-control);font-weight:var(--weight-label)}
-.source-note a{font-size:var(--type-caption);color:var(--muted)}
-.source-note a:hover{color:var(--mint)}
-.source-icon{font-size:19px;color:var(--violet)}
 .local-status{color:var(--muted);font-size:var(--type-caption);display:flex;align-items:center;gap:7px;margin:15px 0 0 4px}
 .local-status i{width:6px;height:6px;border-radius:50%;background:var(--mint)}
 .shell{margin-left:230px}
@@ -197,14 +192,13 @@ dialog::backdrop{background:#060913b9;backdrop-filter:blur(3px)}
 .reader-menu select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 .source-outline,.source-pages{border-top:1px solid var(--border);margin-top:14px;padding-top:13px}
 .source-outline a{display:block;padding:5px 0;color:var(--muted);font-size:var(--type-control)}
-.source-outline a:hover,.source-page-label a:hover{color:var(--mint)}
+.source-outline a:hover{color:var(--mint)}
 .source-pages>div{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
 .source-pages a{padding:4px 7px}
 .source-content{min-width:0}
 .source-page{margin-bottom:12px;padding:22px clamp(14px,2.4vw,24px);scroll-margin-block-start:15px;background:var(--study-surface);border-color:var(--study-border)}
 .source-page:focus,.source-page h3:focus{outline:none}
 .source-page-label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:15px;border-bottom:1px solid var(--border);color:var(--muted);font-size:var(--type-caption);line-height:var(--leading-control);letter-spacing:.05em}
-.source-page-label a{font-size:var(--type-control);font-weight:var(--weight-label);letter-spacing:0}
 .source-page p{color:var(--study-ink);font-size:var(--type-body);line-height:var(--leading-body);margin:0 0 13px;overflow-wrap:anywhere}
 .source-page p:last-child{margin-bottom:0}
 .source-page h3{font-size:var(--type-subheading);line-height:var(--leading-heading);color:var(--mint);margin:24px 0 11px;scroll-margin-block-start:15px}

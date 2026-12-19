@@ -240,7 +240,7 @@ function dsaProblemView(topic, index) {
     </header>
     <div class="dsa-workspace">
       <article class="panel dsa-scroll dsa-description" id="dsa-problem-panel" aria-labelledby="dsa-description"${dsaDescriptionHidden ? ' hidden' : ''}>
-        <div class="dsa-panel-heading"><h2 id="dsa-description">Problem</h2><a class="text-link" href="${topic.source}#page=${problem.page}" target="_blank" rel="noopener">Source PDF ↗</a></div>
+        <div class="dsa-panel-heading"><h2 id="dsa-description">Problem</h2></div>
         ${paragraphs.map(dsaParagraph).join('')}
         ${testMarkup ? `<h3>Test cases</h3>${testMarkup}` : ''}
         ${problem.reference.length ? `<details class="dsa-details">

@@ -79,8 +79,8 @@ function sourcePage(topic, page, outline) {
     else pending.push(lines[line]);
   }
   flush();
-  return `<section class="source-page panel" aria-label="PDF page ${page}" id="source-page-${page}" tabindex="-1">
-    <div class="source-page-label"><span>PDF PAGE ${page}</span><a href="System_design_final.pdf#page=${page}" target="_blank" rel="noopener">Original page ↗</a></div>
+  return `<section class="source-page panel" aria-label="Page ${page}" id="source-page-${page}" tabindex="-1">
+    <div class="source-page-label">PAGE ${page}</div>
     ${blocks.join('')}
   </section>`;
 }
@@ -94,9 +94,9 @@ function readerView(topic) {
   const next = topics[topic.id];
   return `<div class="page-heading reader-heading">
     <a class="back" href="#topics">← Topic home</a>
-    <span class="eyebrow">PDF READER · CHAPTER ${topic.id} OF ${topics.length}</span>
+    <span class="eyebrow">CHAPTER ${topic.id} OF ${topics.length}</span>
     <h1>${plainText(topic.title)}</h1>
-    <p>Full chapter · PDF pages ${topic.page}–${topic.end}</p>
+    <p>Full chapter · Pages ${topic.page}–${topic.end}</p>
     <div class="actions detail-actions">${diagramPage ? `<a class="btn primary" href="${readerLink(topic,diagramPage,'flow')}">Trace request flow →</a>` : ''}<a class="btn" href="#topic/${topic.id}">Open revision card →</a></div>
   </div>
   <div class="reader-layout">
@@ -104,10 +104,10 @@ function readerView(topic) {
       <label for="reader-select">Jump to chapter</label>
       <select id="reader-select">${topics.map(t => `<option value="${t.id}"${t.id === topic.id ? ' selected' : ''}>${t.id}. ${plainText(t.title)}</option>`).join('')}</select>
       ${outline.length ? `<nav class="source-outline" aria-label="Chapter sections"><strong>In this chapter</strong>${outline.map(([title,page,line]) => `<a href="${readerLink(topic,page,line)}">${title}</a>`).join('')}</nav>` : ''}
-      <nav class="source-pages" aria-label="Jump to PDF page"><strong>PDF pages</strong><div>${pages.map(page => `<a class="filter" href="${readerLink(topic,page)}" aria-label="Page ${page}">${page}</a>`).join('')}</div></nav>
+      <nav class="source-pages" aria-label="Jump to page"><strong>Pages</strong><div>${pages.map(page => `<a class="filter" href="${readerLink(topic,page)}" aria-label="Page ${page}">${page}</a>`).join('')}</div></nav>
     </aside>
-    <article class="source-content" aria-label="Full PDF chapter">${content}
-      <nav class="page-nav" aria-label="Adjacent PDF chapters">
+    <article class="source-content" aria-label="Full chapter">${content}
+      <nav class="page-nav" aria-label="Adjacent chapters">
         ${previous ? `<a class="btn" href="${readerLink(previous)}">← Previous chapter</a>` : '<span></span>'}
         ${next ? `<a class="btn primary" href="${readerLink(next)}">Next chapter →</a>` : ''}
       </nav>

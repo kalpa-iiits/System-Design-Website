@@ -1,7 +1,5 @@
 'use strict';
 
-const backendPdf = 'backend-interview-textbook.pdf';
-
 function backendLink(chapter, questionIndex = 0) {
   return `#backend/${chapter.id}/${questionIndex + 1}`;
 }
@@ -9,8 +7,7 @@ function backendLink(chapter, questionIndex = 0) {
 function backendLibrary() {
   const total = backendChapters.reduce((count, chapter) => count + chapter.questions.length, 0);
   return `<header class="backend-page-heading">
-    ${heading('Backend interview prep', `${total} questions with answers from the textbook.`)}
-    <a class="btn" href="${backendPdf}" target="_blank" rel="noopener">Open textbook PDF ↗</a>
+    ${heading('Backend interview prep', `${total} questions with answers.`)}
   </header>
   <label class="field backend-search">
     <span aria-hidden="true">⌕</span>
@@ -151,7 +148,7 @@ function backendAnswer(blocks) {
 }
 
 function backendQuestion(chapter, index) {
-  const [title, page, , blocks] = chapter.questions[index];
+  const [title, , , blocks] = chapter.questions[index];
   const previous = index > 0 ? backendLink(chapter, index - 1) : null;
   const next = index + 1 < chapter.questions.length ? backendLink(chapter, index + 1) : null;
   const questionArrow = (label, arrow, href) => href
@@ -160,9 +157,6 @@ function backendQuestion(chapter, index) {
   return `<article class="revision-card tone-blue">
     <header class="revision-header backend-question-header">
       <div class="revision-title"><div><h1>${plainText(chapter.title)}</h1><p>Backend interview prep</p></div></div>
-      <div class="revision-header-tools">
-        <a class="btn" href="${backendPdf}#page=${page}" target="_blank" rel="noopener" aria-label="Open source PDF" title="Open source PDF">↗</a>
-      </div>
     </header>
     <section class="revision-panel-cards" aria-label="Backend question card">
       <div class="chapter-card-heading">

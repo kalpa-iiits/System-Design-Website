@@ -2,7 +2,6 @@
 import ast
 import json
 import re
-import shutil
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -146,13 +145,8 @@ def main(directory):
     sources = {int(re.match(r"\d+", path.name)[0]): path for path in directory.glob("*.pdf")
                if re.match(r"\d+", path.name)}
     bank = []
-    (ROOT / "dsa-sources").mkdir(exist_ok=True)
     for number, (slug, title) in enumerate(TOPICS, 1):
         source = sources[number]
-        relative_path = f"dsa-sources/{number:02d}-{slug}.pdf"
-        destination = ROOT / relative_path
-        if source.resolve() != destination.resolve():
-            shutil.copyfile(source, destination)
         xml = subprocess.check_output(["pdftohtml", "-xml", "-zoom", "1", "-i", "-stdout", str(source)])
         problems = read_problems(ET.fromstring(xml), slug)
         index = 0
@@ -166,7 +160,7 @@ def main(directory):
             problem["reference"] = [[kind, text.strip("\n")] for kind, text in blocks[first_code:]]
             code = "\n".join(text for kind, text in blocks if kind == "code")
             problem["starter"] = starter_from_code(code)
-        bank.append({"id": slug, "title": title, "source": relative_path, "problems": problems})
+        bank.append({"id": slug, "title": title, "problems": problems})
     (ROOT / "dsa-data.js").write_text(
         "// Generated from the 13 notebook PDFs by tools/import_dsa.py.\n"
         + "const dsaTopics = " + json.dumps(bank, ensure_ascii=False, indent=2) + ";\n",

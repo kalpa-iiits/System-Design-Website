@@ -242,7 +242,7 @@ function filteredLibrary() {
 function library() {
   return `<div class="topic-list-heading">
       <h1>Topic home</h1>
-      <label class="field"><span aria-hidden="true">⌕</span><input id="library-search" type="search" placeholder="Search topics or PDF text…" aria-label="Search topics or PDF text"></label>
+      <label class="field"><span aria-hidden="true">⌕</span><input id="library-search" type="search" placeholder="Search topics or chapter text…" aria-label="Search topics or chapter text"></label>
     </div>
     ${filters(activeGroup)}<div id="library-results">${filteredLibrary()}</div>`;
 }
@@ -431,7 +431,7 @@ function renderLabReadout() {
 function renderSearch() {
   const items = topicMatches(search.value).slice(0, 10);
   results.innerHTML = items.length ? items.map(({topic:t,page}) =>
-    `<a href="${page ? `#topic/${t.id}/cards/${page}` : `#topic/${t.id}`}"><span>${t.title}</span><small>${page ? `PDF page ${page}` : t.pattern}</small></a>`).join('')
+    `<a href="${page ? `#topic/${t.id}/cards/${page}` : `#topic/${t.id}`}"><span>${t.title}</span><small>${page ? `Page ${page}` : t.pattern}</small></a>`).join('')
     : '<p class="list-status" role="status">No matching topics.</p>';
 }
 

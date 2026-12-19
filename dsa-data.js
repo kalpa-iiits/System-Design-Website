@@ -3,7 +3,6 @@ const dsaTopics = [
   {
     "id": "arrays",
     "title": "Arrays and Strings",
-    "source": "dsa-sources/01-arrays.pdf",
     "problems": [
       {
         "title": "Reverse an array",
@@ -907,7 +906,6 @@ const dsaTopics = [
   {
     "id": "sliding-window",
     "title": "Sliding Window",
-    "source": "dsa-sources/02-sliding-window.pdf",
     "problems": [
       {
         "title": "Max Sum Subarray of size K",
@@ -1145,7 +1143,6 @@ const dsaTopics = [
   {
     "id": "search-sort",
     "title": "Searching and Sorting",
-    "source": "dsa-sources/03-search-sort.pdf",
     "problems": [
       {
         "title": "Binary Search",
@@ -1594,7 +1591,6 @@ const dsaTopics = [
   {
     "id": "stacks-queues",
     "title": "Stacks and Queues",
-    "source": "dsa-sources/04-stacks-queues.pdf",
     "problems": [
       {
         "title": "Insert and Pop in stack",
@@ -2289,7 +2285,6 @@ const dsaTopics = [
   {
     "id": "lists",
     "title": "Linked Lists",
-    "source": "dsa-sources/05-lists.pdf",
     "problems": [
       {
         "title": "Implement a Linked List",
@@ -2780,7 +2775,6 @@ const dsaTopics = [
   {
     "id": "math",
     "title": "Maths for DSA",
-    "source": "dsa-sources/06-math.pdf",
     "problems": [
       {
         "title": "Factors of a number",
@@ -2884,7 +2878,6 @@ const dsaTopics = [
   {
     "id": "trees",
     "title": "Binary Trees and BSTs",
-    "source": "dsa-sources/07-trees.pdf",
     "problems": [
       {
         "title": "Insert data into a binary tree",
@@ -3738,7 +3731,6 @@ const dsaTopics = [
   {
     "id": "heaps",
     "title": "Heaps",
-    "source": "dsa-sources/08-heaps.pdf",
     "problems": [
       {
         "title": "Find Median from Data Stream",
@@ -3783,7 +3775,6 @@ const dsaTopics = [
   {
     "id": "graphs",
     "title": "Graphs",
-    "source": "dsa-sources/09-graphs.pdf",
     "problems": [
       {
         "title": "Creating a graph",
@@ -4572,7 +4563,6 @@ const dsaTopics = [
   {
     "id": "backtracking",
     "title": "Recursion and Backtracking",
-    "source": "dsa-sources/10-backtracking.pdf",
     "problems": [
       {
         "title": "Factorial",
@@ -4915,7 +4905,6 @@ const dsaTopics = [
   {
     "id": "dp",
     "title": "Dynamic Programming",
-    "source": "dsa-sources/11-dp.pdf",
     "problems": [
       {
         "title": "Min cost climbing stairs",
@@ -5663,7 +5652,6 @@ const dsaTopics = [
   {
     "id": "greedy",
     "title": "Greedy Algorithms",
-    "source": "dsa-sources/12-greedy.pdf",
     "problems": [
       {
         "title": "N meetings in one room",
@@ -6072,7 +6060,6 @@ const dsaTopics = [
   {
     "id": "tries",
     "title": "Tries",
-    "source": "dsa-sources/13-tries.pdf",
     "problems": [
       {
         "title": "Implement a Trie",
