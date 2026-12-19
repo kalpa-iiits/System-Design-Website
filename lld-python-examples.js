@@ -2067,4 +2067,705 @@ except ValueError as error:
     output:"Assigned: Ben\nRetry: Ben\nNo eligible agent",
   },
 
+  "Design a bicycle docking station": {
+    intro:"One open trip has custody of exactly one bike.",
+    estimate:"One dock lookup per operation. Each active trip needs one bike reference and one return status.",
+    scope:"This in-memory example follows Trip through the following three steps.",
+    code:`from dataclasses import dataclass
+
+@dataclass
+class Bike:
+    tag: str
+
+@dataclass
+class Dock:
+    name: str
+    bike: Bike | None
+
+@dataclass
+class Trip:
+    bike: Bike
+    returned_to: str | None = None
+
+    @classmethod
+    def checkout(cls, dock):
+        if dock.bike is None:
+            raise ValueError("Empty dock")
+        bike, dock.bike = dock.bike, None
+        return cls(bike)
+
+    def return_to(self, dock):
+        if self.returned_to is not None:
+            return self.returned_to
+        if dock.bike is not None:
+            raise ValueError("Dock full")
+        dock.bike = self.bike
+        self.returned_to = dock.name
+        return dock.name
+
+# Step 1: Checkout moves B4 from North into the rider's active trip.
+north, south = Dock("North", Bike("B4")), Dock("South", Bike("B9"))
+trip = Trip.checkout(north)
+print("Riding:", trip.bike.tag)
+# Step 2: South is full, so this return fails and the trip stays open.
+try:
+    trip.return_to(south)
+except ValueError as error:
+    print(error)
+# Step 3: Dock at East. A lost response can be retried against the same trip.
+east = Dock("East", None)
+print("Receipt:", trip.return_to(east), "| retry:", trip.return_to(east))`,
+    output:"Riding: B4\nDock full\nReceipt: East | retry: East",
+  },
+  "Design a course waitlist": {
+    intro:"A temporary offer consumes a seat until it expires or the student accepts.",
+    estimate:"Three seats and five applicants leave two waiting. Count pending offers against capacity.",
+    scope:"This in-memory example follows Course through the following three steps.",
+    code:`from collections import deque
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Offer:
+    student: str
+    expires: int
+
+class Course:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.active, self.waiting, self.offers = set(), deque(), {}
+
+    def refresh(self, day):
+        self.offers = {s: o for s, o in self.offers.items() if day < o.expires}
+        while self.waiting and len(self.active) + len(self.offers) < self.capacity:
+            student = self.waiting.popleft()
+            self.offers[student] = Offer(student, day + 1)
+
+    def join(self, student, day):
+        self.refresh(day)
+        if student in self.active or student in self.waiting or student in self.offers:
+            raise ValueError("Already joined")
+        if len(self.active) + len(self.offers) < self.capacity:
+            self.active.add(student)
+        else:
+            self.waiting.append(student)
+
+    def cancel(self, student, day):
+        self.active.remove(student)
+        self.refresh(day)
+
+    def accept(self, student, day):
+        self.refresh(day)
+        if student not in self.offers:
+            raise ValueError("No live offer")
+        del self.offers[student]
+        self.active.add(student)
+
+# Step 1: A, B and C enroll; D and E queue behind them.
+course = Course(3)
+for name in "ABCDE":
+    course.join(name, 0)
+# Step 2: C cancels. D gets the free seat held until day 1.
+course.cancel("C", 0)
+print("First offer:", list(course.offers))
+# Step 3: At expiry the seat passes to E; accepting fills the class again.
+course.accept("E", 1)
+print("Enrolled:", sorted(course.active))`,
+    output:"First offer: ['D']\nEnrolled: ['A', 'B', 'E']",
+  },
+  "Design a restaurant table coordinator": {
+    intro:"Cleaning tables cannot be assigned to a party.",
+    estimate:"For 20 tables and 12 allowed adjacent pairs, inspect at most 32 candidates for one seating.",
+    scope:"This in-memory example follows HostDesk through the following three steps.",
+    code:`from dataclasses import dataclass
+
+@dataclass
+class Table:
+    number: int
+    seats: int
+    state: str = "ready"
+    reserved_for: str | None = None
+
+class HostDesk:
+    def __init__(self, tables, adjacent_pairs):
+        self.tables = {t.number: t for t in tables}
+        self.pairs = adjacent_pairs
+
+    def seat(self, party, size):
+        groups = [(n,) for n in self.tables] + self.pairs
+        for group in groups:
+            tables = [self.tables[n] for n in group]
+            if sum(t.seats for t in tables) < size:
+                continue
+            if all(t.state == "ready" and t.reserved_for in (None, party) for t in tables):
+                for t in tables:
+                    t.state, t.reserved_for = "occupied", None
+                return tables
+        raise ValueError("Wait for tables")
+
+    def depart(self, tables):
+        for t in tables:
+            t.state = "cleaning"
+
+# Step 1: Tables 1 and 2 are adjacent, but table 2 is reserved for Lee.
+desk = HostDesk([Table(1, 4), Table(2, 2, reserved_for="Lee")], [(1, 2)])
+try:
+    desk.seat("Ana", 6)
+except ValueError as error:
+    print(error, "| table 1:", desk.tables[1].state)
+# Step 2: Lee arrives with six people and claims both tables together.
+tables = desk.seat("Lee", 6)
+print("Seated at:", [t.number for t in tables])
+# Step 3: Departure sends both tables to cleaning before they can seat another party.
+desk.depart(tables)
+print("After departure:", [t.state for t in tables])`,
+    output:"Wait for tables | table 1: ready\nSeated at: [1, 2]\nAfter departure: ['cleaning', 'cleaning']",
+  },
+  "Design a package returns desk": {
+    intro:"Only purchased units that pass inspection can generate a refund.",
+    estimate:"Three purchased units allow at most three separately refundable lines. Keep the refund amount in integer cents.",
+    scope:"This in-memory example follows ReturnDesk through the following three steps.",
+    code:`from dataclasses import dataclass
+
+@dataclass
+class ReturnLine:
+    unit: str
+    state: str = "received"
+
+class RefundPort:
+    def __init__(self):
+        self.payments = {}
+
+    def refund(self, key, cents):
+        return self.payments.setdefault(key, cents)
+
+class ReturnDesk:
+    def __init__(self, purchased, provider):
+        self.purchased = purchased
+        self.provider, self.lines = provider, {}
+
+    def receive(self, unit):
+        if unit not in self.purchased:
+            raise ValueError("Unknown unit")
+        return self.lines.setdefault(unit, ReturnLine(unit))
+
+    def inspect(self, unit, approved):
+        line = self.lines[unit]
+        if line.state == "received":
+            line.state = "approved" if approved else "rejected"
+
+    def refund(self, unit):
+        line = self.lines[unit]
+        if line.state not in ("approved", "refunded"):
+            raise ValueError("Inspection required")
+        amount = self.provider.refund(unit, self.purchased[unit])
+        line.state = "refunded"
+        return amount
+
+# Step 1: Scan the same purchased mug twice; both scans refer to one return line.
+desk = ReturnDesk({"order7/mug1": 500, "order7/mug2": 500}, RefundPort())
+key = "order7/mug1"
+print("Same line:", desk.receive(key) is desk.receive(key))
+# Step 2: Inspection approves this unit, allowing its 500-cent refund.
+desk.inspect(key, True)
+print("Refund cents:", desk.refund(key))
+# Step 3: A retry uses the same provider key and leaves one payment.
+desk.refund(key)
+print("Provider payments:", len(desk.provider.payments))`,
+    output:"Same line: True\nRefund cents: 500\nProvider payments: 1",
+  },
+  "Design a timed exam session": {
+    intro:"The server decides whether the attempt is still editable.",
+    estimate:"One attempt with 50 answered questions needs up to 50 stored answers. Submitting copies the answer set once.",
+    scope:"This in-memory example follows Attempt through the following three steps.",
+    code:`from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Exam:
+    questions: tuple
+
+@dataclass(frozen=True)
+class Submission:
+    answers: tuple
+
+class Attempt:
+    def __init__(self, exam, deadline):
+        self.exam, self.deadline = exam, deadline
+        self.version, self.answers, self.submission = 0, {}, None
+
+    def check_edit(self, version, now):
+        if self.submission or version != self.version or now >= self.deadline:
+            raise ValueError("Edit refused")
+
+    def save(self, question, answer, version, now):
+        self.check_edit(version, now)
+        if question not in self.exam.questions:
+            raise ValueError("Unknown question")
+        self.answers[question] = answer
+        self.version += 1
+
+    def submit(self, version, now):
+        if self.submission is None:
+            self.check_edit(version, now)
+            self.submission = Submission(tuple(sorted(self.answers.items())))
+        return self.submission
+
+# Step 1: Save Q1 from version zero. The new version is one.
+attempt = Attempt(Exam(("Q1", "Q2")), deadline=60)
+attempt.save("Q1", "B", version=0, now=20)
+# Step 2: Submit the current answers. A duplicate submission returns the same snapshot.
+result = attempt.submit(version=1, now=55)
+print("Submitted:", result.answers)
+print("Same receipt:", attempt.submit(version=1, now=61) is result)
+# Step 3: An older tab cannot overwrite the submitted answer.
+try:
+    attempt.save("Q1", "C", version=0, now=56)
+except ValueError as error:
+    print(error)`,
+    output:"Submitted: (('Q1', 'B'),)\nSame receipt: True\nEdit refused",
+  },
+  "Design a configuration rollout": {
+    intro:"A rollback is a new command, even when it selects an earlier configuration.",
+    estimate:"A 10-device canary in a fleet of 1,000 needs only 10 acknowledgments before the next wave. Track applied status per device.",
+    scope:"This in-memory example follows Rollout through the following three steps.",
+    code:`from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Revision:
+    name: str
+
+@dataclass
+class DeviceStatus:
+    generation: int = 0
+    applied: str = ""
+
+class Rollout:
+    def __init__(self, devices):
+        self.devices = {name: DeviceStatus() for name in devices}
+        self.generation, self.paused = 0, True
+        self.history = []
+
+    def publish(self, revision, wave):
+        self.generation += 1
+        self.target, self.wave = revision, set(wave)
+        self.history.append(revision.name)
+        self.paused = False
+        return self.generation
+
+    def acknowledge(self, device, generation):
+        if device not in self.wave or generation != self.generation:
+            return "stale"
+        self.devices[device] = DeviceStatus(generation, self.target.name)
+        return "applied"
+
+    def command(self, device):
+        if self.paused or device not in self.wave:
+            return None
+        return self.generation, self.target.name
+
+# Step 1: Offer R2 to a canary device. Generation 1 identifies that command.
+rollout = Rollout(["A", "B"])
+old = rollout.publish(Revision("R2"), ["A"])
+print("Canary:", rollout.command("A"))
+# Step 2: Pause dispatch, then issue rollback to R1 as a fresh generation.
+rollout.paused = True
+print("Paused:", rollout.command("A"))
+new = rollout.publish(Revision("R1"), ["A"])
+# Step 3: A late R2 acknowledgement cannot satisfy the R1 command.
+print(rollout.acknowledge("A", old), rollout.acknowledge("A", new))
+print("History:", rollout.history)`,
+    output:"Canary: (1, 'R2')\nPaused: None\nstale applied\nHistory: ['R2', 'R1']",
+  },
+  "Design a photo library with albums": {
+    intro:"A photo can be present in several albums while its file exists only once.",
+    estimate:"One image in ten albums needs one asset and ten membership references. Listing one album examines its memberships.",
+    scope:"This in-memory example follows Library through the following three steps.",
+    code:`from dataclasses import dataclass, field
+
+@dataclass
+class Photo:
+    key: str
+    trash_until: int | None = None
+
+@dataclass
+class Album:
+    members: set = field(default_factory=set)
+
+class Library:
+    def __init__(self):
+        self.photos, self.albums = {}, {}
+
+    def add(self, album, key):
+        photo = self.photos[key]
+        if photo.trash_until is not None:
+            raise ValueError("Photo in trash")
+        self.albums.setdefault(album, Album()).members.add(key)
+
+    def trash(self, key, today):
+        photo = self.photos[key]
+        if photo.trash_until is None:
+            photo.trash_until = today + 7
+
+    def restore(self, key, today):
+        photo = self.photos[key]
+        if photo.trash_until is not None and today >= photo.trash_until:
+            raise ValueError("Retention expired")
+        photo.trash_until = None
+
+    def visible(self, album):
+        return sorted(k for k in self.albums[album].members
+                      if self.photos[k].trash_until is None)
+
+# Step 1: The same photo belongs to two albums. Deleting album A only removes its memberships.
+lib = Library()
+lib.photos["P"] = Photo("P")
+lib.add("A", "P")
+lib.add("B", "P")
+del lib.albums["A"]
+print("B:", lib.visible("B"))
+# Step 2: Trash P on day 3. It becomes invisible while its membership is retained.
+lib.trash("P", 3)
+print("In trash:", lib.visible("B"))
+# Step 3: Restore on day 6, before day 10. Album B shows P again.
+lib.restore("P", 6)
+print("Restored:", lib.visible("B"))`,
+    output:"B: ['P']\nIn trash: []\nRestored: ['P']",
+  },
+  "Design a print spooler": {
+    intro:"A queued job is a request to print, while a printed page is a physical effect.",
+    estimate:"With 100 pending jobs a linear dispatcher can examine all 100 before finding a compatible one.",
+    scope:"This in-memory example follows Dispatcher through the following three steps.",
+    code:`from dataclasses import dataclass
+
+@dataclass
+class PrintJob:
+    key: str
+    color: bool
+    state: str = "queued"
+
+class PrinterAdapter:
+    def __init__(self, color):
+        self.color, self.device_jobs = color, {}
+
+    def submit(self, key):
+        self.device_jobs.setdefault(key, "printed")
+        # Simulate a lost acknowledgement after the physical effect.
+        return "unknown"
+
+class Dispatcher:
+    def __init__(self):
+        self.jobs = []
+
+    def dispatch(self, printer):
+        for job in self.jobs:
+            if job.state == "queued" and (not job.color or printer.color):
+                job.state = "claimed"
+                job.state = printer.submit(job.key)
+                return job
+        return None
+
+    def cancel(self, job):
+        if job.state != "queued":
+            return False
+        job.state = "canceled"
+        return True
+
+# Step 1: A monochrome printer cannot claim a color job.
+desk = Dispatcher()
+job = PrintJob("J7", True)
+desk.jobs.append(job)
+print("Mono dispatch:", desk.dispatch(PrinterAdapter(False)))
+# Step 2: A compatible printer executes J7, but the response is lost.
+color = PrinterAdapter(True)
+desk.dispatch(color)
+print("After submit:", job.state, "| cancel:", desk.cancel(job))
+# Step 3: Query the same device job key instead of printing a second copy.
+job.state = color.device_jobs[job.key]
+print("Reconciled:", job.state, "| physical jobs:", len(color.device_jobs))`,
+    output:"Mono dispatch: None\nAfter submit: unknown | cancel: False\nReconciled: printed | physical jobs: 1",
+  },
+  "Design a build artifact cache": {
+    intro:"Workers requesting identical inputs can share one completed build.",
+    estimate:"With a four-byte budget, a three-byte result fits and a five-byte result must bypass storage. Eviction cost depends on the number of victims.",
+    scope:"This in-memory example follows ArtifactCache through the following three steps.",
+    code:`from collections import OrderedDict
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class ArtifactKey:
+    inputs: str
+
+@dataclass(frozen=True)
+class Entry:
+    data: bytes
+
+class ArtifactCache:
+    def __init__(self, budget):
+        self.budget, self.used = budget, 0
+        self.entries, self.in_flight = OrderedDict(), set()
+
+    def request(self, key):
+        if key in self.entries:
+            self.entries.move_to_end(key)
+            return "hit"
+        if key in self.in_flight:
+            return "wait"
+        self.in_flight.add(key)
+        return "build"
+
+    def finish(self, key, data):
+        self.in_flight.remove(key)
+        if data is None or len(data) > self.budget:
+            return "bypass"
+        while self.used + len(data) > self.budget:
+            _, victim = self.entries.popitem(last=False)
+            self.used -= len(victim.data)
+        self.entries[key] = Entry(data)
+        self.used += len(data)
+        return "stored"
+
+# Step 1: Two requests for K choose one builder. The second caller waits.
+cache = ArtifactCache(4)
+key = ArtifactKey("compiler7/source2")
+print(cache.request(key), cache.request(key))
+# Step 2: Only a complete artifact is published. Waiting callers can now hit.
+print(cache.finish(key, b"abc"), cache.request(key))
+# Step 3: A five-byte result cannot fit. Keep the earlier three-byte entry.
+big = ArtifactKey("compiler7/source3")
+cache.request(big)
+print(cache.finish(big, b"12345"), "| bytes:", cache.used)`,
+    output:"build wait\nstored hit\nbypass | bytes: 3",
+  },
+  "Design a document approval workflow": {
+    intro:"Both required roles must approve the same revision before publication.",
+    estimate:"Two required roles and three revisions can yield six distinct approvals. Reviewing a new revision starts with zero applicable approvals.",
+    scope:"This in-memory example follows Document through the following three steps.",
+    code:`from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Revision:
+    number: int
+    text: str
+
+@dataclass(frozen=True)
+class Approval:
+    revision: int
+    role: str
+
+@dataclass(frozen=True)
+class Publication:
+    revision: Revision
+
+class Document:
+    required = {"finance", "legal"}
+
+    def __init__(self, text):
+        self.current = Revision(1, text)
+        self.approvals, self.published = set(), {}
+
+    def revise(self, text):
+        self.current = Revision(self.current.number + 1, text)
+
+    def approve(self, number, role):
+        if number != self.current.number or role not in self.required:
+            raise ValueError("Invalid review")
+        self.approvals.add(Approval(number, role))
+
+    def publish(self):
+        n = self.current.number
+        if any(Approval(n, r) not in self.approvals for r in self.required):
+            raise ValueError("Missing approval")
+        return self.published.setdefault(n, Publication(self.current))
+
+# Step 1: Finance approves revision 1; editing creates revision 2.
+doc = Document("Draft")
+doc.approve(1, "finance")
+doc.revise("Revised")
+# Step 2: Legal approves revision 2, but Finance's earlier approval does not carry forward.
+doc.approve(2, "legal")
+try:
+    doc.publish()
+except ValueError as error:
+    print(error)
+# Step 3: Finance approves the current revision. A repeated publish returns its receipt.
+doc.approve(2, "finance")
+published = doc.publish()
+print("Published revision:", published.revision.number, "| same:", doc.publish() is published)`,
+    output:"Missing approval\nPublished revision: 2 | same: True",
+  },
+  "Design an employee leave tracker": {
+    intro:"Charge the employee only for working days covered by approved leave.",
+    estimate:"A four-day interval with one holiday costs three days. Expanding dates takes work proportional to the calendar span.",
+    scope:"This in-memory example follows WorkCalendar through the following three steps.",
+    code:`from dataclasses import dataclass
+
+@dataclass
+class LeaveRequest:
+    key: str
+    days: frozenset
+    state: str = "pending"
+
+class WorkCalendar:
+    def __init__(self, holidays):
+        self.holidays = holidays
+
+    def days(self, start, end):
+        # Integer day 0 is Monday; end is exclusive.
+        return frozenset(d for d in range(start, end)
+                         if d % 7 < 5 and d not in self.holidays)
+
+class LeaveAccount:
+    def __init__(self, balance):
+        self.balance, self.approved = balance, {}
+
+    def approve(self, request):
+        if request.state != "pending" or not request.days:
+            raise ValueError("Invalid request")
+        if any(request.days & days for days in self.approved.values()):
+            raise ValueError("Overlapping leave")
+        if request.key in self.approved or len(request.days) > self.balance:
+            raise ValueError("Cannot approve")
+        self.balance -= len(request.days)
+        self.approved[request.key] = request.days
+        request.state = "approved"
+
+    def cancel(self, request):
+        if request.state == "approved":
+            self.balance += len(self.approved.pop(request.key))
+            request.state = "canceled"
+
+# Step 1: Monday through Thursday contains three chargeable days because day 2 is a holiday.
+calendar = WorkCalendar({2})
+account = LeaveAccount(5)
+first = LeaveRequest("L1", calendar.days(0, 4))
+account.approve(first)
+print("Remaining:", account.balance)
+# Step 2: A second request includes day 3, which is already approved.
+try:
+    account.approve(LeaveRequest("L2", calendar.days(3, 5)))
+except ValueError as error:
+    print(error)
+# Step 3: Canceling twice restores the three debited days just once.
+account.cancel(first)
+account.cancel(first)
+print("After cancellation:", account.balance)`,
+    output:"Remaining: 2\nOverlapping leave\nAfter cancellation: 5",
+  },
+  "Design a leaderboard with ties": {
+    intro:"Players with the same score share a rank.",
+    estimate:"Sorting P players costs O(P log P) per full ranking. A correction touches the players in the changed match.",
+    scope:"This in-memory example follows ScoreLedger through the following three steps.",
+    code:`from collections import Counter
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class MatchResult:
+    key: str
+    version: int
+    points: tuple
+
+class RankingPolicy:
+    def rank(self, scores):
+        rows, previous, rank = [], None, 0
+        for index, (name, score) in enumerate(sorted(scores.items(),
+                key=lambda item: (-item[1], item[0])), 1):
+            if score != previous:
+                rank = index
+            rows.append((rank, name, score))
+            previous = score
+        return rows
+
+class ScoreLedger:
+    def __init__(self):
+        self.matches = {}
+        self.scores = Counter()
+
+    def post(self, result):
+        old = self.matches.get(result.key)
+        if old == result:
+            return
+        if result.version != (old.version + 1 if old else 1):
+            raise ValueError("Unexpected version")
+        if old:
+            self.scores.subtract(dict(old.points))
+        self.scores.update(dict(result.points))
+        self.matches[result.key] = result
+
+# Step 1: Two players tie at 8. Competition ranking gives the third player rank 3.
+ledger = ScoreLedger()
+match = MatchResult("M", 1, (("A", 8), ("B", 8), ("C", 6)))
+ledger.post(match)
+print(RankingPolicy().rank(ledger.scores))
+# Step 2: Duplicate delivery is ignored; B still has 8 points.
+ledger.post(match)
+print("B:", ledger.scores["B"])
+# Step 3: Replace the original match contribution. B now leads with 9.
+ledger.post(MatchResult("M", 2, (("A", 8), ("B", 9), ("C", 6))))
+print(RankingPolicy().rank(ledger.scores))`,
+    output:"[(1, 'A', 8), (1, 'B', 8), (3, 'C', 6)]\nB: 8\n[(1, 'B', 9), (2, 'A', 8), (3, 'C', 6)]",
+  },
+  "Design a conference session check-in": {
+    intro:"A reservation claims capacity. A successful entry records physical presence.",
+    estimate:"A room with one seat and one reservation can have zero attendees. Count a person only after a successful scan.",
+    scope:"This in-memory example follows CheckInDesk through the following three steps.",
+    code:`from dataclasses import dataclass, field
+from threading import Lock
+
+@dataclass
+class Session:
+    name: str
+    capacity: int
+    reserved: set = field(default_factory=set)
+    present: set = field(default_factory=set)
+
+@dataclass(frozen=True)
+class Attendance:
+    ticket: str
+    session: str
+
+class CheckInDesk:
+    def __init__(self):
+        self.active, self.receipts = {}, {}
+        self.lock = Lock()
+
+    def check_in(self, ticket, session, scan_id, online=True):
+        if not online:
+            raise ValueError("Online confirmation required")
+        with self.lock:
+            record = Attendance(ticket, session.name)
+            if scan_id in self.receipts:
+                if self.receipts[scan_id] != record:
+                    raise ValueError("Conflicting scan")
+                return self.receipts[scan_id]
+            if ticket in self.active:
+                raise ValueError("Already attending")
+            held_for_others = session.reserved - {ticket}
+            if len(session.present) + len(held_for_others) >= session.capacity:
+                raise ValueError("Session full")
+            session.reserved.discard(ticket)
+            session.present.add(ticket)
+            self.active[ticket] = self.receipts[scan_id] = record
+            return record
+
+    def exit(self, ticket, session):
+        if self.active[ticket].session != session.name:
+            raise ValueError("Wrong session")
+        session.present.remove(ticket)
+        del self.active[ticket]
+
+# Step 1: A reservation for T1 holds the last seat, but no attendee has entered yet.
+room = Session("LLD", 1, {"T1"})
+desk = CheckInDesk()
+print("Before:", len(room.present))
+# Step 2: The gate admits T1. The same scan returns its original attendance record.
+first = desk.check_in("T1", room, "scan-7")
+print("Same receipt:", desk.check_in("T1", room, "scan-7") is first)
+# Step 3: T2 cannot enter a full room. Exiting frees capacity for a later scan.
+try:
+    desk.check_in("T2", room, "scan-8")
+except ValueError as error:
+    print(error)
+desk.exit("T1", room)
+print("Next:", desk.check_in("T2", room, "scan-9").ticket)`,
+    output:"Before: 0\nSame receipt: True\nSession full\nNext: T2",
+  },
 };

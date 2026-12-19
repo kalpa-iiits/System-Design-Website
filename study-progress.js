@@ -2,11 +2,17 @@
 
 // Independent keys let two open lessons save progress without replacing each other.
 const reviewPrefix = accountKey('system-atlas.review.v1:');
+function canonicalStudyLink(key) {
+  if (key === '#lld/mock') return '#lld';
+  const match = /^#lld\/mock\/([1-9]|1[0-3])$/.exec(key);
+  return match ? '#lld/interview/' + (33 + Number(match[1])) : key;
+}
+
 const studyReviewed = new Set();
 try {
   for (let i = 0; i < localStorage.length; i++) {
     const key = localStorage.key(i);
-    if (key?.startsWith(reviewPrefix)) studyReviewed.add(key.slice(reviewPrefix.length));
+    if (key?.startsWith(reviewPrefix)) studyReviewed.add(canonicalStudyLink(key.slice(reviewPrefix.length)));
   }
 } catch { /* Session-only tracking when storage is unavailable. */ }
 
@@ -18,7 +24,7 @@ window.addEventListener('storage', event => {
     return;
   }
   if (!event.key?.startsWith(reviewPrefix)) return;
-  const key = event.key.slice(reviewPrefix.length);
+  const key = canonicalStudyLink(event.key.slice(reviewPrefix.length));
   if (event.newValue === null) studyReviewed.delete(key);
   else studyReviewed.add(key);
   const control = document.querySelector('[data-study-review]');

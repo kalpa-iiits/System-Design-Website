@@ -84,6 +84,8 @@ function visit(hash) {
 
 function route() {
   rememberReading();
+  const canonical = canonicalStudyLink(location.hash);
+  if (canonical !== location.hash) history.replaceState(history.state, '', canonical);
   const [name, id, page, line] = location.hash.slice(1).split('/');
   const nextTopic = ['topic', 'reader'].includes(name)
     ? topics.find(t => t.id === Number(id)) ?? (name === 'reader' ? topics[(progress.last ?? 1) - 1] : undefined)

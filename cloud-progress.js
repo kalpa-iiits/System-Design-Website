@@ -57,8 +57,9 @@ function applyCloudField(key,value) {
     if (value === null) delete progress[field][id]; else progress[field][id] = value;
   } else if (field === 'stat' && ['last','best'].includes(id)) progress[id] = value;
   else if (field === 'lesson') {
-    if (value) {studyReviewed.add(id); localStorage.setItem(reviewPrefix+id,'1');}
-    else {studyReviewed.delete(id); localStorage.removeItem(reviewPrefix+id);}
+    const lesson = canonicalStudyLink(id);
+    if (value) {studyReviewed.add(lesson); localStorage.setItem(reviewPrefix+lesson,'1');}
+    else {studyReviewed.delete(lesson); localStorage.removeItem(reviewPrefix+lesson);}
   } else if (field === 'position' || field === 'card') readingPositions.set(key,value);
   else if (field === 'dsa') {
     const cut = id.lastIndexOf('/'), problem = id.slice(0,cut), attr = id.slice(cut+1);
