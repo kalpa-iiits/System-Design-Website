@@ -42,11 +42,16 @@ DEFENSIVE_CELLS = {
 }
 NEMO_OMISSIONS = {32, 33, 34, 40, 41, 44, 45}
 
-markdown = MarkdownIt("commonmark", {"html": False}).enable("table")
-markdown.add_render_rule("link_open", lambda *_: "")
-markdown.add_render_rule("link_close", lambda *_: "")
-markdown.add_render_rule("image", lambda renderer, tokens, i, *_:
-                         html.escape(renderer.renderInlineAsText(tokens[i].children, {}, {})))
+def notes_parser():
+    markdown = MarkdownIt("commonmark", {"html": False}).enable("table")
+    markdown.add_render_rule("link_open", lambda *_: "")
+    markdown.add_render_rule("link_close", lambda *_: "")
+    markdown.add_render_rule("image", lambda renderer, tokens, i, *_:
+                             html.escape(renderer.renderInlineAsText(tokens[i].children, {}, {})))
+    return markdown
+
+
+markdown = notes_parser()
 
 
 def redact(text):
@@ -133,13 +138,19 @@ def notebook(path):
     return transcribe_blocks(blocks)
 
 
-def encode(blocks):
+def encode(blocks, *, typeset_math=False):
+    math_notes = []
     encoded = []
     for kind, value in blocks:
         if not value.strip():
             continue
         clean = redact(re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", value))
         encoded.append([kind, markdown.render(clean) if kind == "markdown" else clean])
+        if typeset_math and kind == "markdown" and "$" in clean:
+            math_notes.append((encoded[-1], clean))
+    if math_notes:
+        from ml_math import typeset_notes
+        typeset_notes(math_notes, parser=notes_parser())
     return encoded
 
 
@@ -172,7 +183,7 @@ def title_for(path, relative, blocks):
 
 def read_document(path):
     if path.suffix == ".ipynb":
-        blocks = encode(notebook(path))
+        blocks = encode(notebook(path), typeset_math=path.name == "1.LangSmith_Observability_Notes.ipynb")
         return blocks, notebook_sections(blocks), "Section"
     if path.suffix == ".pdf":
         raw = subprocess.check_output(["pdftotext", "-layout", str(path), "-"], text=True)

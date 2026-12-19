@@ -15,9 +15,9 @@ def pandoc_version():
     return json.loads(subprocess.check_output(["pandoc", "-t", "json"], input=b""))["pandoc-api-version"]
 
 
-def typeset_notes(notes):
+def typeset_notes(notes, *, parser=None):
     formulas = {}
-    md = MarkdownIt("commonmark", {"html": False}).enable("table")
+    md = parser or MarkdownIt("commonmark", {"html": False}).enable("table")
     md.use(dollarmath_plugin, double_inline=True, allow_space=False, allow_labels=False)
     dollar_block = math_block_dollar(allow_labels=False, allow_blank_lines=True)
 
@@ -32,7 +32,7 @@ def typeset_notes(notes):
 
     def formula(renderer, tokens, index, options, env):
         token = tokens[index]
-        display = token.type.startswith("math_block")
+        display = token.type.startswith("math_block") or token.type == "math_inline_double"
         key = (display, token.content.strip())
         number = formulas.setdefault(key, len(formulas))
         return f'<ml-equation data-index="{number}"></ml-equation>'
