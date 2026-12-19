@@ -61,7 +61,10 @@ class RequestWalkthrough extends HTMLElement {
     if (this.diagram) return;
     let file, source, title, alt;
     if (this.dataset.figure) {
-      this.diagram = mcpDiagrams[this.dataset.figure];
+      const definition = mcpDiagrams[this.dataset.figure];
+      this.alternatives = definition?.alternatives;
+      this.variant = Number(this.dataset.variant ?? 0);
+      this.diagram = this.alternatives ? this.alternatives[this.variant] : definition;
       if (!this.diagram) return;
       file = this.dataset.figure;
       source = `mcp-figures/${file}`;
@@ -90,8 +93,11 @@ class RequestWalkthrough extends HTMLElement {
     this.innerHTML = `<section class="walkthrough" aria-label="${plainText(this.topic ? this.topic.title + ' architecture diagram' : title)}">
       <div class="walkthrough-heading">
         <${headingTag}>${plainText(title)}</${headingTag}>
-        <p>Click a component or use Next to follow the selected path.</p>
+        <p>${this.diagram.reference ? 'Click an entry or use Next to review each one.' : 'Click a component or use Next to follow the selected path.'}</p>
       </div>
+      ${this.alternatives?.length > 1 ? `<div class="walkthrough-scenarios" role="group" aria-label="Diagram paths">
+        ${this.alternatives.map(({name},i) => `<button type="button" class="filter" data-variant="${i}" aria-pressed="${i === this.variant}">${plainText(name)}</button>`).join('')}
+      </div>` : ''}
       ${routes.length > 1 ? `<div class="walkthrough-scenarios" role="group" aria-label="Request paths">
         ${routes.map(([name],i) => `<button type="button" class="filter" data-walk-path="${i}">${plainText(name)}</button>`).join('')}
       </div>` : ''}
@@ -265,6 +271,14 @@ class RequestWalkthrough extends HTMLElement {
   onClick(event) {
     const button = event.target.closest('button');
     if (!button || !this.contains(button)) return;
+    if (button.dataset.variant !== undefined) {
+      if (Number(button.dataset.variant) === this.variant) return;
+      const replacement = this.cloneNode(false);
+      replacement.dataset.variant = button.dataset.variant;
+      this.replaceWith(replacement);
+      replacement.querySelector('[data-variant="' + button.dataset.variant + '"]').focus({preventScroll:true});
+      return;
+    }
     const {walkPath, walkStep, walkControl, walkZoom} = button.dataset;
     if (walkZoom) {
       this.changeZoom(walkZoom);
