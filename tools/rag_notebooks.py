@@ -76,18 +76,21 @@ def build_notebook_cards(cards, notebooks, markdown, redact, directory, intervie
         ordinal += 1
         clean = redact(source)
         groups[index].append(["code", clean])
+        key = hashlib.sha256(f"{cards[index]['title']}\n{ordinal}\n{clean}".encode()).hexdigest()
+        catalog = local_results.get(key, [])
         results = []
         for output in outputs:
             data = output.get("data", {})
             if "image/png" in data:
-                results.append(result_image(base64.b64decode(data["image/png"]), directory))
+                themed = next((item for item in catalog if item[0] == "output-chart"
+                              and item[1].endswith(".svg") and (directory / item[1]).is_file()), None)
+                results.append(themed or result_image(base64.b64decode(data["image/png"]), directory))
             else:
                 text = "".join(output.get("text", data.get("text/plain", ""))).rstrip()
                 if text:
                     results.append(["output", redact(re.sub(r"\x1b\[[0-9;]*m", "", text))])
         if not results and language.lower() in ("python", "python3", "py", ""):
-            key = hashlib.sha256(f"{cards[index]['title']}\n{ordinal}\n{clean}".encode()).hexdigest()
-            results = local_results.get(key, [])
+            results = catalog
             if not results:
                 results = [[kind, redact(value)] for kind, value in output_format(source)]
         groups[index].extend(results)

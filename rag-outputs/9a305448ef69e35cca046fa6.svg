@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 568.8 208.558125" xmlns="http://www.w3.org/2000/svg" version="1.1" style="background:#192338"><style>text{font-family:Inter,Avenir,system-ui,sans-serif!important}</style>
+ <title>Two full Act -&gt; Observe -&gt; Reason loops for a chained query</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Two full Act -&gt; Observe -&gt; Reason loops for a chained query</dc:title>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 208.558125
+L 568.8 208.558125
+L 568.8 0
+L 0 0
+z
+" style="fill: #192338"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 16.44 201.358125
+L 275.16 201.358125
+L 275.16 22.318125
+L 16.44 22.318125
+z
+" clip-path="url(#pd7fe9fb57d)" style="fill: #ffd18b; opacity: 0.3; stroke: #ffe4b5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 293.64 201.358125
+L 552.36 201.358125
+L 552.36 22.318125
+L 293.64 22.318125
+z
+" clip-path="url(#pd7fe9fb57d)" style="fill: #82efce; opacity: 0.3; stroke: #c8f7c5; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 53.4 104.951971
+L 145.8 104.951971
+L 238.2 104.951971
+L 330.6 104.951971
+L 423 104.951971
+L 515.4 104.951971
+" clip-path="url(#pd7fe9fb57d)" style="fill: none; stroke: #8fbaff; stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="mf5469454ef" d="M 0 7
+C 1.856422 7 3.637059 6.262436 4.949747 4.949747
+C 6.262436 3.637059 7 1.856422 7 0
+C 7 -1.856422 6.262436 -3.637059 4.949747 -4.949747
+C 3.637059 -6.262436 1.856422 -7 0 -7
+C -1.856422 -7 -3.637059 -6.262436 -4.949747 -4.949747
+C -6.262436 -3.637059 -7 -1.856422 -7 0
+C -7 1.856422 -6.262436 3.637059 -4.949747 4.949747
+C -3.637059 6.262436 -1.856422 7 0 7
+z
+" style="stroke: #8fbaff"/>
+    </defs>
+    <g clip-path="url(#pd7fe9fb57d)">
+     <use xlink:href="#mf5469454ef" x="53.4" y="104.951971" style="fill: #8fbaff; stroke: #8fbaff"/>
+     <use xlink:href="#mf5469454ef" x="145.8" y="104.951971" style="fill: #8fbaff; stroke: #8fbaff"/>
+     <use xlink:href="#mf5469454ef" x="238.2" y="104.951971" style="fill: #8fbaff; stroke: #8fbaff"/>
+     <use xlink:href="#mf5469454ef" x="330.6" y="104.951971" style="fill: #8fbaff; stroke: #8fbaff"/>
+     <use xlink:href="#mf5469454ef" x="423" y="104.951971" style="fill: #8fbaff; stroke: #8fbaff"/>
+     <use xlink:href="#mf5469454ef" x="515.4" y="104.951971" style="fill: #8fbaff; stroke: #8fbaff"/>
+    </g>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(46.96625 75.349784)">Act</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(35.11625 84.951971)">(add 5,5)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(129.09375 75.350409)">Observe</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(137.58875 84.951971)">(10)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(223.62125 75.349784)">Reason</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(217.68625 84.951971)">(continue)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(324.16625 75.349784)">Act</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(301.06125 84.951971)">(multiply 10,3)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(406.29375 75.350409)">Observe</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(414.78875 84.951971)">(30)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(500.82125 75.349784)">Reason</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(504.743125 84.951971)">(end)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="145.8" y="160.041202" transform="rotate(-0 145.8 160.041202)">Loop 1</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="423" y="160.041202" transform="rotate(-0 423 160.041202)">Loop 2</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="284.4" y="16.318125" transform="rotate(-0 284.4 16.318125)">Two full Act -&gt; Observe -&gt; Reason loops for a chained query</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd7fe9fb57d">
+   <rect x="7.2" y="22.318125" width="554.4" height="179.04"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 748.8 251.810625" xmlns="http://www.w3.org/2000/svg" version="1.1" style="background:#192338"><style>text{font-family:Inter,Avenir,system-ui,sans-serif!important}</style>
+ <title>Self-Reflection loop: retriever -&gt; responder -&gt; reflector -&gt; (done | retriever)</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Self-Reflection loop: retriever -&gt; responder -&gt; reflector -&gt; (done | retriever)</dc:title>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 251.810625
+L 748.8 251.810625
+L 748.8 0
+L 0 0
+z
+" style="fill: #192338"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 19.44 155.097292
+L 117.36 155.097292
+Q 120.42 155.097292 120.42 152.010625
+L 120.42 102.623958
+Q 120.42 99.537292 117.36 99.537292
+L 19.44 99.537292
+Q 16.38 99.537292 16.38 102.623958
+L 16.38 152.010625
+Q 16.38 155.097292 19.44 155.097292
+z
+" clip-path="url(#p9a72eac59f)" style="fill: #28404d; stroke: #82efce; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 154.08 155.097292
+L 264.24 155.097292
+Q 267.3 155.097292 267.3 152.010625
+L 267.3 102.623958
+Q 267.3 99.537292 264.24 99.537292
+L 154.08 99.537292
+Q 151.02 99.537292 151.02 102.623958
+L 151.02 152.010625
+Q 151.02 155.097292 154.08 155.097292
+z
+" clip-path="url(#p9a72eac59f)" style="fill: #393b44; stroke: #ffd18b; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 300.96 155.097292
+L 411.12 155.097292
+Q 414.18 155.097292 414.18 152.010625
+L 414.18 102.623958
+Q 414.18 99.537292 411.12 99.537292
+L 300.96 99.537292
+Q 297.9 99.537292 297.9 102.623958
+L 297.9 152.010625
+Q 297.9 155.097292 300.96 155.097292
+z
+" clip-path="url(#p9a72eac59f)" style="fill: #38354f; stroke: #f5a6db; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 460.08 155.097292
+L 558 155.097292
+Q 561.06 155.097292 561.06 152.010625
+L 561.06 102.623958
+Q 561.06 99.537292 558 99.537292
+L 460.08 99.537292
+Q 457.02 99.537292 457.02 102.623958
+L 457.02 152.010625
+Q 457.02 155.097292 460.08 155.097292
+z
+" clip-path="url(#p9a72eac59f)" style="fill: #38354f; stroke: #f5a6db; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="68.4" y="129.525632" transform="rotate(-0 68.4 129.525632)">retriever</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(184.644141 124.424801)">responder</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(183.564375 134.626462)">(generate)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(335.462031 124.424469)">reflector</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(329.668086 134.626794)">(self-critic)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="509.04" y="129.525632" transform="rotate(-0 509.04 129.525632)">done</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 119.363643 127.317292
+Q 135.723811 127.317292 150.295125 127.317292
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 146.295125 125.317292
+L 150.295125 127.317292
+L 146.295125 129.317292
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 266.243643 127.317292
+Q 282.603811 127.317292 297.175125 127.317292
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 293.175125 125.317292
+L 297.175125 127.317292
+L 293.175125 129.317292
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 413.107207 115.221191
+Q 435.600191 118.057316 456.318373 120.669657
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 452.599994 118.184974
+L 456.318373 120.669657
+L 452.099598 122.153551
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-style: italic; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="435.6" y="106.945292" transform="rotate(-0 435.6 106.945292)">YES / attempts &gt;= 2</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 354.343686 153.072329
+Q 214.049245 240.364938 71.696735 160.050041
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 74.19774 163.757462
+L 71.696735 160.050041
+L 76.163275 160.273689
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-style: italic; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="212.22" y="143.985292" transform="rotate(-0 212.22 143.985292)">NO -&gt; loop back</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="374.4" y="16.370625" transform="rotate(-0 374.4 16.370625)">Self-Reflection loop: retriever -&gt; responder -&gt; reflector -&gt; (done | retriever)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9a72eac59f">
+   <rect x="7.2" y="22.370625" width="734.4" height="222.24"/>
+  </clipPath>
+ </defs>
+</svg>

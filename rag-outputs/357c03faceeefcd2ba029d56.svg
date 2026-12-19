@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640.8 280.558125" xmlns="http://www.w3.org/2000/svg" version="1.1" style="background:#192338"><style>text{font-family:Inter,Avenir,system-ui,sans-serif!important}</style>
+ <title>ReAct Graph — "tools" edges back into "tool_calling_llm" instead of ending</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>ReAct Graph — "tools" edges back into "tool_calling_llm" instead of ending</dc:title>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 280.558125
+L 640.8 280.558125
+L 640.8 0
+L 0 0
+z
+" style="fill: #192338"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 19.728 144.700125
+L 94.896 144.700125
+Q 98.028 144.700125 98.028 141.562125
+L 98.028 91.354125
+Q 98.028 88.216125 94.896 88.216125
+L 19.728 88.216125
+Q 16.596 88.216125 16.596 91.354125
+L 16.596 141.562125
+Q 16.596 144.700125 19.728 144.700125
+z
+" clip-path="url(#p49dc7a568e)" style="fill: #2a3854; stroke: #8fbaff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 138.744 144.700125
+L 276.552 144.700125
+Q 279.684 144.700125 279.684 141.562125
+L 279.684 91.354125
+Q 279.684 88.216125 276.552 88.216125
+L 138.744 88.216125
+Q 135.612 88.216125 135.612 91.354125
+L 135.612 141.562125
+Q 135.612 144.700125 138.744 144.700125
+z
+" clip-path="url(#p49dc7a568e)" style="fill: #393b44; stroke: #ffd18b; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 420.624 88.216125
+L 558.432 88.216125
+Q 561.564 88.216125 561.564 85.078125
+L 561.564 34.870125
+Q 561.564 31.732125 558.432 31.732125
+L 420.624 31.732125
+Q 417.492 31.732125 417.492 34.870125
+L 417.492 85.078125
+Q 417.492 88.216125 420.624 88.216125
+z
+" clip-path="url(#p49dc7a568e)" style="fill: #28404d; stroke: #82efce; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 420.624 251.392125
+L 558.432 251.392125
+Q 561.564 251.392125 561.564 248.254125
+L 561.564 198.046125
+Q 561.564 194.908125 558.432 194.908125
+L 420.624 194.908125
+Q 417.492 194.908125 417.492 198.046125
+L 417.492 248.254125
+Q 417.492 251.392125 420.624 251.392125
+z
+" clip-path="url(#p49dc7a568e)" style="fill: #38354f; stroke: #f5a6db; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="57.312" y="118.796016" transform="rotate(-0 57.312 118.796016)">START</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(168.739875 113.395488)">tool_calling_llm</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(171.92925 124.197246)">(Act / Reason)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(476.973 56.911137)">tools</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(462.085734 67.713598)">(ToolNode)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="489.528" y="225.488016" transform="rotate(-0 489.528 225.488016)">END</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 96.895173 116.458125
+Q 116.819598 116.458125 134.955168 116.458125
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 130.955168 114.458125
+L 134.955168 116.458125
+L 130.955168 118.458125
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 278.508544 90.927974
+Q 348.588274 75.664065 416.920129 60.780857
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 412.586126 59.677946
+L 416.920129 60.780857
+L 413.437398 63.586313
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-style: italic; font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(319.05675 57.248074)">tools_condition:</text>
+    <text style="font-style: italic; font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(321.911437 66.250125)">tool call found</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 278.224955 130.103273
+Q 348.586849 176.079373 417.451236 221.076967
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 415.196712 217.214698
+L 417.451236 221.076967
+L 413.008706 220.563225
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-style: italic; font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(319.05675 157.664074)">tools_condition:</text>
+    <text style="font-style: italic; font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(327.988781 166.666125)">no tool call</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 418.774716 71.763787
+Q 337.846973 38.903156 279.14367 101.142892
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 283.343163 99.605278
+L 279.14367 101.142892
+L 280.433275 96.860729
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-style: italic; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="348.588" y="78.802125" transform="rotate(-0 348.588 78.802125)">loop back (Observe)</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="320.4" y="16.318125" transform="rotate(-0 320.4 16.318125)">ReAct Graph — "tools" edges back into "tool_calling_llm" instead of ending</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p49dc7a568e">
+   <rect x="7.2" y="22.318125" width="626.4" height="251.04"/>
+  </clipPath>
+ </defs>
+</svg>

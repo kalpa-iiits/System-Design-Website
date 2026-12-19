@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 709.271209 294.958125" xmlns="http://www.w3.org/2000/svg" version="1.1" style="background:#192338"><style>text{font-family:Inter,Avenir,system-ui,sans-serif!important}</style>
+ <title>Agentic RAG — an agent decides which vector DB (if any) to query</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Agentic RAG — an agent decides which vector DB (if any) to query</dc:title>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 294.958125
+L 709.271209 294.958125
+L 709.271209 0
+L 0 0
+z
+" style="fill: #192338"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 19.782149 145.558125
+L 114.148264 145.558125
+Q 117.293802 145.558125 117.293802 142.398125
+L 117.293802 91.838125
+Q 117.293802 88.678125 114.148264 88.678125
+L 19.782149 88.678125
+Q 16.636612 88.678125 16.636612 91.838125
+L 16.636612 142.398125
+Q 16.636612 145.558125 19.782149 145.558125
+z
+" clip-path="url(#p856b1fecc2)" style="fill: #2a3854; stroke: #8fbaff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 145.603636 145.558125
+L 258.842975 145.558125
+Q 261.988512 145.558125 261.988512 142.398125
+L 261.988512 91.838125
+Q 261.988512 88.678125 258.842975 88.678125
+L 145.603636 88.678125
+Q 142.458099 88.678125 142.458099 91.838125
+L 142.458099 142.398125
+Q 142.458099 145.558125 145.603636 145.558125
+z
+" clip-path="url(#p856b1fecc2)" style="fill: #393b44; stroke: #ffd18b; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 296.589421 76.038125
+L 434.993058 76.038125
+Q 438.138595 76.038125 438.138595 72.878125
+L 438.138595 22.318125
+Q 438.138595 19.158125 434.993058 19.158125
+L 296.589421 19.158125
+Q 293.443884 19.158125 293.443884 22.318125
+L 293.443884 72.878125
+Q 293.443884 76.038125 296.589421 76.038125
+z
+" clip-path="url(#p856b1fecc2)" style="fill: #28404d; stroke: #82efce; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 296.589421 164.518125
+L 434.993058 164.518125
+Q 438.138595 164.518125 438.138595 161.358125
+L 438.138595 110.798125
+Q 438.138595 107.638125 434.993058 107.638125
+L 296.589421 107.638125
+Q 293.443884 107.638125 293.443884 110.798125
+L 293.443884 161.358125
+Q 293.443884 164.518125 296.589421 164.518125
+z
+" clip-path="url(#p856b1fecc2)" style="fill: #28404d; stroke: #82efce; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 296.589421 252.998125
+L 434.993058 252.998125
+Q 438.138595 252.998125 438.138595 249.838125
+L 438.138595 199.278125
+Q 438.138595 196.118125 434.993058 196.118125
+L 296.589421 196.118125
+Q 293.443884 196.118125 293.443884 199.278125
+L 293.443884 249.838125
+Q 293.443884 252.998125 296.589421 252.998125
+z
+" clip-path="url(#p856b1fecc2)" style="fill: #38354f; stroke: #f5a6db; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 485.321653 145.558125
+L 598.560992 145.558125
+Q 601.706529 145.558125 601.706529 142.398125
+L 601.706529 91.838125
+Q 601.706529 88.678125 598.560992 88.678125
+L 485.321653 88.678125
+Q 482.176116 88.678125 482.176116 91.838125
+L 482.176116 142.398125
+Q 482.176116 145.558125 485.321653 145.558125
+z
+" clip-path="url(#p856b1fecc2)" style="fill: #393b44; stroke: #ffd18b; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 611.14314 145.558125
+L 686.636033 145.558125
+Q 689.78157 145.558125 689.78157 142.398125
+L 689.78157 91.838125
+Q 689.78157 88.678125 686.636033 88.678125
+L 611.14314 88.678125
+Q 607.997603 88.678125 607.997603 91.838125
+L 607.997603 142.398125
+Q 607.997603 145.558125 611.14314 145.558125
+z
+" clip-path="url(#p856b1fecc2)" style="fill: #393b44; stroke: #ffd18b; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(56.006183 114.225303)">User</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(52.577628 124.426963)">Query</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(187.952603 114.225303)">Agent</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(183.287564 124.426963)">(router)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(340.339052 44.704971)">Vector DB:</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(328.571865 54.907295)">company policy</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(340.339052 133.184971)">Vector DB:</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(326.200497 143.387295)">legal documents</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(341.220927 221.665303)">Fail route:</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(331.805185 231.867627)">"I don't know"</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(518.149291 114.225303)">Context +</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(524.308471 124.426963)">Prompt</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="648.889587" y="119.326133" transform="rotate(-0 648.889587 119.326133)">LLM</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 116.148783 117.118125
+Q 129.874845 117.118125 141.812053 117.118125
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 137.812053 115.118125
+L 141.812053 117.118125
+L 137.812053 119.118125
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 260.038679 96.556523
+Q 277.715059 72.879651 294.321278 50.636221
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 290.325689 52.645019
+L 294.321278 50.636221
+L 293.530962 55.037971
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="font-style: italic; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="277.716198" y="61.502125" transform="rotate(-0 277.716198 61.502125)">policy query</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 260.628467 118.014976
+Q 277.715627 126.597838 293.20426 134.377762
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 290.527557 130.795129
+L 293.20426 134.377762
+L 288.732131 134.369545
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-style: italic; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="277.716198" y="115.222125" transform="rotate(-0 277.716198 115.222125)">legal query</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 259.62744 137.916958
+Q 277.716454 180.318724 295.103532 221.075107
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 295.373548 216.61113
+L 295.103532 221.075107
+L 291.694359 218.180709
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_10">
+    <text style="font-style: italic; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="277.716198" y="168.942125" transform="rotate(-0 277.716198 168.942125)">out of scope</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 436.31701 49.094419
+Q 460.156823 76.037524 482.811235 101.640919
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 481.658435 97.319918
+L 482.811235 101.640919
+L 478.662754 99.970558
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <text style="font-style: italic; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="460.157355" y="64.662125" transform="rotate(-0 460.157355 64.662125)">context</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 436.931372 135.591318
+Q 460.156285 129.758394 481.646225 124.361207
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 477.279537 123.395787
+L 481.646225 124.361207
+L 478.253876 127.275305
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_12">
+    <text style="font-style: italic; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="460.157355" y="118.382125" transform="rotate(-0 460.157355 118.382125)">context</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 600.560742 117.118125
+Q 604.850799 117.118125 607.352001 117.118125
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 603.352001 115.118125
+L 607.352001 117.118125
+L 603.352001 119.118125
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="680.344959" y="119.19625" transform="rotate(-0 680.344959 119.19625)">Response</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="353.209091" y="16.318125" transform="rotate(-0 353.209091 16.318125)">Agentic RAG — an agent decides which vector DB (if any) to query</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p856b1fecc2">
+   <rect x="7.2" y="22.318125" width="692.018182" height="265.44"/>
+  </clipPath>
+ </defs>
+</svg>

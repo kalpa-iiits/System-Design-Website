@@ -107,8 +107,8 @@ function structuredStudyBody(card, source) {
     if (kind === 'code-label') return '<p class="structured-code-label">' + plainText(value) + '</p>';
     if (kind === 'markdown') return aiNoteMarkdown(value);
     if (kind === 'code') return aiNoteCode(value);
-    if (kind === 'output-chart' && /^[a-f0-9]{24}\.webp$/.test(value)) {
-      return `<figure class="backend-example rag-chart"><figcaption class="backend-example-top">Output</figcaption><img src="rag-outputs/${value}" alt="Chart produced by the preceding code example" loading="lazy"></figure>`;
+    if (kind === 'output-chart' && /^[a-f0-9]{24}\.(?:svg|webp)$/.test(value)) {
+      return `<figure class="backend-example rag-chart"><figcaption class="backend-example-top"><span>Output</span><a class="text-link" href="rag-outputs/${value}" target="_blank" rel="noopener">Enlarge ↗</a></figcaption><div class="rag-chart-stage"><img src="rag-outputs/${value}" alt="Diagram produced by the preceding code example" loading="lazy"></div></figure>`;
     }
     if (kind === 'output-status') return `<p class="rag-output-status">${plainText(value)}</p>`;
     if (kind === 'output-format' || kind === 'output-example') return `<div class="backend-example"><div class="backend-example-top"><span class="backend-code-language">${kind === 'output-example' ? 'Example output from the notes' : 'Output format · varies by run'}</span></div><pre class="backend-code" tabindex="0">${plainText(value)}</pre></div>`;

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 748.8 280.558125" xmlns="http://www.w3.org/2000/svg" version="1.1" style="background:#192338"><style>text{font-family:Inter,Avenir,system-ui,sans-serif!important}</style>
+ <title>Four RAG evaluation metrics, mapped onto the pipeline</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Four RAG evaluation metrics, mapped onto the pipeline</dc:title>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 280.558125
+L 748.8 280.558125
+L 748.8 0
+L 0 0
+z
+" style="fill: #192338"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 19.44 176.080125
+L 105.12 176.080125
+Q 108.18 176.080125 108.18 172.942125
+L 108.18 122.734125
+Q 108.18 119.596125 105.12 119.596125
+L 19.44 119.596125
+Q 16.38 119.596125 16.38 122.734125
+L 16.38 172.942125
+Q 16.38 176.080125 19.44 176.080125
+z
+" clip-path="url(#pc9388c06f6)" style="fill: #2a3854; stroke: #8fbaff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 141.84 176.080125
+L 264.24 176.080125
+Q 267.3 176.080125 267.3 172.942125
+L 267.3 122.734125
+Q 267.3 119.596125 264.24 119.596125
+L 141.84 119.596125
+Q 138.78 119.596125 138.78 122.734125
+L 138.78 172.942125
+Q 138.78 176.080125 141.84 176.080125
+z
+" clip-path="url(#pc9388c06f6)" style="fill: #28404d; stroke: #82efce; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 313.2 176.080125
+L 423.36 176.080125
+Q 426.42 176.080125 426.42 172.942125
+L 426.42 122.734125
+Q 426.42 119.596125 423.36 119.596125
+L 313.2 119.596125
+Q 310.14 119.596125 310.14 122.734125
+L 310.14 172.942125
+Q 310.14 176.080125 313.2 176.080125
+z
+" clip-path="url(#pc9388c06f6)" style="fill: #393b44; stroke: #ffd18b; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 460.08 176.080125
+L 570.24 176.080125
+Q 573.3 176.080125 573.3 172.942125
+L 573.3 122.734125
+Q 573.3 119.596125 570.24 119.596125
+L 460.08 119.596125
+Q 457.02 119.596125 457.02 122.734125
+L 457.02 172.942125
+Q 457.02 176.080125 460.08 176.080125
+z
+" clip-path="url(#pc9388c06f6)" style="fill: #38354f; stroke: #f5a6db; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="62.28" y="149.916563" transform="rotate(-0 62.28 149.916563)">Question</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="203.04" y="149.916563" transform="rotate(-0 203.04 149.916563)">Retriever</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="368.28" y="149.91625" transform="rotate(-0 368.28 149.91625)">LLM</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="515.16" y="149.91625" transform="rotate(-0 515.16 149.91625)">Answer</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 107.123643 147.838125
+Q 123.483811 147.838125 138.055125 147.838125
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 134.055125 145.838125
+L 138.055125 147.838125
+L 134.055125 149.838125
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 266.23916 147.838125
+Q 288.720688 147.838125 309.413361 147.838125
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 305.413361 145.838125
+L 309.413361 147.838125
+L 305.413361 149.838125
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-style: italic; font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="288.72" y="136.541325" transform="rotate(-0 288.72 136.541325)">context</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 425.363643 147.838125
+Q 441.723811 147.838125 456.295125 147.838125
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 452.295125 145.838125
+L 456.295125 147.838125
+L 452.295125 149.838125
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 203.04 174.938999
+Q 203.04 213.736273 203.04 250.744691
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 205.04 246.744691
+L 203.04 250.744691
+L 201.04 246.744691
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-style: italic; font-size: 7px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(182.877266 194.037411)">1. Retrieval</text>
+    <text style="font-style: italic; font-size: 7px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(184.815937 202.439325)">Relevance</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 515.16 174.938999
+Q 515.16 213.736273 515.16 250.744691
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 517.16 246.744691
+L 515.16 250.744691
+L 513.16 246.744691
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-style: italic; font-size: 7px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(489.776797 194.037411)">3. Correctness</text>
+    <text style="font-style: italic; font-size: 7px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(485.229531 202.439325)">(vs ground truth)</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 515.16 120.734569
+Q 515.16 85.078428 515.16 51.211142
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 513.16 55.211142
+L 515.16 51.211142
+L 517.16 55.211142
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="font-style: italic; font-size: 7px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(492.484375 65.379411)">4. Relevance</text>
+    <text style="font-style: italic; font-size: 7px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(498.419063 73.781325)">(vs input)</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 374.4 174.938999
+Q 374.4 213.736273 374.4 250.744691
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 376.4 246.744691
+L 374.4 250.744691
+L 372.4 246.744691
+" style="fill: none; stroke: #9daed1; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-style: italic; font-size: 7px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(344.604062 194.037411)">2. Groundedness</text>
+    <text style="font-style: italic; font-size: 7px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(341.463906 202.439325)">(response vs docs)</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="374.4" y="16.318125" transform="rotate(-0 374.4 16.318125)">Four RAG evaluation metrics, mapped onto the pipeline</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc9388c06f6">
+   <rect x="7.2" y="22.318125" width="734.4" height="251.04"/>
+  </clipPath>
+ </defs>
+</svg>

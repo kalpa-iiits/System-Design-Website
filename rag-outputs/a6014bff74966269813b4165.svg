@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640.8 280.558125" xmlns="http://www.w3.org/2000/svg" version="1.1" style="background:#192338"><style>text{font-family:Inter,Avenir,system-ui,sans-serif!important}</style>
+ <title>ReAct Agent Architecture — the loop-back edge enables multi-step reasoning</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>ReAct Agent Architecture — the loop-back edge enables multi-step reasoning</dc:title>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 280.558125
+L 640.8 280.558125
+L 640.8 0
+L 0 0
+z
+" style="fill: #192338"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 25.992 144.700125
+L 113.688 144.700125
+Q 116.82 144.700125 116.82 141.562125
+L 116.82 91.354125
+Q 116.82 88.216125 113.688 88.216125
+L 25.992 88.216125
+Q 22.86 88.216125 22.86 91.354125
+L 22.86 141.562125
+Q 22.86 144.700125 25.992 144.700125
+z
+" clip-path="url(#p49dc7a568e)" style="fill: #2a3854; stroke: #8fbaff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 151.272 144.700125
+L 264.024 144.700125
+Q 267.156 144.700125 267.156 141.562125
+L 267.156 91.354125
+Q 267.156 88.216125 264.024 88.216125
+L 151.272 88.216125
+Q 148.14 88.216125 148.14 91.354125
+L 148.14 141.562125
+Q 148.14 144.700125 151.272 144.700125
+z
+" clip-path="url(#p49dc7a568e)" style="fill: #393b44; stroke: #ffd18b; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 414.36 88.216125
+L 539.64 88.216125
+Q 542.772 88.216125 542.772 85.078125
+L 542.772 34.870125
+Q 542.772 31.732125 539.64 31.732125
+L 414.36 31.732125
+Q 411.228 31.732125 411.228 34.870125
+L 411.228 85.078125
+Q 411.228 88.216125 414.36 88.216125
+z
+" clip-path="url(#p49dc7a568e)" style="fill: #28404d; stroke: #82efce; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 414.36 251.392125
+L 539.64 251.392125
+Q 542.772 251.392125 542.772 248.254125
+L 542.772 198.046125
+Q 542.772 194.908125 539.64 194.908125
+L 414.36 194.908125
+Q 411.228 194.908125 411.228 198.046125
+L 411.228 248.254125
+Q 411.228 251.392125 414.36 251.392125
+z
+" clip-path="url(#p49dc7a568e)" style="fill: #38354f; stroke: #f5a6db; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="69.84" y="119.055781" transform="rotate(-0 69.84 119.055781)">Start</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(196.300344 113.054805)">LLM</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(167.9605 125.056758)">(Act / Reason)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(449.338281 56.570805)">Tool Node</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(434.426562 68.573539)">(executes tool)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="477" y="225.748172" transform="rotate(-0 477 225.748172)">End</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 115.683732 116.458125
+Q 132.476512 116.458125 147.59224 116.458125
+" style="fill: none; stroke: #9daed1; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 143.59224 114.458125
+L 147.59224 116.458125
+L 143.59224 118.458125
+" style="fill: none; stroke: #9daed1; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 265.983029 90.945212
+Q 339.19118 75.664296 410.757661 60.72605
+" style="fill: none; stroke: #9daed1; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 406.433394 59.58556
+L 410.757661 60.72605
+L 407.250709 63.501169
+" style="fill: none; stroke: #9daed1; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-style: italic; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="339.192" y="66.250125" transform="rotate(-0 339.192 66.250125)">tool call needed</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 265.719226 130.071671
+Q 339.192486 176.080429 411.244375 221.199129
+" style="fill: none; stroke: #9daed1; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 408.915664 217.381131
+L 411.244375 221.199129
+L 406.79275 220.771299
+" style="fill: none; stroke: #9daed1; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-style: italic; font-size: 8px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(317.2195 157.063938)">no tool call</text>
+    <text style="font-style: italic; font-size: 8px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(311.671375 166.666125)">(final answer)</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 412.5195 71.74818
+Q 328.44199 36.712351 266.948053 100.842061
+" style="fill: none; stroke: #9daed1; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 271.160095 99.339161
+L 266.948053 100.842061
+L 268.272958 96.570688
+" style="fill: none; stroke: #9daed1; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-style: italic; font-size: 8px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(297.82825 28.405937)">Observe: tool output</text>
+    <text style="font-style: italic; font-size: 8px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(307.538875 38.008125)">fed back to LLM</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="320.4" y="16.318125" transform="rotate(-0 320.4 16.318125)">ReAct Agent Architecture — the loop-back edge enables multi-step reasoning</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p49dc7a568e">
+   <rect x="7.2" y="22.318125" width="626.4" height="251.04"/>
+  </clipPath>
+ </defs>
+</svg>

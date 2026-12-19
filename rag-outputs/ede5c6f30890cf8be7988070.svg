@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 375.214609 279.994687" xmlns="http://www.w3.org/2000/svg" version="1.1" style="background:#192338"><style>text{font-family:Inter,Avenir,system-ui,sans-serif!important}</style>
+ <title>Microsoft Copilot: Hallucination Rate Before vs. After RAG
+(94% reported reduction)</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Microsoft Copilot: Hallucination Rate Before vs. After RAG
+(94% reported reduction)</dc:title>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 279.994687
+L 375.214609 279.994687
+L 375.214609 0
+L 0 0
+z
+" style="fill: #192338"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 47.288281 255.793906
+L 344.925937 255.793906
+L 344.925937 37.922578
+L 47.288281 37.922578
+z
+" style="fill: #192338"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 60.817266 255.793906
+L 181.074905 255.793906
+L 181.074905 61.871941
+L 60.817266 61.871941
+z
+" clip-path="url(#pf1b25daa0b)" style="fill: #f5a6db"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 211.139314 255.793906
+L 331.396953 255.793906
+L 331.396953 244.158588
+L 211.139314 244.158588
+z
+" clip-path="url(#pf1b25daa0b)" style="fill: #82efce"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m483d6bd276" d="M 0 0
+L 0 3.5
+" style="stroke: #b4c2d6; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m483d6bd276" x="120.946085" y="255.793906" style="fill: #b4c2d6; stroke: #b4c2d6; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b4c2d6" x="120.946085" y="270.392344" transform="rotate(-0 120.946085 270.392344)">Before RAG</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m483d6bd276" x="271.268134" y="255.793906" style="fill: #b4c2d6; stroke: #b4c2d6; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b4c2d6" x="271.268134" y="270.392344" transform="rotate(-0 271.268134 270.392344)">After RAG</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_3">
+      <defs>
+       <path id="mcaa5a5e598" d="M 0 0
+L -3.5 0
+" style="stroke: #b4c2d6; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mcaa5a5e598" x="47.288281" y="255.793906" style="fill: #b4c2d6; stroke: #b4c2d6; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #b4c2d6" x="40.288281" y="259.592734" transform="rotate(-0 40.288281 259.592734)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mcaa5a5e598" x="47.288281" y="217.009513" style="fill: #b4c2d6; stroke: #b4c2d6; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #b4c2d6" x="40.288281" y="220.808341" transform="rotate(-0 40.288281 220.808341)">20</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mcaa5a5e598" x="47.288281" y="178.22512" style="fill: #b4c2d6; stroke: #b4c2d6; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #b4c2d6" x="40.288281" y="182.023948" transform="rotate(-0 40.288281 182.023948)">40</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mcaa5a5e598" x="47.288281" y="139.440727" style="fill: #b4c2d6; stroke: #b4c2d6; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #b4c2d6" x="40.288281" y="143.239555" transform="rotate(-0 40.288281 143.239555)">60</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mcaa5a5e598" x="47.288281" y="100.656334" style="fill: #b4c2d6; stroke: #b4c2d6; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #b4c2d6" x="40.288281" y="104.455162" transform="rotate(-0 40.288281 104.455162)">80</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mcaa5a5e598" x="47.288281" y="61.871941" style="fill: #b4c2d6; stroke: #b4c2d6; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #b4c2d6" x="40.288281" y="65.670769" transform="rotate(-0 40.288281 65.670769)">100</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="14.798438" y="146.858242" transform="rotate(-90 14.798438 146.858242)">Relative Hallucination Rate (%)</text>
+    </g>
+   </g>
+   <g id="patch_5">
+    <path d="M 47.288281 255.793906
+L 47.288281 37.922578
+" style="fill: none; stroke: #647796; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 344.925937 255.793906
+L 344.925937 37.922578
+" style="fill: none; stroke: #647796; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 47.288281 255.793906
+L 344.925937 255.793906
+" style="fill: none; stroke: #647796; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 47.288281 37.922578
+L 344.925937 37.922578
+" style="fill: none; stroke: #647796; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="120.946085" y="57.993502" transform="rotate(-0 120.946085 57.993502)">100%</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #f0f4ff" x="271.268134" y="240.280149" transform="rotate(-0 271.268134 240.280149)">6%</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(24.199609 17.519297)">Microsoft Copilot: Hallucination Rate Before vs. After RAG</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #f0f4ff" transform="translate(120.019609 31.922578)">(94% reported reduction)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf1b25daa0b">
+   <rect x="47.288281" y="37.922578" width="297.637656" height="217.871328"/>
+  </clipPath>
+ </defs>
+</svg>
