@@ -8,7 +8,7 @@ const results = document.querySelector('#search-results');
 const storageKey = 'system-atlas.progress.v1';
 const number = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
 const navigation = [
-  ['overview','Overview','▦'], ['topics','Topic home','▤'],
+  ['overview','Overview','▦'], ['topics','Topic home','▤'], ['backend','Backend','⌘'],
 ];
 const supportingViews = {reader:'Chapter reader', flashcards:'Flashcards', quiz:'Quiz mode', lab:'Architecture lab', saved:'Saved topics'};
 const questionsPerTopic = interviewQuestionGroups(topics[0]).reduce((count, [, questions]) => count + questions.length, 0);
@@ -96,7 +96,7 @@ function route() {
     progress.last = currentTopic.id;
     saveProgress();
   }
-  if (!alreadyReading) render();
+  if (!alreadyReading) render(id, page);
   if (currentPage === 'reader' && page) {
     const suffix = line === 'flow' ? `diagram-${Number(page)}`
       : line === undefined ? `page-${Number(page)}` : `line-${Number(page)}-${Number(line)}`;
@@ -125,10 +125,10 @@ function renderNavigation() {
   nav.innerHTML = navigation.map(([id, name, icon]) => `<a href="#${id}" aria-label="${name}" ${navPage === id ? 'aria-current="page"' : ''}><span class="nav-icon" aria-hidden="true">${icon}</span><span class="nav-label">${name}</span></a>`).join('');
 }
 
-function render() {
+function render(id, page) {
   main.dataset.view = currentPage;
   renderNavigation();
-  const views = { overview, topics: library, topic: detail, reader: () => readerView(currentTopic), saved, flashcards, quiz: quizPage, lab };
+  const views = { overview, topics: library, topic: detail, backend: () => backendView(id, page), reader: () => readerView(currentTopic), saved, flashcards, quiz: quizPage, lab };
   main.innerHTML = views[currentPage]();
   if (currentPage === 'lab') renderLabReadout();
   if (currentPage === 'topics') document.querySelector('#library-search').value = listQuery;

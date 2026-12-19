@@ -11,6 +11,7 @@ System Atlas is a system design interview revision site built with HTML, CSS, an
 - **Chapter cards** organize each case study into Requirements, Estimates, API & Data Contract, Architecture, Deep Dives, and Failure Handling.
 - **Interactive architecture diagrams** let you select components in the original diagrams and step through request flows.
 - **Interview questions** give each topic 50 multiple-choice questions with answers you can reveal after making a selection.
+- **Backend** adds 190 reveal-answer cards across Python, Django, DRF, PostgreSQL, Redis, Celery, APIs, scalability, debugging, and supplemental practice. The [backend textbook](backend-interview-textbook.pdf) is bundled with the site.
 
 ## Run locally
 

@@ -1,0 +1,30 @@
+main[data-view="backend"]{
+  --workspace-top:68px;
+  padding-block:clamp(11px,2.5vh,26px)
+}
+main[data-view="backend"]:has(.backend-question-header){
+  height:calc(100dvh - var(--workspace-top));
+  min-height:365px
+}
+.backend-page-heading{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:8px 16px;margin-bottom:14px
+}
+.backend-page-heading .page-heading{margin:0}
+.backend-search{max-width:350px}
+.backend-grid .topic-card{min-height:76px;justify-content:space-between}
+.backend-grid h2{margin:5px 0 1px;font-size:var(--type-subheading)}
+.backend-question-header{grid-template-columns:minmax(0,1fr) auto}
+.backend-question-header .revision-header-tools{grid-column:2}
+#backend-question-title{
+  margin:0 0 10px;max-width:70ch;overflow-wrap:anywhere;letter-spacing:normal;
+  font-size:var(--type-body);font-weight:var(--weight-label);line-height:var(--leading-body)
+}
+.backend-answer summary{
+  width:fit-content;color:var(--mint);font-size:var(--type-control);font-weight:var(--weight-label);cursor:pointer
+}
+.backend-answer summary:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.backend-answer[open] summary{margin-bottom:10px}
+@media(max-width:580px){
+  main[data-view="backend"]{--workspace-top:98px}
+}
